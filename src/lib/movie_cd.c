@@ -66,7 +66,6 @@ s32 func_0015B3F8(s32 arg0) {
     return 0;
 }
 
-/*?*/ s32 func_00166970(u32, void*, s32, s8, s32); /* extern */
 extern u32 D_00591A20;
 extern u32 D_00591A24;
 extern u32 D_00591A28;
@@ -173,7 +172,27 @@ s32 func_0015B830(void) {
     return D_00591A44;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B860);
+extern /*?*/ sceCdlFILE D_005919F8;
+extern s32 D_00591A1C;
+
+s32 func_0015B860(MovieCtx* m) {
+    D_00591A1C = 0;
+    D_00591A20 = 0;
+    D_00591A24 = 0;
+    D_00591A28 = 0;
+    D_00591A2C = 0;
+    D_00591A30 = 1;
+
+    func_0015B330();
+
+    D_005919F8.lsn = m->unk506E4;
+    D_005919F8.size = m->unk506E8;
+
+    if (m->unk5075D != 0) {
+        return func_001669B0(m->unk50764, m->unk506E4);
+    }
+    return 1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B8F8);
 
