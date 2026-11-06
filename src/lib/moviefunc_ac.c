@@ -16,7 +16,7 @@ void func_001577D0(void) { func_002B3650(0x28F0); }
 
 s8 func_001577D8(void) { return D_0030D086; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001577E8);
+void func_001577E8(void) { D_0030D086 = 1; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001577F8);
 
