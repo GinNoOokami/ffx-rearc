@@ -73,7 +73,6 @@ extern void* D_00591A34;
 extern void* D_00591A38;
 extern sceCdRMode* D_00591A3C;
 
-
 // Closest goto-free version: 187 words vs 185, 95 differ. The target returns sceCdRead's v0
 // without reloading 1, keeps the retry loop's test at the top, and spills m and mode to the stack.
 #ifndef NON_MATCHING
@@ -144,7 +143,6 @@ s32 func_0015B490(u32 lsn, u32 sectors, void* buff, sceCdRMode* mode, MovieCtx* 
 }
 #endif
 
-
 s32 func_0015B778(u32 lsn, s32 size, void* buff, MovieCtx* m) {
     s32 sectors;
 
@@ -159,7 +157,10 @@ s32 func_0015B778(u32 lsn, s32 size, void* buff, MovieCtx* m) {
     return 1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B7E8);
+void func_0015B7E8(s32 arg0) {
+    D_00591A40 = arg0;
+    D_00591A44 = sceCdGetError();
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B810);
 
