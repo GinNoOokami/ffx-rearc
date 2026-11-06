@@ -166,7 +166,12 @@ void func_0015B7E8(s32 arg0) {
 
 s32* func_0015B810(void (*callback)(s32)) { return sceCdCallback(callback); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B830);
+s32 func_0015B830(void) {
+    if (D_00591A44 == 0) {
+        return (D_00591A40 == 1) ? 0 : -1;
+    }
+    return D_00591A44;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B860);
 
