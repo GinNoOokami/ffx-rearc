@@ -69,6 +69,10 @@ typedef struct {
 #define CdlDiskError 0x05
 #define SCECdNotReady 0x06
 
+/* sceCdDiskReady modes (not named in the SDK) */
+#define DiskReadyWait 0   /* block until the drive is ready */
+#define DiskReadyNoWait 1 /* return the drive state at once */
+
 /* sceCdStatus results ("Status Contents" in the SDK) */
 #define SCECdStatStop 0x00
 #define SCECdStatShellOpen 0x01 /* lid opened since the last check */

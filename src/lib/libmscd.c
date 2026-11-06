@@ -510,7 +510,7 @@ s32 DiscCheck(void) {
     if (sceCdStatus() == SCECdStatShellOpen) {
     restart:
         while (1) {
-            if (sceCdDiskReady(1) == SCECdComplete && sceCdStatus() != SCECdStatShellOpen) {
+            if (sceCdDiskReady(DiskReadyNoWait) == SCECdComplete && sceCdStatus() != SCECdStatShellOpen) {
             read:
                 if (disc_check == 0) {
                     return 0;
@@ -542,7 +542,7 @@ s32 DiscCheck(void) {
                 }
 
                 while (1) {
-                    if (sceCdDiskReady(1) == SCECdComplete) {
+                    if (sceCdDiskReady(DiskReadyNoWait) == SCECdComplete) {
                         if (sceCdStatus() == SCECdStatShellOpen) {
                             goto restart;
                         }
@@ -599,7 +599,7 @@ s32 CdReadRetry(s32 lsn, s32 size, void* buffer, sceCdRMode* mode, s32 group) {
 
     while (1) {
         for (i = 0; i < tries; i++) {
-            if (sceCdDiskReady(1) == SCECdComplete) {
+            if (sceCdDiskReady(DiskReadyNoWait) == SCECdComplete) {
                 func_0015B330();
                 FlushCache(0);
 
@@ -661,7 +661,7 @@ s32 CdReadPoll(void) {
         return 1;
     }
 
-    if (sceCdDiskReady(1) != SCECdComplete) {
+    if (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete) {
         return -1;
     }
 
@@ -1443,7 +1443,7 @@ void SaFileReadInit(s32 mode) {
             while (CdReadStart(lsn, size, sa_file.file_tbl, &read_mode) == 0) {
                 do {
                     func_002D3C80(0);
-                } while (sceCdDiskReady(1) != SCECdComplete);
+                } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
             }
 
             while (CdReadPoll() != 0) {
@@ -1465,7 +1465,7 @@ void SaFileReadInit(s32 mode) {
             while (CdReadStart(lsn, size, sa_file.group_tbl, &read_mode) == 0) {
                 do {
                     func_002D3C80(0);
-                } while (sceCdDiskReady(1) != SCECdComplete);
+                } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
             }
 
             while (CdReadPoll() != 0) {
@@ -1488,7 +1488,7 @@ void SaFileReadInit(s32 mode) {
             while (CdReadStart(TblLsnGet(SizeTblNoGet()), size, size_tbl, &read_mode) == 0) {
                 do {
                     func_002D3C80(0);
-                } while (sceCdDiskReady(1) != SCECdComplete);
+                } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
             }
 
             while (CdReadPoll() != 0) {
@@ -1503,7 +1503,7 @@ void SaFileReadInit(s32 mode) {
             while (CdReadStart(TblLsnGet(ModuleSizeTblNoGet()), size, module_size_tbl, &read_mode) == 0) {
                 do {
                     func_002D3C80(0);
-                } while (sceCdDiskReady(1) != SCECdComplete);
+                } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
             }
 
             while (CdReadPoll() != 0) {

@@ -101,6 +101,7 @@ void ReadQCallbackCall(ReadQEntry*);
 s32 ReadQLsnAdd(s32 lsn, void* buffer, u32 size, void* callback, ReadQEntry* arg4);
 ExFile* ExFileFind(s32, s32);
 s32 ExFileSizeGet(s32, s32);
+void func_001631C0(s8 arg0);
 
 // Variant getters, defined in 171CC8.c (`jr ra; li v0, N`): nine values, seven variants each.
 // Each selector at the top of libmscd.c returns its getter for GetGameRegion()'s region
