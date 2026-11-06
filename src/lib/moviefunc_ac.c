@@ -9,6 +9,12 @@ void func_002B3650(s32);
 
 extern s8 D_0030D086;
 
+extern char D_0056B1A8[]; // "movie_buff_org!=NULL"
+extern char D_0056B1C0[]; // "moviefunc.ac"
+
+extern s32 D_0058F9D0;
+extern MovieCtx* D_0058F9D4;
+
 const char* func_00157778(void) { return "Nov 28 2001  18:32:44"; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", dbgAssert);
@@ -71,7 +77,12 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001583F0);
 
 void func_001584E0(void) {}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001584E8);
+void func_001584E8(s32 arg0) {
+    if (D_0058F9D0 == 0) {
+        dbgAssert(D_0056B1A8, D_0056B1C0, 799);
+    }
+    D_0058F9D4->unk505C0 = D_0058F9D4->unk505C0 | arg0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158548);
 
