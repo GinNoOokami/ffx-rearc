@@ -213,7 +213,23 @@ void func_00158548(s32 arg0) {
     D_0058F9D4->unk505C0 &= ~arg0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001585B0);
+void func_001585B0(void) {
+    if (movie_buff_org == NULL) {
+        movie_err(D_0056B1A8, D_0056B1C0, 809);
+    }
+
+    movie_buff_org = NULL;
+    if (D_0058F9E8 != 0) {
+        D_0058F9E8 = 0;
+        D_0058F9EC = 0;
+    }
+
+    D_0030D098->remove();
+    D_0030D098 = NULL;
+    movie_ready = 0;
+    D_0030D090 = 0;
+    D_0058F9D4 = NULL;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158640);
 
