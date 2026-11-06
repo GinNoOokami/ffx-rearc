@@ -50,7 +50,16 @@ void func_00157918(void) {}
 
 void func_00157920(void) {}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00157928);
+extern s32 D_0030D094;
+
+void func_00157928(s32 arg0) {
+    if (arg0 != 0) {
+        D_0030D094 = 3;
+        return;
+    } else {
+        D_0030D094 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00157948);
 
