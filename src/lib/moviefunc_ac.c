@@ -206,7 +206,12 @@ void func_001584E8(u32 arg0) {
     D_0058F9D4->unk505C0 |= arg0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158548);
+void func_00158548(s32 arg0) {
+    if (movie_buff_org == NULL) {
+        movie_err(D_0056B1A8, D_0056B1C0, 804);
+    }
+    D_0058F9D4->unk505C0 &= ~arg0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001585B0);
 
