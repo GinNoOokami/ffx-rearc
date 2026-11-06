@@ -23,6 +23,7 @@ extern s32 D_0030D08C;
 extern s32 D_0030D090;
 extern s32 D_0030D094;
 extern SaTask* D_0030D098;
+extern char D_0030D0B8[];
 
 extern char D_0056B1A8[]; // "movie_buff_org!=NULL"
 extern char D_0056B1C0[]; // "moviefunc.ac"
@@ -98,7 +99,6 @@ void func_00157920(void) {}
 void func_00157928(s32 arg0) {
     if (arg0 != 0) {
         D_0030D094 = 3;
-        return;
     } else {
         D_0030D094 = 0;
     }
@@ -297,7 +297,15 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159CB8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159CC8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159E60);
+void func_00159E60(s32 arg0, s32* arg1, s32* arg2) {
+    if (arg0 >= 0x68 && arg0 <= 0x78) {
+        *arg2 = arg0 - 0x32;
+        *arg1 = 0x31;
+    } else {
+        *arg2 = D_0030D0B8[arg0];
+        *arg1 = D_0030D0B8[arg0 + 1];
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159EA8);
 
