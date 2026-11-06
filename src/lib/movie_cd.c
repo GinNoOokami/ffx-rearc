@@ -64,7 +64,84 @@ s32 func_0015B3F8(s32 arg0) {
     return 0;
 }
 
+/*?*/ s32 func_00166970(u32, void*, s32, s8, s32); /* extern */
+extern u32 D_00591A20;
+extern u32 D_00591A24;
+extern u32 D_00591A28;
+extern u32 D_00591A2C;
+extern void* D_00591A34;
+extern void* D_00591A38;
+extern sceCdRMode* D_00591A3C;
+
+// Closest goto-free version: 187 words vs 185, 95 differ. The target returns sceCdRead's v0
+// without reloading 1, keeps the retry loop's test at the top, and spills m and mode to the stack.
+#ifndef NON_MATCHING
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B490);
+#else
+s32 func_0015B490(u32 lsn, u32 sectors, void* buff, sceCdRMode* mode, MovieCtx* m) {
+    s32 retries;
+    u32 prev_end;
+
+    D_00591A34 = buff;
+    D_00591A3C = mode;
+    D_00591A20 = lsn;
+    D_00591A28 = sectors;
+
+    if (D_00591A30 == 0) {
+        prev_end = D_00591A24 + D_00591A2C;
+        if (lsn == prev_end - 1) {
+            FlushCache(0);
+
+            memcpy(buff, D_00591A38, 0x800);
+
+            buff += 0x800;
+            sectors--;
+            lsn++;
+        }
+    }
+
+    D_00591A2C = sectors;
+    D_00591A30 = 1;
+    D_00591A24 = lsn;
+
+    if (m->unk5075D != 0) {
+        D_00591A38 = buff + ((sectors - 1) * 2048);
+        if (m->fd < 0) {
+            dbgAssert("m->fd>=0", "movie_cd.c", 194);
+        }
+
+        return func_00166970(lsn, buff, sectors * 2048, m->unk50764, m->fd);
+    }
+
+    func_001631C0(0);
+
+    while (1) {
+        for (retries = 0; retries < 60; retries++) {
+            if (sceCdDiskReady(DiskReadyNoWait) == SCECdComplete) {
+                func_0015B330();
+                D_00591A38 = buff + (sectors - 1) * 0x800;
+                D_00591A40 = 0;
+                if (D_00591A44 == 0) {
+                    FlushCache(0);
+
+                    if (sceCdRead(lsn, sectors, buff, mode) == 1) {
+                        return 1;
+                    }
+                }
+                func_001631C0(2);
+            }
+
+            func_0015B348(m);
+            func_0015C7E8();
+            func_0015DD98();
+        }
+
+        sceCdBreak();
+        func_0015C7E8();
+        func_0015DD98();
+    }
+}
+#endif
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B778);
 
