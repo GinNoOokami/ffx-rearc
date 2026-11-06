@@ -194,7 +194,30 @@ s32 func_0015B860(MovieCtx* m) {
     return 1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B8F8);
+s32 func_0015B8F8(s32 size, void* buff, s32* arg2, MovieCtx* m) {
+    s32 sectors;
+
+    if (D_00591A1C != 0) {
+        *arg2 = 0x800 - D_00591A1C;
+        size += 0x800 - D_00591A1C;
+        D_005919F8.lsn -= 1;
+    } else {
+        *arg2 = 0;
+    }
+
+    sectors = size / 2048;
+    if (size & 0x7FF) {
+        D_00591A1C = 0x800 - (size % 0x800);
+        sectors++;
+    } else {
+        D_00591A1C = 0;
+    }
+
+    func_0015B490(D_005919F8.lsn, sectors, buff, &D_0030D960, m);
+    D_005919F8.lsn += sectors;
+
+    return 1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B9C8);
 
