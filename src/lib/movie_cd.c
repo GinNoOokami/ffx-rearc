@@ -20,8 +20,8 @@ void func_0015B330(void) {
 
 // If the CD lid was opened, stop the movie and wait (one task tick per pass) until the
 // disc is ready and the lid is closed. Returns 1 if the lid wasn't opened, else 0.
-s32 func_0015B348(MovieCtx* ctx) {
-    if (ctx->unk5075D) {
+s32 func_0015B348(MovieCtx* m) {
+    if (m->unk5075D) {
         return 0;
     }
 
@@ -30,7 +30,7 @@ s32 func_0015B348(MovieCtx* ctx) {
     }
 
     D_00591A30 = SCECdStatShellOpen;
-    func_0015A6A8(ctx);
+    func_0015A6A8(m);
 
     do {
         if (sceCdDiskReady(DiskReadyNoWait) == SCECdComplete && sceCdStatus() != SCECdStatShellOpen) {
@@ -72,6 +72,7 @@ extern u32 D_00591A2C;
 extern void* D_00591A34;
 extern void* D_00591A38;
 extern sceCdRMode* D_00591A3C;
+
 
 // Closest goto-free version: 187 words vs 185, 95 differ. The target returns sceCdRead's v0
 // without reloading 1, keeps the retry loop's test at the top, and spills m and mode to the stack.
@@ -143,7 +144,20 @@ s32 func_0015B490(u32 lsn, u32 sectors, void* buff, sceCdRMode* mode, MovieCtx* 
 }
 #endif
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B778);
+
+s32 func_0015B778(u32 lsn, s32 size, void* buff, MovieCtx* m) {
+    s32 sectors;
+
+    sectors = size / 2048;
+    if (size & 0x7FF) {
+        sectors++;
+    }
+
+    D_00591A30 = 1;
+    func_0015B490(lsn, sectors, buff, &D_0030D960, m);
+    func_0015B9C8(0, m);
+    return 1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B7E8);
 
