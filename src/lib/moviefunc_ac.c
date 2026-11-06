@@ -4,6 +4,8 @@
 /*?*/ s32 func_002B3518(/*?*/ s32);
 void func_002B3650(s32);
 
+extern s8 D_0030D086;
+
 const char* func_00157778(void) { return "Nov 28 2001  18:32:44"; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", dbgAssert);
@@ -12,7 +14,7 @@ s32 func_001577B0(void) { return func_002B3518(0x28F0); }
 
 void func_001577D0(void) { func_002B3650(0x28F0); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001577D8);
+s8 func_001577D8(void) { return D_0030D086; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001577E8);
 
