@@ -277,4 +277,15 @@ s32 func_0015B9C8(s32 arg0, MovieCtx* m) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015BB88);
+s8 func_0015BB88(MovieCtx* m) {
+    if (m->unk5075D != 0) {
+        return D_00591A30;
+    }
+
+    if (func_0015B830() == 0) {
+        D_00591A30 = 0;
+        return 0;
+    }
+    
+    return 1;
+}
