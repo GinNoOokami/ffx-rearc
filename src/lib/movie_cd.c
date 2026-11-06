@@ -11,6 +11,8 @@ extern s8 D_00591A30;
 extern s32 D_00591A40;
 extern s32 D_00591A44;
 
+s32 func_0015B490(u32 lsn, u32 sectors, void* buff, sceCdRMode* mode, MovieCtx* m);
+
 sceCdRMode* func_0015B320(void) { return &D_0030D960; }
 
 void func_0015B330(void) {
@@ -162,7 +164,7 @@ void func_0015B7E8(s32 arg0) {
     D_00591A44 = sceCdGetError();
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B810);
+s32* func_0015B810(void (*callback)(s32)) { return sceCdCallback(callback); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B830);
 
