@@ -1,3 +1,5 @@
+#include <sdk/libgraph.h>
+
 #include "common.h"
 #include "extern.h"
 #include "lib/movie.h"
@@ -5,14 +7,22 @@
 #include "lib/sa_task.h"
 #include "lib/sasa.h"
 
+void func_2070000(s32);
+void func_20727C8(void);
 void func_206DB30(void);
+void func_00254500(MovieCtx*);
 
 extern s8 D_0030D068;
 extern s32 movie_ready;
+extern s32 D_0030D070;
+extern s32 D_0030D080;
+extern s8 D_0030D085;
 extern s8 D_0030D086;
 extern s32 D_0030D088;
+extern s32 D_0030D08C;
 extern s32 D_0030D090;
 extern s32 D_0030D094;
+extern SaTask* D_0030D098;
 
 extern char D_0056B1A8[]; // "movie_buff_org!=NULL"
 extern char D_0056B1C0[]; // "moviefunc.ac"
@@ -94,7 +104,92 @@ void func_00157928(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00157948);
+void func_00157948(void) {
+    s32 unk;
+
+    D_0030D086 = 0;
+    func_00163290();
+    if (D_0030D094 == 3) {
+        func_2070000(3);
+    }
+    func_00160958();
+
+    if (D_0030D090 == 0) {
+        return;
+    }
+
+    switch (D_0030D090) {
+    case 1:
+        if (movie_buff_org == NULL) {
+            break;
+        }
+
+        func_0010E338();
+        sceGsSyncPath(0, 0);
+
+        if (func_002D93E8() == 1) {
+            func_20727C8();
+        }
+
+        if (!movie_ready) {
+            break;
+        }
+
+        func_0015C588(func_001577B0());
+        func_0011A538(&unk);
+
+        D_0058F9D4->unk50534 = unk & 1;
+        D_0058F9D4->unk506C8 = D_0030D070;
+        D_0058F9D4->unk50714 = D_0030D070;
+
+        if (func_00116068()) {
+            D_0058F9D4->unk505C0 &= ~0x4040;
+        } else {
+            D_0058F9D4->unk505C0 |= 0x4040;
+        }
+
+        D_0030D098->run();
+        func_001577D0();
+
+        if (D_0058F9D4->unk5076D) {
+            func_00254500(D_0058F9D4);
+            D_0030D085 = 1;
+        }
+
+        func_0011A5A0(D_0030D080, 0);
+        if (D_0030D080 == 0 && D_0058F9D4->unk506DC) {
+            func_00119028(1);
+            func_00119038(1);
+        }
+
+        D_0030D08C = D_0058F9D4->unk50528 + 1;
+        if (D_0058F9D4->unk50528 == D_0058F9D4->unk5052C) {
+            u32 flags = D_0058F9D4->unk505C0;
+
+            if (flags & 4) {
+                if (!(flags & 0x40)) {
+                    if (!(flags & 0x1000)) {
+                        D_0058F9D4->unk50530++;
+                        if (D_0058F9D4->unk50530 > 600) {
+                            D_0058F9D4->unk505C0 |= 0x9000;
+                            D_0030D08C = D_0058F9D4->unk50708 + 1;
+                            movie_stop_prog();
+                        }
+                    }
+                }
+            }
+        } else {
+            D_0058F9D4->unk5052C = D_0058F9D4->unk50528;
+            D_0058F9D4->unk50530 = 0;
+        }
+        break;
+    case 2:
+        if (D_0030D088) {
+            D_0030D098->run();
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00157BC8);
 
@@ -104,11 +199,11 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001583F0);
 
 void func_001584E0(void) {}
 
-void func_001584E8(s32 arg0) {
+void func_001584E8(u32 arg0) {
     if (movie_buff_org == NULL) {
         movie_err(D_0056B1A8, D_0056B1C0, 799);
     }
-    D_0058F9D4->unk505C0 = D_0058F9D4->unk505C0 | arg0;
+    D_0058F9D4->unk505C0 |= arg0;
 }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158548);
@@ -147,7 +242,7 @@ INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/moviefunc_ac", D_0056B1C0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158A88);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158D40);
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", movie_stop_prog);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158E60);
 

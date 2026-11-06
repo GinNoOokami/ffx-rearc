@@ -11,9 +11,19 @@
 // movie_err: called with an expression or message string, a file name and a line number
 // ("fd >= 0", "read_debug.c", 0x14D; "PcFileTblSet  DVD MODE ONLY", "libmscd.c", 0x20C)
 void movie_err(const char* expr, const char* file, s32 line);
+void movie_stop_prog(void);
+
+// 0x15BBD8-0x15C9D0: not split yet, between movie_cd.c and movie_str.c
+
+void func_0015C588(s32);
 
 // movie_str.c
 
+void func_00160958(void);
 void func_001608B0(void);
+
+// libmscd.c
+
+s32 func_00163290(void);
 
 #endif

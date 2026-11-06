@@ -12,7 +12,13 @@
 void FlushCache(s32);
 
 /* main program */
+void func_0010E338(void);
+s32 func_00116068(void);
+void func_00119028(s32);
+void func_00119038(s32);
 const char* func_0011A480(void); // returns "sugimoto"
+void* func_0011A538(s32* out);
+void func_0011A5A0(s32, s32);
 void func_0011C348(s32);
 
 // 0x160988-0x1625F8: not split yet, between movie_str.c and libmscd.c
