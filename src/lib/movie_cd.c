@@ -1,7 +1,9 @@
 #include <sdk/libcdvd.h>
 
 #include "common.h"
+#include "extern.h"
 #include "lib/movie.h"
+#include "lib/libmscd.h"
 
 extern sceCdRMode D_0030D960;
 
@@ -42,7 +44,25 @@ s32 func_0015B348(MovieCtx* ctx) {
     return 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B3F8);
+s32 func_0015B3F8(s32 arg0) {
+    if (sceCdStatus() != SCECdStatShellOpen) {
+        return 1;
+    }
+
+    do {
+        if (sceCdDiskReady(DiskReadyNoWait) == SCECdComplete && sceCdStatus() != SCECdStatShellOpen) {
+            break;
+        }
+        func_001631C0(1);
+        if (arg0 == 0) {
+            func_002D3C80(0);
+        } else {
+            func_0015C7E8();
+        }
+    } while (1);
+
+    return 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B490);
 

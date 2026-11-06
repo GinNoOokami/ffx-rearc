@@ -18,6 +18,7 @@ void func_0015A6A8(MovieCtx* ctx);
 sceCdRMode* func_0015B320(void);
 void func_0015B330(void);
 s32 func_0015B348(MovieCtx* ctx);
+s32 func_0015B3F8(s32 arg0);
 s32 func_0015B830(void);
 
 // movie_str.c
