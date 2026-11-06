@@ -5,6 +5,7 @@
 #include "extern.h"
 #include "lib/movie.h"
 #include "lib/libmscd.h"
+#include "lib/sasa.h"
 
 // Movie disc reads: from the CD (sceCdRead, retries, one-sector cache) or, when m->unk5075D is set,
 // from the HDD install (hddcopy.c). Also owns the sceCdCallback handler and the completion state
@@ -117,7 +118,7 @@ s32 func_0015B490(u32 lsn, u32 sectors, void* buff, sceCdRMode* mode, MovieCtx* 
     if (m->unk5075D != 0) {
         D_00591A38 = buff + ((sectors - 1) * 2048);
         if (m->fd < 0) {
-            dbgAssert("m->fd>=0", "movie_cd.c", 194);
+            movie_err("m->fd>=0", "movie_cd.c", 194);
         }
 
         return func_00166970(lsn, buff, sectors * 2048, m->unk50764, m->fd);

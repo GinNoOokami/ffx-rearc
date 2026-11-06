@@ -103,6 +103,7 @@ void SaFileReadInit(s32 mode);
 ExFile* ExFileFind(s32, s32);
 s32 ExFileSizeGet(s32, s32);
 void func_001631C0(s8 arg0);
+void DebugLogFlush(void);
 
 // Variant getters, defined in 171CC8.c (`jr ra; li v0, N`): nine values, seven variants each.
 // Each selector at the top of libmscd.c returns its getter for GetGameRegion()'s region

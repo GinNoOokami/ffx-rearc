@@ -1,6 +1,7 @@
 #include <string.h>
 #include "common.h"
 #include "lib/decode.h"
+#include "lib/sasa.h"
 
 // Reads a little endian 'size' from src, then copies that many bytes from src to dst
 s32 func_00254830(u8* src, void* dst, s32* out) {
@@ -22,7 +23,7 @@ s32 func_002548A0(void* dst, u8* src) {
 
 s32 func_002548E8(u8* src) {
     if (src[0] != 1) {
-        dbgAssert("0", "decode.c", 0x40);
+        movie_err("0", "decode.c", 0x40);
     }
     return DECODE_SIZE(src);
 }

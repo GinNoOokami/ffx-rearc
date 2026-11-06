@@ -13,6 +13,7 @@
 #include "lib/sa_task.h"
 #include "common/tklib.h"
 #include "lib/movie.h"
+#include "lib/sasa.h"
 
 #define DBG_LINE_SIZE 40
 #define DBG_LINE_COUNT 128
@@ -329,9 +330,9 @@ void ExFileTblInit(void) {
     memset(ex_file_tbl, 0, 512 * sizeof(ExFile));
 }
 
-void PcFileTblSet(const char* path) { dbgAssert(D_0056B730, D_0056B720, 524); }
+void PcFileTblSet(const char* path) { movie_err(D_0056B730, D_0056B720, 524); }
 
-void* PCload(const char* path, s32* unused) { dbgAssert(D_0056B750, D_0056B720, 529); }
+void* PCload(const char* path, s32* unused) { movie_err(D_0056B750, D_0056B720, 529); }
 
 // Returns scratch_buff, the 0x1800-byte buffer used for partial sectors and for unpacking.
 char* ScratchBuffGet(void) { return scratch_buff; }
@@ -958,7 +959,7 @@ s16 GroupSet(s32 arg0) {
     s16 fid;
 
     if (sa_file_read_init == 0) {
-        dbgAssert(D_0056B778, D_0056B720, 1332);
+        movie_err(D_0056B778, D_0056B720, 1332);
     }
 
     fid = sa_file.group_tbl[arg0];
@@ -988,7 +989,7 @@ s32 ReadQFileAdd(s32 id, void* buffer, void* callback, ReadQEntry* arg3) {
     }
 
     if (q_cnt == READ_Q_CNT) {
-        dbgAssert(D_0056B790, D_0056B720, 1360);
+        movie_err(D_0056B790, D_0056B720, 1360);
     }
 
     entry = &read_q[q_cnt];
@@ -1078,7 +1079,7 @@ s32 ReadQFilePartAdd(s32 id, void* buffer, s32 arg2, u32 size, void* callback, R
     }
 
     if (q_cnt == READ_Q_CNT) {
-        dbgAssert(D_0056B790, D_0056B720, 1450);
+        movie_err(D_0056B790, D_0056B720, 1450);
     }
 
     entry = &read_q[q_cnt];
@@ -1169,7 +1170,7 @@ s32 ReadQLsnAdd(s32 lsn, void* buffer, u32 size, void* callback, ReadQEntry* arg
     }
 
     if (q_cnt == READ_Q_CNT) {
-        dbgAssert(D_0056B790, D_0056B720, 1540);
+        movie_err(D_0056B790, D_0056B720, 1540);
     }
 
     entry = &read_q[q_cnt];
@@ -1222,7 +1223,7 @@ void ReadQWait(void) {
     s32 i;
 
     if (read_task_buff == NULL) {
-        dbgAssert(D_0056B800, D_0056B720, 1595);
+        movie_err(D_0056B800, D_0056B720, 1595);
     }
 
     // Waits until no queue entry is active: the task step and frame wait sit in the for's
@@ -1231,7 +1232,7 @@ void ReadQWait(void) {
         for (i = 0; i < READ_Q_CNT; i++) {
             if (read_q[i].active != 0) {
                 if (func_002D6478() != 0) {
-                    dbgAssert(D_0056B818, D_0056B720, 1602);
+                    movie_err(D_0056B818, D_0056B720, 1602);
                 }
                 break;
             }
@@ -1271,7 +1272,7 @@ s32 ReadQSync(s32 arg0) {
         for (i = 0; i < READ_Q_CNT; i++) {
             if (read_q[i].active != 0) {
                 if (func_002D6478() != 0) {
-                    dbgAssert(D_0056B818, D_0056B720, 1662);
+                    movie_err(D_0056B818, D_0056B720, 1662);
                 }
                 return 1;
             }
@@ -1306,7 +1307,7 @@ void SaFileReadInit(s32 mode) {
 
     D_0030DAB4 = 0;
     if (sa_file_read_init != 0) {
-        dbgAssert(D_0056B820, D_0056B720, 1717);
+        movie_err(D_0056B820, D_0056B720, 1717);
     }
 
     sa_file_read_init = 1;
@@ -1584,7 +1585,7 @@ s32 ReadQSeekAdd(s32 lsn, s32 group, s32 no) {
     }
 
     if (q_cnt == READ_Q_CNT) {
-        dbgAssert(D_0056B790, D_0056B720, 2070);
+        movie_err(D_0056B790, D_0056B720, 2070);
     }
 
     entry = &read_q[q_cnt];

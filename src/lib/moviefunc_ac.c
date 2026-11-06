@@ -3,6 +3,7 @@
 #include "lib/movie.h"
 #include "lib/libmscd.h"
 #include "lib/sa_task.h"
+#include "lib/sasa.h"
 
 /*?*/ s32 func_002B3518(/*?*/ s32);
 void func_002B3650(s32);
@@ -15,9 +16,13 @@ extern char D_0056B1C0[]; // "moviefunc.ac"
 extern s32 D_0058F9D0;
 extern MovieCtx* D_0058F9D4;
 
-const char* func_00157778(void) { return "Nov 28 2001  18:32:44"; }
+const char* movie_ver_get(void) { return "Nov 28 2001  18:32:44"; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", dbgAssert);
+void movie_err(const char* expr, const char* file, s32 line) {
+    movie_ver_get();
+    DebugLogFlush();
+    dbgBreak();
+}
 
 s32 func_001577B0(void) { return func_002B3518(0x28F0); }
 
@@ -79,7 +84,7 @@ void func_001584E0(void) {}
 
 void func_001584E8(s32 arg0) {
     if (D_0058F9D0 == 0) {
-        dbgAssert(D_0056B1A8, D_0056B1C0, 799);
+        movie_err(D_0056B1A8, D_0056B1C0, 799);
     }
     D_0058F9D4->unk505C0 = D_0058F9D4->unk505C0 | arg0;
 }

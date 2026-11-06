@@ -8,6 +8,7 @@
 #include "mem.h"
 #include "lib/read_debug.h"
 #include "common/tklib.h"
+#include "lib/sasa.h"
 
 #define FILE_NAME_CHG_TBL_CNT 16
 
@@ -57,7 +58,7 @@ s32 FileNameChgAdd(const char* arg0, const char* arg1) {
     }
 
     if (i == FILE_NAME_CHG_TBL_CNT) {
-        dbgAssert("i!=FILE_NAME_CHG_TBL_CNT", D_00573400, 0x50);
+        movie_err("i!=FILE_NAME_CHG_TBL_CNT", D_00573400, 0x50);
     }
 
     file_name_chg_from[i] = arg0;
@@ -186,7 +187,7 @@ INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/read_debug", D_00573400);
 // Assert an invalid fd
 void FdCheck(s32 fd, const char* path) {
     if (fd < 0) {
-        dbgAssert("fd >= 0", D_00573400, 0x14D);
+        movie_err("fd >= 0", D_00573400, 0x14D);
     }
 }
 

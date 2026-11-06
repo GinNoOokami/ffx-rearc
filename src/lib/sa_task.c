@@ -3,6 +3,7 @@
 #include "extern.h"
 #include "lib/sa_task.h"
 #include "mem.h"
+#include "lib/sasa.h"
 
 #define TASK_GRUPE_MAX 8 // This is the real name from the original code
 
@@ -181,7 +182,7 @@ SaTask* TaskBuffInit(s32 n, SaTask* task, s32 owned) {
     }
 
     if (i == TASK_GRUPE_MAX) {
-        dbgAssert("i!=TASK_GRUPE_MAX", "sa_task.c", 254);
+        movie_err("i!=TASK_GRUPE_MAX", "sa_task.c", 254);
     }
     task_group[i] = task;
 
