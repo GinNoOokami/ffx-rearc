@@ -73,6 +73,14 @@ typedef struct {
 #define DiskReadyWait 0   /* block until the drive is ready */
 #define DiskReadyNoWait 1 /* return the drive state at once */
 
+/* sceCdCallback reasons ("Callback Reason" in the SDK): the command that finished */
+#define SCECdFuncRead 1
+#define SCECdFuncSeek 4
+#define SCECdFuncStandby 5
+#define SCECdFuncStop 6
+#define SCECdFuncPause 7
+#define SCECdFuncBreak 8
+
 /* sceCdStatus results ("Status Contents" in the SDK) */
 #define SCECdStatStop 0x00
 #define SCECdStatShellOpen 0x01 /* lid opened since the last check */

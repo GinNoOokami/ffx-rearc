@@ -6,11 +6,16 @@
 #include "lib/movie.h"
 #include "lib/libmscd.h"
 
-extern sceCdRMode D_0030D960;
+// Movie disc reads: from the CD (sceCdRead, retries, one-sector cache) or, when m->unk5075D is set,
+// from the HDD install (hddcopy.c). Also owns the sceCdCallback handler and the completion state
+// that libmscd.c polls too. Lead (inferred): the CD/HDD split follows Sony's mpegstr sample, whose
+// StrFile has isOnCD, a sceCdlFILE for the CD stream and an fd "for HD stream".
 
-extern s8 D_00591A30;
-extern s32 D_00591A40;
-extern s32 D_00591A44;
+extern sceCdRMode D_0030D960; // read mode: 2048-byte sectors, SCECdSpinNom (libmscd.c changes it)
+
+extern s8 D_00591A30;  // nonzero while a read is in flight (inferred)
+extern s32 D_00591A40; // last finished command (SCECdFuncRead, ...), set by the CD callback
+extern s32 D_00591A44; // its error code (sceCdGetError()), 0 if none
 
 s32 func_0015B490(u32 lsn, u32 sectors, void* buff, sceCdRMode* mode, MovieCtx* m);
 
@@ -67,13 +72,16 @@ s32 func_0015B3F8(s32 arg0) {
     return 0;
 }
 
+// Last request (lsn, sectors, buffer, mode), re-issued by func_0015B9C8 after an error
 extern u32 D_00591A20;
-extern u32 D_00591A24;
 extern u32 D_00591A28;
-extern u32 D_00591A2C;
 extern void* D_00591A34;
-extern void* D_00591A38;
 extern sceCdRMode* D_00591A3C;
+// Previous read's lsn and sector count, and its last sector in memory: reused when the next read
+// starts on that sector
+extern u32 D_00591A24;
+extern u32 D_00591A2C;
+extern void* D_00591A38;
 
 // Closest goto-free version: 187 words vs 185, 95 differ. The target returns sceCdRead's v0
 // without reloading 1, keeps the retry loop's test at the top, and spills m and mode to the stack.
@@ -145,6 +153,7 @@ s32 func_0015B490(u32 lsn, u32 sectors, void* buff, sceCdRMode* mode, MovieCtx* 
 }
 #endif
 
+// Reads size bytes from lsn (rounded up to whole sectors)
 s32 func_0015B778(u32 lsn, s32 size, void* buff, MovieCtx* m) {
     s32 sectors;
 
@@ -159,6 +168,7 @@ s32 func_0015B778(u32 lsn, s32 size, void* buff, MovieCtx* m) {
     return 1;
 }
 
+// sceCdCallback handler (registered by func_0015B810): arg0 is the finished command
 void func_0015B7E8(s32 arg0) {
     D_00591A40 = arg0;
     D_00591A44 = sceCdGetError();
@@ -166,16 +176,18 @@ void func_0015B7E8(s32 arg0) {
 
 s32* func_0015B810(void (*callback)(s32)) { return sceCdCallback(callback); }
 
+// Read status: 0 done, -1 still running, else the error
 s32 func_0015B830(void) {
     if (D_00591A44 == 0) {
-        return (D_00591A40 == 1) ? 0 : -1;
+        return (D_00591A40 == SCECdFuncRead) ? 0 : -1;
     }
     return D_00591A44;
 }
 
-extern /*?*/ sceCdlFILE D_005919F8;
-extern s32 D_00591A1C;
+extern /*?*/ sceCdlFILE D_005919F8; // movie file; lsn is the stream position (inferred: size, use)
+extern s32 D_00591A1C;                // bytes read past the last request in its final sector
 
+// Starts a stream: clears the read state, sets the position and size from m
 s32 func_0015B860(MovieCtx* m) {
     D_00591A1C = 0;
     D_00591A20 = 0;
@@ -195,6 +207,8 @@ s32 func_0015B860(MovieCtx* m) {
     return 1;
 }
 
+// Reads the next size bytes of the stream into buff. A partly used last sector is read again, so
+// *arg2 is the offset in buff where the new bytes start
 s32 func_0015B8F8(s32 size, void* buff, s32* arg2, MovieCtx* m) {
     s32 sectors;
 
@@ -220,8 +234,10 @@ s32 func_0015B8F8(s32 size, void* buff, s32* arg2, MovieCtx* m) {
     return 1;
 }
 
-extern sceCdRMode D_0030D968;
+extern sceCdRMode D_0030D968; // read mode for re-issued reads (all zero: SCECdSpinMax)
 
+// Waits for the read to finish. On a CD error, or after 150 polls without a result, re-issues the
+// last request. If arg0 is set it keeps the display running while it waits (inferred from callees)
 s32 func_0015B9C8(s32 arg0, MovieCtx* m) {
     s32 stat;
     s32 paused;
