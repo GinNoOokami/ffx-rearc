@@ -1,7 +1,9 @@
 #include "common.h"
 #include "lib/movie.h"
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B320);
+extern sceCdRMode D_0030D960;
+
+sceCdRMode* func_0015B320(void) { return &D_0030D960; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B330);
 
