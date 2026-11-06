@@ -5,16 +5,25 @@
 #include "lib/sa_task.h"
 #include "lib/sasa.h"
 
-/*?*/ s32 func_002B3518(/*?*/ s32);
-void func_002B3650(s32);
+void func_206DB30(void);
 
+extern s8 D_0030D068;
+extern s32 movie_ready;
 extern s8 D_0030D086;
+extern s32 D_0030D088;
+extern s32 D_0030D090;
+extern s32 D_0030D094;
 
 extern char D_0056B1A8[]; // "movie_buff_org!=NULL"
 extern char D_0056B1C0[]; // "moviefunc.ac"
 
-extern s32 D_0058F9D0;
+extern void* movie_buff_org;
 extern MovieCtx* D_0058F9D4;
+extern s32 D_0058F9D8;
+extern s32 D_0058F9DC;
+extern s32 D_0058F9E8;
+extern s32 D_0058F9EC;
+extern /*?*/ u8 D_0058F9F0[0x2000];
 
 const char* movie_ver_get(void) { return "Nov 28 2001  18:32:44"; }
 
@@ -31,9 +40,6 @@ void func_001577D0(void) { func_002B3650(0x28F0); }
 s8 func_001577D8(void) { return D_0030D086; }
 
 void func_001577E8(void) { D_0030D086 = 1; }
-
-s32 func_002D93F8(); /* extern */
-extern /*?*/ u8 D_0058F9F0[0x2000];
 
 void func_001577F8(s32 arg0) {
     TaskGroupInit();
@@ -55,13 +61,29 @@ void func_001577F8(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00157898);
+void movie_init(void) {
+    movie_ready = 0;
+    D_0030D088 = 0;
+    movie_buff_org = NULL;
+    D_0058F9D4 = NULL;
+    D_0058F9D8 = 0;
+    D_0058F9DC = 0;
+    D_0058F9E8 = 0;
+    D_0058F9EC = 0;
+    D_0030D090 = 0;
+    D_0030D094 = 0;
+    D_0030D068 = 0;
+
+    if (func_002D93F8() != 0) { // devkit only?
+        func_206DB30();         // above retail PS2's addressable range (32mb)
+    }
+
+    func_001608B0();
+}
 
 void func_00157918(void) {}
 
 void func_00157920(void) {}
-
-extern s32 D_0030D094;
 
 void func_00157928(s32 arg0) {
     if (arg0 != 0) {
@@ -83,7 +105,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001583F0);
 void func_001584E0(void) {}
 
 void func_001584E8(s32 arg0) {
-    if (D_0058F9D0 == 0) {
+    if (movie_buff_org == NULL) {
         movie_err(D_0056B1A8, D_0056B1C0, 799);
     }
     D_0058F9D4->unk505C0 = D_0058F9D4->unk505C0 | arg0;

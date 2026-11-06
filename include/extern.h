@@ -55,6 +55,10 @@ void func_00179058(s32, const char*, const char*, ...);
 s32 func_001BD228(void);
 s32 func_0020D378(void);
 
+// 0x292DD8-0x2D19F8: (op) effect operations and op_md model drawing
+/*?*/ s32 func_002B3518(/*?*/ s32);
+void func_002B3650(s32);
+
 /* 0x2D1C60- */
 s32 func_002D1C60(void);
 void func_002D1C70(void (*)());
@@ -66,6 +70,7 @@ s32 func_002D6418(void);
 s32 func_002D6478(void);
 void func_002D8E20(const char* ch, const char* str, u32 len);
 s32 func_002D93E8(void);
+s32 func_002D93F8(void); // isDevkit ?
 
 /* data */
 extern s8 D_00565DF4;
