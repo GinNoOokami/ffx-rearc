@@ -1,7 +1,7 @@
 #include "common.h"
 #include "lib/movie.h"
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00157778);
+const char* func_00157778(void) { return "Nov 28 2001  18:32:44"; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", dbgAssert);
 

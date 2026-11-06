@@ -185,7 +185,7 @@ s32 func_0015B830(void) {
 }
 
 extern /*?*/ sceCdlFILE D_005919F8; // movie file; lsn is the stream position (inferred: size, use)
-extern s32 D_00591A1C;                // bytes read past the last request in its final sector
+extern s32 D_00591A1C;              // bytes read past the last request in its final sector
 
 // Starts a stream: clears the read state, sets the position and size from m
 s32 func_0015B860(MovieCtx* m) {
@@ -302,6 +302,6 @@ s8 func_0015BB88(MovieCtx* m) {
         D_00591A30 = 0;
         return 0;
     }
-    
+
     return 1;
 }
