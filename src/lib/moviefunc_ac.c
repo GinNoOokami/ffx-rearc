@@ -16,6 +16,7 @@ extern s8 D_0030D068;
 extern s32 movie_ready;
 extern s32 D_0030D070;
 extern s32 D_0030D080;
+extern s8 D_0030D084;
 extern s8 D_0030D085;
 extern s8 D_0030D086;
 extern s32 D_0030D088;
@@ -231,7 +232,26 @@ void func_001585B0(void) {
     D_0058F9D4 = NULL;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158640);
+void func_00158640(void) {
+    s8 var_2;
+
+    if (D_0030D084 != 0) {
+        D_0030D084 = 0;
+        func_0020D2A0();
+    }
+
+    if (D_0058F9D4 != NULL) {
+        D_0058F9D4->unk5076D = 0;
+        if (D_0058F9D4->unk50773 != 0) {
+            func_00173A70(0x800);
+        }
+    }
+
+    if (D_0030D085 != 0) {
+        func_001A9F98(0, 0, 0, 0, 0, 0);
+        D_0030D085 = 0;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001586D8);
 

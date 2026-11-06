@@ -52,13 +52,16 @@ void sa_printf_set(void* fn); // redirects printf to fn
 s32 func_001715A0(const char* fmt, ...);
 
 /* other game code */
+/*?*/ void func_00173A70(/*?*/ s32);
 void func_00179058(s32, const char*, const char*, ...);
+/*?*/ void func_001A9F98(/*?*/ s32, /*?*/ s32, /*?*/ s32, /*?*/ s32, /*?*/ s32, /*?*/ s32);
 /*?*/ s32 func_001ACEE8(char*); // getRegionCode?
 
 /* battle code */
 /*?*/ void func_001AD0E8();
 
 s32 func_001BD228(void);
+/*?*/ void func_0020D2A0();
 s32 func_0020D378(void);
 
 // 0x292DD8-0x2D19F8: (op) effect operations and op_md model drawing
