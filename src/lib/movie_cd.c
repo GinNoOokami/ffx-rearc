@@ -1,4 +1,5 @@
 #include <sdk/libcdvd.h>
+#include <sdk/sifdev.h>
 
 #include "common.h"
 #include "extern.h"
@@ -219,6 +220,61 @@ s32 func_0015B8F8(s32 size, void* buff, s32* arg2, MovieCtx* m) {
     return 1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B9C8);
+extern sceCdRMode D_0030D968;
+
+s32 func_0015B9C8(s32 arg0, MovieCtx* m) {
+    s32 stat;
+    s32 paused;
+    s32 count;
+    s32 result;
+
+    if (m->unk5075D) {
+        paused = 0;
+        for (;;) {
+            sceIoctl(m->fd, SCE_FS_EXECUTING, &stat);
+            if (stat == 0) {
+                D_00591A30 = 0;
+                return 1;
+            }
+            func_0015C7E8();
+            if (arg0) {
+                if (!paused) {
+                    paused = 1;
+                    func_0015A6A8(m);
+                }
+                func_0015DD98();
+            }
+        }
+    }
+    paused = 0;
+    for (;;) {
+        count = 0;
+        do {
+            result = func_0015B830();
+            if (result == 0) {
+                D_00591A30 = 0;
+                return 1;
+            }
+            if (result != -1) {
+                func_0015B330();
+                count = 0;
+                D_00591A30 = 1;
+                func_0015B348(m);
+                func_0015B490(D_00591A20, D_00591A28, D_00591A34, &D_0030D968, m);
+            }
+            func_0015C7E8();
+            if (arg0) {
+                if (!paused) {
+                    paused = 1;
+                    func_0015A6A8(m);
+                }
+                func_0015DD98();
+                func_00160B88();
+            }
+            count++;
+        } while (count < 150);
+        func_0015B490(D_00591A20, D_00591A28, D_00591A34, &D_0030D968, m);
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015BB88);

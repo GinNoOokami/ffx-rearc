@@ -15,6 +15,9 @@ void FlushCache(s32);
 const char* func_0011A480(void); // returns "sugimoto"
 void func_0011C348(s32);
 
+// 0x160988-0x1625F8: not split yet, between movie_str.c and libmscd.c
+void func_00160B88(void);
+
 /* HDD install: hddcopy.c */
 s32 func_00165EB8(void);
 void func_00165ED8(void);
