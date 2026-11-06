@@ -57,7 +57,11 @@ def make_context(c_file: Path, out: Path) -> None:
     # m2c's C parser reads "sizeof (T) * 8" (newlib's NFDBITS, in fd_set) as sizeof applied
     # to the cast "(T) *8". Bracketing every "sizeof (T)" restores the C meaning.
     text = out.read_text()
-    out.write_text(re.sub(r"sizeof \((\w+)\)", r"(sizeof (\1))", text))
+    text = re.sub(r"sizeof \((\w+)\)", r"(sizeof (\1))", text)
+    # ee-gcc's long is 64 bits, m2c's 32: it rejects Sony's GS register bitfields
+    # ("unsigned long pad19 : 45", eestruct.h). long long is 64 bits for both.
+    text = re.sub(r"(?<!long )\blong(\s+\w+\s*:)", r"long long\1", text)
+    out.write_text(text)
 
 
 def run_m2c(asm: Path, name: str, context: Path, m2c_args: list[str]) -> str:
