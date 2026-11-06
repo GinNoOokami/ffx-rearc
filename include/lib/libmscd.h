@@ -99,6 +99,7 @@ s32 CdReadRetry(s32 lsn, s32 size, void* buffer, sceCdRMode* mode, s32 group);
 void ReadQEntryUnpack(ReadQEntry*);
 void ReadQCallbackCall(ReadQEntry*);
 s32 ReadQLsnAdd(s32 lsn, void* buffer, u32 size, void* callback, ReadQEntry* arg4);
+void SaFileReadInit(s32 mode);
 ExFile* ExFileFind(s32, s32);
 s32 ExFileSizeGet(s32, s32);
 void func_001631C0(s8 arg0);

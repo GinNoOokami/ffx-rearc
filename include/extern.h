@@ -48,6 +48,10 @@ s32 func_001715A0(const char* fmt, ...);
 /* other game code */
 void func_00179058(s32, const char*, const char*, ...);
 /*?*/ s32 func_001ACEE8(char*); // getRegionCode?
+
+/* battle code */
+/*?*/ void func_001AD0E8();
+
 s32 func_001BD228(void);
 s32 func_0020D378(void);
 

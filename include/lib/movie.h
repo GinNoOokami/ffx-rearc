@@ -127,6 +127,7 @@ sceCdRMode* func_0015B320(void);
 void func_0015B330(void);
 s32 func_0015B3F8(s32 arg0);
 s32 func_0015B778(u32 lsn, s32 size, void* buff, MovieCtx* m);
+void func_0015B7E8(s32 arg0);
 s32* func_0015B810(void (*callback)(s32));
 s32 func_0015B830(void);
 s32 func_0015B9C8(s32 arg0, MovieCtx* m);

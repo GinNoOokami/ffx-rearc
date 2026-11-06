@@ -53,6 +53,7 @@ s32 task_create_asm(TaskThreadFunc fn, s32 unk, s32 bucket);
 s32 task_run_asm(void);
 void task_wait(s32);
 
+void TaskGroupInit(void);
 SaTask* TaskBuffAlloc(s32 n);
 
 #endif

@@ -1,5 +1,8 @@
 #include "common.h"
+#include "extern.h"
 #include "lib/movie.h"
+#include "lib/libmscd.h"
+#include "lib/sa_task.h"
 
 /*?*/ s32 func_002B3518(/*?*/ s32);
 void func_002B3650(s32);
@@ -18,7 +21,28 @@ s8 func_001577D8(void) { return D_0030D086; }
 
 void func_001577E8(void) { D_0030D086 = 1; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001577F8);
+s32 func_002D93F8(); /* extern */
+extern /*?*/ u8 D_0058F9F0[0x2000];
+
+void func_001577F8(s32 arg0) {
+    TaskGroupInit();
+    sceCdInitEeCB(30, D_0058F9F0, 0x2000);
+    func_0015B810(func_0015B7E8);
+
+    if (func_002D93E8() == 1) {
+        if (arg0 == 0) {
+            SaFileReadInit(0);
+        } else {
+            SaFileReadInit(1);
+        }
+
+        if (func_002D93F8() != 0) {
+            func_001AD0E8();
+        }
+    } else {
+        SaFileReadInit(1);
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00157898);
 
