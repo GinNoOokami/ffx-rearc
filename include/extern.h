@@ -22,6 +22,9 @@ void* func_0011A538(s32* out);
 void func_0011A5A0(s32, s32);
 void func_0011C348(s32);
 
+// 0x126108-0x157778: not split yet, before moviefunc.ac (event script VM and native functions)
+s32 func_0013CEB8(s32, s32);
+
 // 0x160988-0x1625F8: not split yet, between movie_str.c and libmscd.c
 void func_00160B88(void);
 

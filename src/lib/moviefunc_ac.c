@@ -17,6 +17,8 @@ typedef struct {
     /* 0xF715D */ s8 unkF715D;
 } Unk0058F9E0;
 
+// Likely the script call's argument stack (inferred): func_0013CEB8 reads a count at +0, values from +4 and
+// type bytes at +0x54, which as { s32 count; s32 values[20]; u8 types[20]; } is 0x68 bytes.
 typedef struct {
     s32 pad[26];
 } UnkStructSize68; // size: 0x68
@@ -366,7 +368,11 @@ s32 func_00158E60(s32 unused1, s32 unused2, UnkStructSize68 unk) { return 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158F28);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158F88);
+s32 func_00158F88(s32 arg0, s32 arg1, s32 arg2) {
+    s32 result = func_0013CEB8(arg0, arg2);
+    D_0030D070 = result % 2;
+    return 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158FC8);
 
