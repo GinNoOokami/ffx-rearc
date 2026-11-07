@@ -388,7 +388,7 @@ s32 func_00159030(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159090);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159100);
+s32 func_00159100(void) { return (func_002D6418() != 0) ? 0 : 5; }
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/moviefunc_ac", D_0056B378);
 
