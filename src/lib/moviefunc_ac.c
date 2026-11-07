@@ -9,6 +9,9 @@
 #include "lib/sasa.h"
 #include "mem.h"
 
+#define FPS_NTSC 30
+#define FPS_PAL 25
+
 typedef struct {
     /* 0x00000 */ u8 unk0[0xF7140];
     /* 0xF7140 */ u32 unkF7140; // flags
@@ -307,12 +310,17 @@ s32 func_001588D8(void) {
     if (func_002D94F8() == 0) {
         return D_0030D08C;
     }
-    return (s32)(D_0030D08C * 0x1E) / 25;
+    return D_0030D08C * FPS_NTSC / FPS_PAL;
 }
 
 s32 movie_frame_pal_resulti(void) { return D_0030D08C; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158938);
+s32 func_00158938(void) {
+    if (func_002D94F8() == 0) {
+        return D_0030D08C;
+    }
+    return D_0030D08C * FPS_NTSC / FPS_PAL; // PAL mode: scale from 25 -> 30 frames a second
+}
 
 s32 func_00158988(void) {
     if ((movie_buff_org == NULL) || (movie_ready == 0)) {
