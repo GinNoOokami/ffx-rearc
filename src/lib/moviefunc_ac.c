@@ -408,7 +408,18 @@ void movie_stop_prog(void) {
 // Block copy of UnkStructSize68 creates an inline memcpy to the local stack frame
 s32 func_00158E60(s32 unused1, s32 unused2, UnkStructSize68 unk) { return 0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", movie_pause_resulti);
+s32 movie_pause_resulti(s32 arg0, s32 arg1, s32 arg2) {
+    if (movie_buff_org == NULL || !movie_ready) {
+        return 0;
+    }
+    
+    if (func_0013CEB8(arg0, arg2) == 0) {
+        func_00158548(0x40);
+    } else {
+        func_001584E8(0x40);
+    }
+    return 0;
+}
 
 s32 movie_ch_resulti(s32 arg0, s32 arg1, s32 arg2) {
     s32 result = func_0013CEB8(arg0, arg2);
