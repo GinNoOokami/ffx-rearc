@@ -491,7 +491,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A240);
 
 s32 func_0015A278(s32 unused1, s32 unused2, UnkStructSize68 unk) { return 0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A340);
+void func_0015A340(s32 unused, s32* arg1) { *arg1 = 0; }
 
 s32 func_0015A348(s32 arg0, s32* arg1) {
     switch (D_0030D090) {
