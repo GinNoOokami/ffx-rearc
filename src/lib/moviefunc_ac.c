@@ -17,6 +17,10 @@ typedef struct {
     /* 0xF715D */ s8 unkF715D;
 } Unk0058F9E0;
 
+typedef struct {
+    s32 pad[26];
+} UnkStructSize68; // size: 0x68
+
 void func_2070000(s32);
 void func_20727C8(void);
 void func_206DB30(void);
@@ -348,10 +352,6 @@ void movie_stop_prog(void) {
     D_0030D090 = 0;
 }
 
-typedef struct {
-    s32 pad[0x1A];
-} UnkStructSize68; // placeholder name/layout
-
 // Block copy of UnkStructSize68 creates an inline memcpy to the local stack frame
 s32 func_00158E60(u8* unused1, u8* unused2, UnkStructSize68 unk) { return 0; }
 
@@ -393,7 +393,7 @@ void func_00159B20(void) {}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159B28);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159BA0);
+s32 func_00159BA0(u8* unused1, u8* unused2, UnkStructSize68 unk) { return 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159C68);
 
