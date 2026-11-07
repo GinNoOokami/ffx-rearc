@@ -6,6 +6,13 @@
 #include "lib/libmscd.h"
 #include "lib/sa_task.h"
 #include "lib/sasa.h"
+#include "mem.h"
+
+typedef struct {
+    /* 0x00000 */ u8 unk0[0xF715C];
+    /* 0xF715C */ s8 unkF715C;
+    /* 0xF715D */ s8 unkF715D;
+} Unk0058F9E0;
 
 void func_2070000(s32);
 void func_20727C8(void);
@@ -31,8 +38,9 @@ extern char D_0056B1C0[]; // "moviefunc.ac"
 
 extern void* movie_buff_org;
 extern MovieCtx* D_0058F9D4;
-extern s32 D_0058F9D8;
-extern s32 D_0058F9DC;
+extern void* D_0058F9D8;
+extern void* D_0058F9DC;
+extern Unk0058F9E0* D_0058F9E0;
 extern s32 D_0058F9E8;
 extern s32 D_0058F9EC;
 extern /*?*/ u8 D_0058F9F0[0x2000];
@@ -78,8 +86,8 @@ void movie_init(void) {
     D_0030D088 = 0;
     movie_buff_org = NULL;
     D_0058F9D4 = NULL;
-    D_0058F9D8 = 0;
-    D_0058F9DC = 0;
+    D_0058F9D8 = NULL;
+    D_0058F9DC = NULL;
     D_0058F9E8 = 0;
     D_0058F9EC = 0;
     D_0030D090 = 0;
@@ -257,7 +265,27 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001586D8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158738);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158748);
+void func_00158748(void) {
+    D_0058F9E0->unkF715D = 1;
+    do {
+        D_0030D098->run();
+    } while (D_0058F9E0->unkF715D);
+
+    func_00160098();
+    if (D_0058F9E0->unkF715C) {
+        func_0011D590(D_0058F9DC, 10);
+        func_0011D590(D_0058F9D8, 10);
+    }
+
+    D_0030D098->remove();
+    D_0030D098 = NULL;
+    D_0058F9D8 = NULL;
+    D_0058F9DC = NULL;
+    D_0058F9E0 = NULL;
+    D_0030D088 = 0;
+    D_0030D090 = 0;
+    D_0030D068 = 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158848);
 

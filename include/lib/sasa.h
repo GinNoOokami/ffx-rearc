@@ -19,8 +19,9 @@ void func_0015C588(s32);
 
 // movie_str.c
 
-void func_00160958(void);
+void func_00160098();
 void func_001608B0(void);
+void func_00160958(void);
 
 // libmscd.c
 
