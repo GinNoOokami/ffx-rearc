@@ -495,7 +495,12 @@ s32 func_0015A100(void) {
 
 void func_0015A238(void) {}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A240);
+s32 func_0015A240(void) {
+    if (movie_buff_org == NULL) {
+        return 5;
+    }
+    return !(D_0058F9D4->unk505C0 & 0x1000) ? 0 : 5;
+}
 
 s32 func_0015A278(s32 unused1, s32 unused2, UnkStructSize68 unk) { return 0; }
 
