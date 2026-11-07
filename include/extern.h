@@ -7,6 +7,7 @@
 #include "common.h"
 #include "lib/libmscd.h"
 #include "lib/sa_task.h"
+#include "lib/sasa.h"
 
 /* SDK: kernel */
 void FlushCache(s32);
@@ -52,6 +53,7 @@ void sa_printf_set(void* fn); // redirects printf to fn
 s32 func_001715A0(const char* fmt, ...);
 
 /* other game code */
+/*?*/ void func_00173A50(/*?*/ s32);
 /*?*/ void func_00173A70(/*?*/ s32);
 void func_00179058(s32, const char*, const char*, ...);
 /*?*/ void func_001A9F98(/*?*/ s32, /*?*/ s32, /*?*/ s32, /*?*/ s32, /*?*/ s32, /*?*/ s32);
@@ -63,6 +65,7 @@ void func_00179058(s32, const char*, const char*, ...);
 s32 func_001BD228(void);
 /*?*/ void func_0020D2A0();
 s32 func_0020D378(void);
+void func_00254500(MovieCtx*);
 
 // 0x292DD8-0x2D19F8: (op) effect operations and op_md model drawing
 /*?*/ s32 func_002B3518(/*?*/ s32);

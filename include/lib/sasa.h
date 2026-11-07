@@ -6,6 +6,9 @@
 // Functions the lib files call across files (and game code calls into). Struct types stay in their
 // area headers (lib/movie.h, lib/libmscd.h, ...).
 
+// Typedefs
+typedef struct MovieCtx MovieCtx;
+
 // moviefunc.ac
 
 // movie_err: called with an expression or message string, a file name and a line number
@@ -19,6 +22,7 @@ void func_0015C588(s32);
 
 // movie_str.c
 
+/*?*/ void func_0015D570(MovieCtx*, /*?*/ s32);
 void func_00160098();
 void func_001608B0(void);
 void func_00160958(void);

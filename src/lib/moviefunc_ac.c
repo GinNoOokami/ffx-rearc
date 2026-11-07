@@ -17,11 +17,11 @@ typedef struct {
 void func_2070000(s32);
 void func_20727C8(void);
 void func_206DB30(void);
-void func_00254500(MovieCtx*);
 
 extern s8 D_0030D068;
 extern s32 movie_ready;
 extern s32 D_0030D070;
+extern s32 D_0030D07C;
 extern s32 D_0030D080;
 extern s8 D_0030D084;
 extern s8 D_0030D085;
@@ -241,8 +241,6 @@ void func_001585B0(void) {
 }
 
 void func_00158640(void) {
-    s8 var_2;
-
     if (D_0030D084 != 0) {
         D_0030D084 = 0;
         func_0020D2A0();
@@ -311,7 +309,41 @@ INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/moviefunc_ac", D_0056B1C0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158A88);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", movie_stop_prog);
+void movie_stop_prog(void) {
+    switch (D_0030D090) {
+    case 1:
+        if (movie_buff_org == NULL || movie_ready == 0) {
+            return;
+        }
+
+        D_0058F9D4->unk50772 = 0;
+        func_0015D570(D_0058F9D4, 0);
+
+        if (D_0030D080 != 0) {
+            func_0011A5A0(0, 0);
+            D_0030D080 = 0;
+            func_00158640();
+            func_001585B0();
+        } else {
+            func_00158640();
+            func_001585B0();
+        }
+
+        if (D_0030D07C & 0x01000000) {
+            func_00173A50(0x01000000);
+        }
+        break;
+    case 2:
+        if ((D_0058F9D8 == NULL) || (D_0058F9DC == NULL)) {
+            return;
+        }
+        func_00158748();
+        break;
+    }
+
+    movie_ready = 0;
+    D_0030D090 = 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158E60);
 

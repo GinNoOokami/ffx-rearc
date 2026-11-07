@@ -4,8 +4,9 @@
 #include <sdk/libcdvd.h>
 
 #include "common.h"
+#include "lib/sasa.h"
 
-typedef struct {
+struct MovieCtx {
     /* 0x00000 */ u8 pad00000[0x460E8];
     /* 0x460E8 */ s32 unk460E8;
     /* 0x460EC */ s32 unk460EC;
@@ -116,7 +117,7 @@ typedef struct {
     /* 0x50772 */ s8 unk50772;
     /* 0x50773 */ s8 unk50773;
     /* 0x50774 */ u8 pad50774[0x50780 - 0x50774];
-} MovieCtx; // size: 0x50780
+}; // size: 0x50780
 
 // moviefunc.ac
 s32 func_0015A530(void);
