@@ -1,3 +1,4 @@
+#include <string.h>
 #include <sdk/libgraph.h>
 
 #include "common.h"
@@ -347,7 +348,12 @@ void movie_stop_prog(void) {
     D_0030D090 = 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158E60);
+typedef struct {
+    s32 pad[0x1A];
+} UnkStructSize68; // placeholder name/layout
+
+// Block copy of UnkStructSize68 creates an inline memcpy to the local stack frame
+s32 func_00158E60(u8* unused1, u8* unused2, UnkStructSize68 unk) { return 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158F28);
 
