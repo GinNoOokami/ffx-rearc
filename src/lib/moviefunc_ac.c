@@ -348,7 +348,11 @@ s32 movie_op_frame_draw_acc_path3_resulti(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158A48);
+void func_00158A48(void) {
+    if (D_0030D090 == 1 && movie_buff_org != NULL && movie_ready != 0) {
+        func_001584E8(8);
+    }
+}
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/moviefunc_ac", D_0056B1A8);
 
