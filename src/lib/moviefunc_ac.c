@@ -407,7 +407,50 @@ void func_00159E60(s32 arg0, s32* arg1, s32* arg2) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159EA8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A100);
+s32 func_0015A100(void) {
+    switch (D_0030D090) {
+    case 1:
+        if (movie_buff_org != NULL) {
+            if (!(D_0058F9D4->unk505C0 & 0x8000)) {
+                return 0;
+            }
+
+            if (D_0030D080) {
+                func_0011A5A0(0, 0);
+                D_0030D080 = 0;
+                func_00158640();
+                func_001585B0();
+                if (D_0030D07C & 0x01000000) {
+                    func_00173A50(0x01000000);
+                }
+                return 0;
+            }
+
+            func_00158640();
+            func_001585B0();
+            if (D_0030D07C & 0x01000000) {
+                func_00173A50(0x01000000);
+            }
+        }
+        return 1;
+    case 2:
+        if (D_0058F9D8 == NULL) {
+            return 1;
+        }
+
+        if (D_0058F9E0->unkF7140 & 0x80) {
+            return 0;
+        }
+
+        if (D_0058F9E0->unkF7140 & 0x2000) {
+            func_00158748();
+            return 1;
+        }
+        return 0;
+    default:
+        return 1;
+    }
+}
 
 void func_0015A238(void) {}
 
