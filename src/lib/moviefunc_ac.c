@@ -413,7 +413,13 @@ s32 movie_vol_resulti(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", movie_start_debug_init);
+void movie_start_debug_init(s32 arg0, s32* arg1, s32 arg2) {
+    s32 val1 = func_0013CEB8(arg0, arg2);
+    s32 val2 = func_0013AD80(arg0, func_0013CEB8(arg0, arg2));
+
+    arg1[0] = val1;
+    arg1[1] = val2;
+}
 
 s32 movie_start_debug_exec(void) { return (func_002D6418() != 0) ? 0 : 5; }
 
@@ -442,7 +448,7 @@ void func_00159A68(s32 arg0, s32* arg1, s32 arg2) {
     s32 val2;
 
     func_002D6418();
-    
+
     val1 = func_0013CEB8(arg0, arg2);
     val2 = func_0013CEB8(arg0, arg2);
     arg1[0] = val1;
