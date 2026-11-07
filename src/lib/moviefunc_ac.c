@@ -313,7 +313,25 @@ void func_00158748(void) {
     D_0030D068 = 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", movie_status_resulti);
+u32 movie_status_resulti(void) {
+    switch (D_0030D090) {
+    case 1:
+        if (movie_buff_org == NULL || !movie_ready) {
+            return 0;
+        }
+        return D_0058F9D4->unk505C0;
+    case 2:
+        if (D_0058F9D8 == NULL) {
+            return 0;
+        }
+        if (D_0058F9DC == NULL) {
+            return 0;
+        }
+        return D_0058F9E0->unkF7140;
+    }
+
+    return 0;
+}
 
 s32 func_001588D8(void) {
     if (func_002D94F8() == 0) {
@@ -412,7 +430,7 @@ s32 movie_pause_resulti(s32 arg0, s32 arg1, s32 arg2) {
     if (movie_buff_org == NULL || !movie_ready) {
         return 0;
     }
-    
+
     if (func_0013CEB8(arg0, arg2) == 0) {
         func_00158548(0x40);
     } else {
