@@ -58,7 +58,7 @@ struct MovieCtx {
     /* 0x505B4 */ s32 unk505B4;
     /* 0x505B8 */ s32 unk505B8;
     /* 0x505BC */ s32 unk505BC;
-    /* 0x505C0 */ u32 unk505C0;
+    /* 0x505C0 */ u32 unk505C0; // flags
     /* 0x505C4 */ char unk505C4[0x80];
     /* 0x50644 */ char unk50644[0x80];
     /* 0x506C4 */ s32 unk506C4;

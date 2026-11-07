@@ -9,7 +9,9 @@
 #include "mem.h"
 
 typedef struct {
-    /* 0x00000 */ u8 unk0[0xF715C];
+    /* 0x00000 */ u8 unk0[0xF7140];
+    /* 0xF7140 */ u32 unkF7140; // flags
+    /* 0xF7144 */ u8 unkF7144[0xF715C - 0xF7144];
     /* 0xF715C */ s8 unkF715C;
     /* 0xF715D */ s8 unkF715D;
 } Unk0058F9E0;
@@ -415,7 +417,46 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A278);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A340);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A348);
+s32 func_0015A348(s32 arg0, s32* arg1) {
+    switch (D_0030D090) {
+    case 1:
+        if (movie_buff_org != NULL) {
+            if (*arg1 == 0) {
+                if (D_0058F9D4->unk505C0 & 0x8000) {
+                    *arg1 = D_0030D090;
+                    if (D_0030D080) {
+                        func_0011A5A0(0, 0);
+                        D_0030D080 = 0;
+                    }
+                    func_00158640();
+                    func_001585B0();
+                }
+                return 0;
+            }
+
+            if (D_0030D07C & 0x01000000) {
+                func_00173A50(0x01000000);
+            }
+        }
+        return 5;
+    case 2:
+        if (D_0058F9D8 == NULL) {
+            return 5;
+        }
+
+        if (D_0058F9E0->unkF7140 & 0x80) {
+            return 0;
+        }
+
+        if (D_0058F9E0->unkF7140 & 0x2000) {
+            func_00158748();
+            return 5;
+        }
+        return 0;
+    default:
+        return 5;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A468);
 
