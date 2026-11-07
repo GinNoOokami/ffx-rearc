@@ -445,7 +445,18 @@ s32 movie_ch_resulti(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158FC8);
+void func_00158FC8(void) {
+    if (func_001BF2B8()->unk0_7) {
+        D_0030D070 = 1;
+    } else {
+        D_0030D070 = 0;
+    }
+
+    if (movie_buff_org != NULL) {
+        D_0058F9D4->unk50714 = D_0030D070;
+        D_0058F9D4->unk506C8 = D_0030D070;
+    }
+}
 
 s32 movie_vol_resulti(s32 arg0, s32 arg1, s32 arg2) {
     s32 val1 = func_0013CEB8(arg0, arg2);

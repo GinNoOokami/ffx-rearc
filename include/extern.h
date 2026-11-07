@@ -68,6 +68,12 @@ void func_00179058(s32, const char*, const char*, ...);
 /*?*/ void func_001AD0E8();
 
 s32 func_001BD228(void);
+// Flags word D_0031CE5C, read and written one bit at a time (bit 16 by func_001BD228).
+typedef struct {
+    u32 unk0_0 : 7;
+    u32 unk0_7 : 1;
+} Unk0031CE5C;
+Unk0031CE5C* func_001BF2B8(void); // returns &D_0031CE5C
 /*?*/ void func_0020D2A0();
 s32 func_0020D378(void);
 void func_00254500(MovieCtx*);
