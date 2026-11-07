@@ -31,6 +31,8 @@ void func_206DB30(void);
 extern s8 D_0030D068;
 extern s32 movie_ready;
 extern s32 D_0030D070;
+extern s32 D_0030D074;
+extern s32 D_0030D078;
 extern s32 D_0030D07C;
 extern s32 D_0030D080;
 extern s8 D_0030D084;
@@ -376,7 +378,13 @@ s32 func_00158F88(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158FC8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159030);
+s32 func_00159030(s32 arg0, s32 arg1, s32 arg2) {
+    s32 val1 = func_0013CEB8(arg0, arg2);
+    s32 val2 = func_0013CEB8(arg0, arg2);
+    D_0030D078 = val1;
+    D_0030D074 = val2;
+    return 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159090);
 
