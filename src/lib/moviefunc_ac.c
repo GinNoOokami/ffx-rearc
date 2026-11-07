@@ -353,7 +353,7 @@ void movie_stop_prog(void) {
 }
 
 // Block copy of UnkStructSize68 creates an inline memcpy to the local stack frame
-s32 func_00158E60(u8* unused1, u8* unused2, UnkStructSize68 unk) { return 0; }
+s32 func_00158E60(s32 unused1, s32 unused2, UnkStructSize68 unk) { return 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158F28);
 
@@ -393,7 +393,7 @@ void func_00159B20(void) {}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159B28);
 
-s32 func_00159BA0(u8* unused1, u8* unused2, UnkStructSize68 unk) { return 0; }
+s32 func_00159BA0(s32 unused1, s32 unused2, UnkStructSize68 unk) { return 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159C68);
 
@@ -462,7 +462,7 @@ void func_0015A238(void) {}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A240);
 
-s32 func_0015A278(u8* unused1, u8* unused2, UnkStructSize68 unk) { return 0; }
+s32 func_0015A278(s32 unused1, s32 unused2, UnkStructSize68 unk) { return 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A340);
 
@@ -507,6 +507,6 @@ s32 func_0015A348(s32 arg0, s32* arg1) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A468);
+s32 func_0015A468(s32 unused1, s32 unused2, UnkStructSize68 unk) { return 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A530);
