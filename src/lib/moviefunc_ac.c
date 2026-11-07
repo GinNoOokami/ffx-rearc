@@ -21,6 +21,7 @@ typedef struct {
     s32 pad[26];
 } UnkStructSize68; // size: 0x68
 
+void func_00159630(void);
 void func_2070000(s32);
 void func_20727C8(void);
 void func_206DB30(void);
@@ -304,7 +305,10 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158988);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001589C0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001589F8);
+s32 func_001589F8(void) {
+    func_00159630();
+    return 1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158A18);
 
