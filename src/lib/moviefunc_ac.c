@@ -402,7 +402,7 @@ INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/moviefunc_ac", D_0056B3B0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159348);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159620);
+void func_00159620(s32 arg0) { D_0030D080 = arg0; }
 
 void func_00159630(void) {
     if (movie_buff_org != NULL) {
