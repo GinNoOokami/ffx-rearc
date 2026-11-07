@@ -437,7 +437,17 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159668);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001596A8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159A68);
+void func_00159A68(s32 arg0, s32* arg1, s32 arg2) {
+    s32 val1;
+    s32 val2;
+
+    func_002D6418();
+    
+    val1 = func_0013CEB8(arg0, arg2);
+    val2 = func_0013CEB8(arg0, arg2);
+    arg1[0] = val1;
+    arg1[1] = val2;
+}
 
 s32 func_00159AD0(void) { return (func_002D6418() != 0) ? 0 : 5; }
 
