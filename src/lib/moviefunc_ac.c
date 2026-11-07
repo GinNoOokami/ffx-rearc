@@ -273,7 +273,10 @@ void func_00158640(void) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001586D8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158738);
+void func_00158738(s32* arg0) {
+    arg0[0] = 0;
+    arg0[1] = 0;
+}
 
 void func_00158748(void) {
     D_0058F9E0->unkF715D = 1;
