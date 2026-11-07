@@ -37,7 +37,7 @@ extern s32 movie_ready;
 extern s32 D_0030D070;
 extern s32 D_0030D074;
 extern s32 D_0030D078;
-extern s32 D_0030D07C;
+extern s32 D_0030D07C; // flags
 extern s32 D_0030D080;
 extern s8 D_0030D084;
 extern s8 D_0030D085;
@@ -452,7 +452,15 @@ void func_00159630(void) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159668);
+// An inline method to test the flags is the only way found to match func_00159668
+// gcc will share a single register slot for the flag constant without it
+static inline s32 isFlag1000000Set(s32 val) { return val & 0x01000000; }
+void func_00159668(void) {
+    D_0030D07C = func_00173A98();
+    if (isFlag1000000Set(D_0030D07C)) {
+        func_00173A70(0x01000000);
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001596A8);
 

@@ -59,6 +59,7 @@ s32 func_001715A0(const char* fmt, ...);
 /* other game code */
 /*?*/ void func_00173A50(/*?*/ s32);
 /*?*/ void func_00173A70(/*?*/ s32);
+u32 func_00173A98();
 void func_00179058(s32, const char*, const char*, ...);
 /*?*/ void func_001A9F98(/*?*/ s32, /*?*/ s32, /*?*/ s32, /*?*/ s32, /*?*/ s32, /*?*/ s32);
 /*?*/ s32 func_001ACEE8(char*); // getRegionCode?
