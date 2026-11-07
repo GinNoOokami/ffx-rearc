@@ -309,7 +309,12 @@ s32 movie_frame_pal_resulti(void) { return D_0030D08C; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158938);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158988);
+s32 func_00158988(void) {
+    if ((movie_buff_org == NULL) || (movie_ready == 0)) {
+        return 0xFFFF;
+    }
+    return D_0058F9D4->unk50708;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001589C0);
 
