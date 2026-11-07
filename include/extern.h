@@ -68,6 +68,7 @@ s32 func_0020D378(void);
 void func_00254500(MovieCtx*);
 
 // 0x292DD8-0x2D19F8: (op) effect operations and op_md model drawing
+/*?*/ void func_002B2DF8(s32);
 /*?*/ s32 func_002B3518(/*?*/ s32);
 void func_002B3650(s32);
 

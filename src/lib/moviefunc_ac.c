@@ -297,9 +297,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158848);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001588D8);
 
-s32 func_00158928(void) {
-    return D_0030D08C;
-}
+s32 func_00158928(void) { return D_0030D08C; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158938);
 
@@ -312,7 +310,12 @@ s32 func_001589F8(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158A18);
+s32 func_00158A18(void) {
+    s32 out;
+    func_0011A538(&out);
+    func_002B2DF8(out & 1);
+    return 1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158A48);
 
