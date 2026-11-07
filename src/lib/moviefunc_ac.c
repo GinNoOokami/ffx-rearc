@@ -301,11 +301,11 @@ void func_00158748(void) {
     D_0030D068 = 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158848);
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", movie_status_resulti);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001588D8);
 
-s32 func_00158928(void) { return D_0030D08C; }
+s32 movie_frame_pal_resulti(void) { return D_0030D08C; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158938);
 
@@ -318,7 +318,7 @@ s32 func_001589F8(void) {
     return 1;
 }
 
-s32 func_00158A18(void) {
+s32 movie_op_frame_draw_acc_path3_resulti(void) {
     s32 out;
     func_0011A538(&out);
     func_002B2DF8(out & 1);
@@ -372,9 +372,9 @@ void movie_stop_prog(void) {
 // Block copy of UnkStructSize68 creates an inline memcpy to the local stack frame
 s32 func_00158E60(s32 unused1, s32 unused2, UnkStructSize68 unk) { return 0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158F28);
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", movie_pause_resulti);
 
-s32 func_00158F88(s32 arg0, s32 arg1, s32 arg2) {
+s32 movie_ch_resulti(s32 arg0, s32 arg1, s32 arg2) {
     s32 result = func_0013CEB8(arg0, arg2);
     D_0030D070 = result % 2;
     return 0;
@@ -382,7 +382,7 @@ s32 func_00158F88(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158FC8);
 
-s32 func_00159030(s32 arg0, s32 arg1, s32 arg2) {
+s32 movie_vol_resulti(s32 arg0, s32 arg1, s32 arg2) {
     s32 val1 = func_0013CEB8(arg0, arg2);
     s32 val2 = func_0013CEB8(arg0, arg2);
     D_0030D078 = val1;
@@ -390,9 +390,9 @@ s32 func_00159030(s32 arg0, s32 arg1, s32 arg2) {
     return 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159090);
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", movie_start_debug_init);
 
-s32 func_00159100(void) { return (func_002D6418() != 0) ? 0 : 5; }
+s32 movie_start_debug_exec(void) { return (func_002D6418() != 0) ? 0 : 5; }
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/moviefunc_ac", D_0056B378);
 
@@ -400,7 +400,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159128);
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/moviefunc_ac", D_0056B3B0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159348);
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", movie_start_debug_resulti);
 
 void func_00159620(s32 arg0) { D_0030D080 = arg0; }
 
