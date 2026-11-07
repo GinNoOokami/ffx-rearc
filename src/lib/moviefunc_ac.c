@@ -469,7 +469,15 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159B28);
 
 s32 func_00159BA0(s32 unused1, s32 unused2, UnkStructSize68 unk) { return 0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159C68);
+void func_00159C68(void) {
+    if (movie_buff_org != NULL && movie_ready != 0) {
+        if (!(D_0058F9D4->unk505C0 & 0x8000)) {
+            if (D_0058F9D4->unk505C0 & 0x100) {
+                func_00158548(0x100);
+            }
+        }
+    }
+}
 
 // The buffer behind D_0058F9E0 is allocated with 63 spare bytes so the pointer can be rounded
 // up to a 64-byte boundary (func_00159EA8).
