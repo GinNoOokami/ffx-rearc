@@ -481,12 +481,9 @@ void func_00159630(void) {
     }
 }
 
-// An inline method to test the flags is the only way found to match func_00159668
-// gcc will share a single register slot for the flag constant without it
-static inline s32 isFlag1000000Set(s32 val) { return val & 0x01000000; }
 void func_00159668(void) {
     D_0030D07C = func_00173A98();
-    if (isFlag1000000Set(D_0030D07C)) {
+    if (D_0030D07C & 0x01000000) {
         func_00173A70(0x01000000);
     }
 }
