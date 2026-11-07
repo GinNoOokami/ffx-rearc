@@ -462,7 +462,7 @@ void func_0015A238(void) {}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A240);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A278);
+s32 func_0015A278(u8* unused1, u8* unused2, UnkStructSize68 unk) { return 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A340);
 
