@@ -303,7 +303,12 @@ void func_00158748(void) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", movie_status_resulti);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001588D8);
+s32 func_001588D8(void) {
+    if (func_002D94F8() == 0) {
+        return D_0030D08C;
+    }
+    return (s32)(D_0030D08C * 0x1E) / 25;
+}
 
 s32 movie_frame_pal_resulti(void) { return D_0030D08C; }
 

@@ -87,6 +87,7 @@ s32 func_002D6478(void);
 void func_002D8E20(const char* ch, const char* str, u32 len);
 s32 func_002D93E8(void);
 s32 func_002D93F8(void); // isDevkit ?
+s32 func_002D94F8();
 
 /* data */
 extern s8 D_00565DF4;
