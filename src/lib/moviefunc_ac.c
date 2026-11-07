@@ -275,7 +275,16 @@ void func_00158640(void) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001586D8);
+void func_001586D8(void) {
+    if (D_0030D085 != 0) {
+        if (D_0058F9D4 != NULL) {
+            D_0058F9D4->unk5076D = 0;
+        }
+
+        func_001A9F98(0, 0, 0, 0, 0, 0);
+        D_0030D085 = 0;
+    }
+}
 
 void func_00158738(s32* arg0) {
     arg0[0] = 0;
