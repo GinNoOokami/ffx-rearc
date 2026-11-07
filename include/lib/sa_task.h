@@ -2,6 +2,7 @@
 #define SA_TASK_H
 
 #include "common.h"
+#include "lib/sasa.h"
 
 /* Task buffer: TaskBuffSize(n) bytes from TaskBuffAlloc(n), set up by TaskBuffInit and registered in
  * task_group[group].
@@ -17,18 +18,29 @@
 // A thread's entry point, started by TaskCreate
 typedef void (*TaskThreadFunc)(void);
 
-typedef struct {
-    /* 0x00 */ void (*run)(void);                          // TaskRun0..TaskRun7
-    /* 0x04 */ void (*remove)(void);                       // TaskRemove0..TaskRemove7
-    /* 0x08 */ s32 (*create)(TaskThreadFunc fn, s32, s32); // TaskCreate0..TaskCreate7: adds a thread running fn
-    /* 0x0C */ s32 slots;                                  // 16-aligned after the header
-    /* 0x10 */ s32 save_area;                              // register save area, right after the slots
-    /* 0x14 */ s32 queue;                                  // run queue, after the save area
+struct SaTask {
+    /* 0x00 */ void (*run)(void);                                // TaskRun0..TaskRun7
+    /* 0x04 */ void (*remove)(void);                             // TaskRemove0..TaskRemove7
+    /* 0x08 */ TaskSlot* (*create)(TaskThreadFunc fn, s32, s32); // TaskCreate0..TaskCreate7: adds a thread running fn
+    /* 0x0C */ s32 slots;                                        // 16-aligned after the header
+    /* 0x10 */ s32 save_area;                                    // register save area, right after the slots
+    /* 0x14 */ s32 queue;                                        // run queue, after the save area
     /* 0x18 */ s32 slot_num;
     /* 0x1C */ s32 ticks; // +1 per TaskRun
     /* 0x20 */ s32 group; // index in task_group
     /* 0x24 */ s32 owned; // nonzero: TaskRemove frees it
-} SaTask;                 // size: 0x28
+}; // size: 0x28
+
+// A thread: its saved context (read and written by the hand-written task_*_asm code) and its stack
+struct TaskSlot {
+    /* 0x000 */ s32 args[4];    // the thread function's a0-a3
+    /* 0x010 */ u128 unk10;     // task_create_asm's 2nd argument
+    /* 0x020 */ u128 bucket;    // task_create_asm's 3rd argument: the run-queue bucket
+    /* 0x030 */ u128 regs[13];  // s0-s7, ra, sp, fp, gp, k1; s0 = the thread function, ra = 0: free slot
+    /* 0x100 */ u128 fregs[32]; // f0-f31
+    /* 0x300 */ u128 wait;      // runs before it resumes: task_wait(n) sets n
+    /* 0x310 */ u8 stack[0x1000];
+}; // size: 0x1310
 
 /* Hand-written task code (0x170BA4-0x171628, before sa_task.c) */
 // The current group's SaTask fields, for the hand-written code: TaskCreate, TaskBuffCreate, TaskRun

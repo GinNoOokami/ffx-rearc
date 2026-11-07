@@ -13,13 +13,27 @@
 #define FPS_PAL 25
 
 typedef struct {
-    /* 0x00000 */ u8 unk0[0xF7140];
+    /* 0x00000 */ u8 unk0[0xF7120];
+    /* 0xF7120 */ s32 unkF7120;
+    /* 0xF7124 */ s32 unkF7124;
+    /* 0xF7128 */ s32 unkF7128;
+    /* 0xF712C */ s32 unkF712C;
+    /* 0xF7130 */ s32 unkF7130;
+    /* 0xF7134 */ s32 unkF7134;
+    /* 0xF7138 */ s32 unkF7138;
+    /* 0xF713C */ s32 unkF713C;
     /* 0xF7140 */ u32 unkF7140; // flags
-    /* 0xF7144 */ u8 unkF7144[0xF715C - 0xF7144];
+    /* 0xF7144 */ s32 unkF7144;
+    /* 0xF7148 */ s32 unkF7148;
+    /* 0xF714C */ s32 unkF714C;
+    /* 0xF7150 */ s32 unkF7150;
+    /* 0xF7154 */ s32 unkF7154;
+    /* 0xF7158 */ s32 unkF7158;
     /* 0xF715C */ s8 unkF715C;
     /* 0xF715D */ s8 unkF715D;
-    /* 0xF715E */ u8 unkF715E[0xF7164 - 0xF715E];
-} Unk0058F9E0; // size: 0xF7164
+    /* 0xF715E */ u8 unkF715E[0xF7160 - 0xF715E];
+    /* 0xF7160 */ void* unkF7160; // second buffer (the same value as D_0058F9DC)
+} Unk0058F9E0;                    // size: 0xF7164
 
 // Likely the script call's argument stack (inferred): func_0013CEB8 reads a count at +0, values from +4 and
 // type bytes at +0x54, which as { s32 count; s32 values[20]; u8 types[20]; } is 0x68 bytes.
@@ -51,12 +65,14 @@ extern char D_0030D0B8[];
 
 extern char D_0056B1A8[]; // "movie_buff_org!=NULL"
 extern char D_0056B1C0[]; // "moviefunc.ac"
+extern char D_0056B3B0[]; // "ipicture_flg==0"
 
 extern void* movie_buff_org;
 extern MovieCtx* D_0058F9D4;
 extern void* D_0058F9D8;
 extern void* D_0058F9DC;
 extern Unk0058F9E0* D_0058F9E0;
+extern s32 D_0058F9E4;
 extern s32 D_0058F9E8;
 extern s32 D_0058F9EC;
 extern /*?*/ u8 D_0058F9F0[0x2000];
@@ -556,7 +572,50 @@ void func_00159C68(void) {
 
 s32 func_00159CB8(void) { return ALIGN_64(UNK0058F9E0_ALLOC_SIZE); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159CC8);
+void func_00159CC8(s32 arg0, void* arg1, s32 arg2, Unk0058F9E0* arg3, SaTask* task) {
+    if (D_0030D068 != 0) {
+        movie_err(D_0056B3B0, D_0056B1C0, 1740);
+    }
+
+    D_0030D068 = 1;
+    D_0030D098 = TaskBuffInit(1, task, 0);
+    D_0058F9DC = arg1;
+    D_0058F9D8 = arg3;
+    D_0058F9E0 = arg3;
+
+    arg3->unkF7160 = arg1;
+    arg3->unkF7124 = arg2;
+    arg3->unkF715D = 0;
+
+    D_0058F9E0->unkF715C = 0;
+    D_0030D098->create(func_0015FC88, 0, 0)->args[0] = (s32)D_0058F9E0;
+
+    if (arg0 & 0x400) {
+        D_0058F9E4 = D_0058F9E0->unkF7128 = 0;
+        D_0058F9E4 = D_0058F9E0->unkF712C = 0xD00;
+    } else {
+        D_0058F9E4 = D_0058F9E0->unkF7128 = 0x2F00;
+        D_0058F9E4 = D_0058F9E0->unkF712C = 0x2F00;
+    }
+
+    D_0058F9E0->unkF7120 = -1;
+    D_0058F9E0->unkF7140 = arg0 & 0x480;
+    D_0058F9E0->unkF7144 = 0;
+    D_0058F9E0->unkF713C = 0;
+    D_0058F9E0->unkF7134 = 0;
+
+    if (arg0 & 0x800) {
+        D_0058F9E0->unkF7130 = 1;
+        if (arg0 & 0x1000) {
+            D_0058F9E0->unkF7134 = 1;
+        }
+    } else {
+        D_0058F9E0->unkF7130 = 0;
+    }
+
+    D_0030D088 = 1;
+    D_0030D090 = 2;
+}
 
 void func_00159E60(s32 arg0, s32* arg1, s32* arg2) {
     if (arg0 >= 0x68 && arg0 <= 0x78) {

@@ -7,17 +7,6 @@
 
 #define TASK_GRUPE_MAX 8 // This is the real name from the original code
 
-// A thread: its saved context (read and written by the hand-written task_*_asm code) and its stack
-typedef struct {
-    /* 0x000 */ s32 args[4];    // the thread function's a0-a3
-    /* 0x010 */ u128 unk10;     // task_create_asm's 2nd argument
-    /* 0x020 */ u128 bucket;    // task_create_asm's 3rd argument: the run-queue bucket
-    /* 0x030 */ u128 regs[13];  // s0-s7, ra, sp, fp, gp, k1; s0 = the thread function, ra = 0: free slot
-    /* 0x100 */ u128 fregs[32]; // f0-f31
-    /* 0x300 */ u128 wait;      // runs before it resumes: task_wait(n) sets n
-    /* 0x310 */ u8 stack[0x1000];
-} TaskSlot; // size: 0x1310
-
 // Run-queue entry, one per slot: rebuilt from the in-use slots on every run
 typedef struct {
     /* 0x00 */ u128 slot; // TaskSlot*
@@ -28,7 +17,7 @@ typedef struct {
     u8 pad[0x5C8];
 } UnkSize5C8; // size: 0x5C8
 
-extern s32 (*task_create_tbl[TASK_GRUPE_MAX])(TaskThreadFunc fn, s32 unk, s32 bucket);
+extern TaskSlot* (*task_create_tbl[TASK_GRUPE_MAX])(TaskThreadFunc fn, s32 unk, s32 bucket);
 extern void (*task_run_tbl[TASK_GRUPE_MAX])(void);
 extern void (*task_remove_tbl[TASK_GRUPE_MAX])(void);
 extern SaTask* task_group[TASK_GRUPE_MAX];

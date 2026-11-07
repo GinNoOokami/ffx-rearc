@@ -8,6 +8,8 @@
 
 // Typedefs
 typedef struct MovieCtx MovieCtx;
+typedef struct SaTask SaTask;
+typedef struct TaskSlot TaskSlot;
 
 // moviefunc.ac
 
@@ -23,6 +25,7 @@ void func_0015C588(s32);
 // movie_str.c
 
 /*?*/ void func_0015D570(MovieCtx*, /*?*/ s32);
+void func_0015FC88();
 void func_00160098();
 void func_001608B0(void);
 void func_00160958(void);
@@ -30,5 +33,9 @@ void func_00160958(void);
 // libmscd.c
 
 s32 func_00163290(void);
+
+// sa_task.c
+
+SaTask* TaskBuffInit(s32 n, SaTask* task, s32 owned);
 
 #endif
