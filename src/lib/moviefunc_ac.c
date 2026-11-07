@@ -544,4 +544,4 @@ s32 func_0015A348(s32 arg0, s32* arg1) {
 
 s32 func_0015A468(s32 unused1, s32 unused2, UnkStructSize68 unk) { return 0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_0015A530);
+s32 func_0015A530(void) { return movie_buff_org != NULL; }
