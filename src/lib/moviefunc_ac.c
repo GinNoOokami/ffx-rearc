@@ -15,7 +15,8 @@ typedef struct {
     /* 0xF7144 */ u8 unkF7144[0xF715C - 0xF7144];
     /* 0xF715C */ s8 unkF715C;
     /* 0xF715D */ s8 unkF715D;
-} Unk0058F9E0;
+    /* 0xF715E */ u8 unkF715E[0xF7164 - 0xF715E];
+} Unk0058F9E0; // size: 0xF7164
 
 // Likely the script call's argument stack (inferred): func_0013CEB8 reads a count at +0, values from +4 and
 // type bytes at +0x54, which as { s32 count; s32 values[20]; u8 types[20]; } is 0x68 bytes.
@@ -427,7 +428,11 @@ s32 func_00159BA0(s32 unused1, s32 unused2, UnkStructSize68 unk) { return 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159C68);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159CB8);
+// The buffer behind D_0058F9E0 is allocated with 63 spare bytes so the pointer can be rounded
+// up to a 64-byte boundary (func_00159EA8).
+#define UNK0058F9E0_ALLOC_SIZE (sizeof(Unk0058F9E0) + 64 - 1)
+
+s32 func_00159CB8(void) { return ALIGN_64(UNK0058F9E0_ALLOC_SIZE); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159CC8);
 
