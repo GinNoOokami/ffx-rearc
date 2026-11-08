@@ -873,8 +873,7 @@ void func_00159668(void) {
     }
 }
 
-/*?*/ void func_0015C6F8(s32, s32, s32, s32, MovieCtx*, s32); /* extern */
-void func_00159E60(s32 id, s32* group, s32* fid);
+void func_001596A8(s32 id, s32 flags);
 
 // Not matching yet: with NON_MATCHING the C below is one register off (2 words). In the else
 // branch the target loads both cd->file_size_get(nextFid) and the next cd->file_lsn_get into v1;
@@ -885,6 +884,9 @@ void func_00159E60(s32 id, s32* group, s32* fid);
 #ifndef NON_MATCHING
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001596A8);
 #else
+/*?*/ void func_0015C6F8(s32, s32, s32, s32, MovieCtx*, s32); /* extern */
+void func_00159E60(s32 id, s32* group, s32* fid);
+
 void func_001596A8(s32 id, s32 flags) {
     u8 buffer[0x40];
     u8 dat[0x40];
@@ -991,7 +993,10 @@ void func_00159A68(s32 arg0, s32* arg1, s32 arg2) {
 
 s32 func_00159AD0(void) { return func_002D6418() ? 0 : 5; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159AF8);
+s32 func_00159AF8(s32 unused, s32* args) {
+    func_001596A8(args[1], args[0]);
+    return 0;
+}
 
 void func_00159B20(void) {}
 
