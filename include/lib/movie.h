@@ -137,4 +137,7 @@ s32 func_0015B9C8(s32 arg0, MovieCtx* m);
 void func_0015C7E8(void);
 void func_0015DD98(void);
 
+// devkit
+/*?*/ s32 func_206C558(s32, MovieCtx*); /* extern */
+
 #endif

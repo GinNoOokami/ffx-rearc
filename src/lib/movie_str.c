@@ -15,7 +15,13 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C7F0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C868);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C908);
+s32 func_0015C908(s32 arg0, s32 arg1, MovieCtx* arg2) {
+    if (arg2->unk5075C) {
+        return func_0015B9C8(arg1, arg2);
+    } else {
+        return func_206C558(arg1, arg2);
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C948);
 
