@@ -134,6 +134,25 @@ typedef struct {
     long trxdiraddr;
 } sceGsStoreImage __attribute__((aligned(16)));
 
+/* Texture filters, TEX1 MMAG/MMIN (func_001581E0). LENEAR is the SDK's spelling; the other name is
+ * its alias. */
+#define SCE_GS_NEAREST (0)
+#define SCE_GS_LINEAR (1)
+#define SCE_GS_NEAREST_MIPMAP_NEAREST (2)
+#define SCE_GS_NEAREST_MIPMAP_LINEAR SCE_GS_NEAREST_MIPMAP_LENEAR
+#define SCE_GS_NEAREST_MIPMAP_LENEAR (3)
+#define SCE_GS_LINEAR_MIPMAP_NEAREST (4)
+#define SCE_GS_LINEAR_MIPMAP_LINEAR (5)
+
+/* Primitive types, PRIM bits 0-2 (func_001581E0) */
+#define SCE_GS_PRIM_POINT (0)
+#define SCE_GS_PRIM_LINE (1)
+#define SCE_GS_PRIM_LINESTRIP (2)
+#define SCE_GS_PRIM_TRI (3)
+#define SCE_GS_PRIM_TRISTRIP (4)
+#define SCE_GS_PRIM_TRIFAN (5)
+#define SCE_GS_PRIM_SPRITE (6)
+
 void sceGsResetGraph(short mode, short inter, short omode, short ffmode);                                 /* 0x2D9538 */
 sceGsGParam* sceGsGetGParam(void);                                                                        /* 0x2D96C8 */
 void sceGsResetPath(void);                                                                                /* 0x2D96D8 */

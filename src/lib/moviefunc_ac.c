@@ -1,5 +1,6 @@
 #include <string.h>
 #include <sdk/libgraph.h>
+#include <sdk/libvu0.h>
 
 #include "common.h"
 #include "extern.h"
@@ -234,7 +235,102 @@ void func_00157948(void) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00157BC8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001581E0);
+typedef union {
+    u128 ul128;
+    u64 ul64[2];
+    u32 ui32[4];
+} QWdata;
+
+// DMA packet drawing one textured sprite: TEXFLUSH, TEX0_1, TEX1_1 (A+D), then a sprite with two
+// UV/RGBAQ/XYZF2 vertices (PACKED)
+typedef struct {
+    /* 0x00 */ QWdata dmatag; // cnt, 11 qwords
+    /* 0x10 */ u64 giftag0[2];
+    /* 0x20 */ u64 texflush;
+    /* 0x28 */ u64 texflushaddr;
+    /* 0x30 */ u64 tex0;
+    /* 0x38 */ u64 tex0addr;
+    /* 0x40 */ u64 tex1;
+    /* 0x48 */ u64 tex1addr;
+    /* 0x50 */ u64 giftag1[2];
+    /* 0x60 */ sceVu0IVECTOR uv0;
+    /* 0x70 */ sceVu0IVECTOR rgbaq0;
+    /* 0x80 */ sceVu0IVECTOR xyzf0;
+    /* 0x90 */ sceVu0IVECTOR uv1;
+    /* 0xA0 */ sceVu0IVECTOR rgbaq1;
+    /* 0xB0 */ sceVu0IVECTOR xyzf1;
+    /* 0xC0 */ QWdata endtag; // end
+} SpritePacket;               // size: 0xD0
+
+void func_001581E0(SpritePacket* p, u32 tbp, s32 x, s32 y, s32 w, s32 h, s32 psm) {
+    // TEX0 TW/TH: log2 of the texture size, w rounded up to a power of 2. w <= 16 gives 1, not 4, as in
+    // the original code.
+    s32 tw = 1;
+    if (w > 16) {
+        tw = 5;
+    }
+    if (w > 32) {
+        tw = 6;
+    }
+    if (w > 64) {
+        tw = 7;
+    }
+    if (w > 128) {
+        tw = 8;
+    }
+    if (w > 256) {
+        tw = 9;
+    }
+    if (w > 512) {
+        tw = 10;
+    }
+
+    x += 0x800;
+    y += 0x800;
+    x -= w / 2;
+    y -= h / 2;
+
+    p->dmatag.ul128 = 0;
+    p->dmatag.ui32[0] = 0x1000000B;
+    p->giftag0[0] = SCE_GIF_SET_TAG(3, 0, 0, 0, SCE_GIF_PACKED, 1);
+    p->giftag0[1] = SCE_GIF_PACKED_AD;
+    p->texflush = 0;
+    p->texflushaddr = SCE_GS_TEXFLUSH;
+    p->tex0 = SCE_GS_SET_TEX0_1(tbp, w / 64, psm, tw, tw, 0, 0, 0, 0, 0, 0, 0);
+    p->tex0addr = SCE_GS_TEX0_1;
+    p->tex1 = SCE_GS_SET_TEX1_1(0, 0, SCE_GS_LINEAR, SCE_GS_LINEAR, 0, 0, 0);
+    p->tex1addr = SCE_GS_TEX1_1;
+    p->giftag1[0] =
+        SCE_GIF_SET_TAG(1, 1, 1, SCE_GS_SET_PRIM(SCE_GS_PRIM_SPRITE, 0, 1, 0, 0, 0, 1, 0, 0), SCE_GIF_PACKED, 6);
+    p->giftag1[1] = SCE_GS_UV | (SCE_GS_RGBAQ << 4) | (SCE_GS_XYZF2 << 8) | (SCE_GS_UV << 12) | (SCE_GS_RGBAQ << 16) |
+                    (SCE_GS_XYZF2 << 20);
+    p->uv0[0] = 16;
+    p->uv0[1] = 16;
+    p->uv0[2] = 0x3F800000; // 1.0f, unused: the GS ignores words 2-3 of a PACKED UV qword
+    p->uv0[3] = 0;
+    p->rgbaq0[0] = 0x80;
+    p->rgbaq0[1] = 0x80;
+    p->rgbaq0[2] = 0x80;
+    p->rgbaq0[3] = 0x80;
+    p->xyzf0[0] = x << 4;
+    p->xyzf0[1] = y << 4;
+    p->xyzf0[2] = 0xFFFFFF;
+    p->xyzf0[3] = 0;
+    p->uv1[0] = w << 4;
+    p->uv1[1] = h << 4;
+    p->uv1[2] = 0x3F800000; // 1.0f, unused: the GS ignores words 2-3 of a PACKED UV qword
+    p->uv1[3] = 0;
+    p->rgbaq1[0] = 0x80;
+    p->rgbaq1[1] = 0x80;
+    p->rgbaq1[2] = 0x80;
+    p->rgbaq1[3] = 0x80;
+    p->xyzf1[0] = (x + w) << 4;
+    p->xyzf1[1] = (y + h) << 4;
+    p->xyzf1[2] = 0xFFFFFF;
+    p->xyzf1[3] = 0;
+    p->endtag.ul128 = 0;
+    p->endtag.ui32[0] = 0x70000000;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001583F0);
 
