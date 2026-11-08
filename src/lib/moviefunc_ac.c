@@ -619,7 +619,7 @@ s32 movie_start_debug_exec(void) { return func_002D6418() ? 0 : 5; }
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/moviefunc_ac", D_0056B378);
 
-void func_00159128(s32 arg0, s32 arg1, s32 flags) {
+void func_00159128(u8* arg0, u8* arg1, s32 flags) {
     s32 size;
 
     if (movie_buff_org != NULL) {
@@ -668,7 +668,95 @@ void func_00159128(s32 arg0, s32 arg1, s32 flags) {
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/moviefunc_ac", D_0056B3B0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", movie_start_debug_resulti);
+typedef struct {
+    s32 flags;
+    u8* ptr;
+} Unk;
+
+s32 movie_start_debug_resulti(s32 unused, s32* arg1) {
+    u8 sz[0x40];
+    u8 dat[0x40];
+    SaFile* cd;
+    u8* ptr;
+    s32 flags;
+    s32 size;
+    s32 i;
+    s32 j;
+    s32* args = arg1;
+
+    cd = SaFileGet();
+    if (movie_buff_org != NULL) {
+        movie_err(D_0056B378, D_0056B1C0, 1440);
+    }
+
+    if (cd->mode != 0) {
+        movie_err("cd->m_mode==READ_MODE_PC", D_0056B1C0, 1441);
+    }
+
+    if (ipicture_flg != 0) {
+        movie_err(D_0056B3B0, D_0056B1C0, 1442);
+    }
+
+    D_0030D085 = 0;
+    D_0030D087 = 0;
+    D_0030D084 = 1;
+    D_0030D08C = 0;
+    D_0030D086 = 0;
+
+    size = TaskBuffSize(1);
+    D_0030D098 = TaskBuffInit(1, OVERLAY_MEM_ADDR, 0);
+    D_0058F9D4 = movie_buff_org = OVERLAY_MEM_ADDR + size;
+
+    flags = *args++;
+    ptr = (u8*)*args;
+
+    if (ptr == NULL) {
+        movie_err("ptr!=NULL", D_0056B1C0, 1468);
+    }
+    
+    if (ptr[0] == 0) {
+        movie_err("ptr[0]!=0", D_0056B1C0, 1469);
+    }
+
+    D_0058F9E8 = 0;
+    D_0058F9EC = 0;
+    cd->group_set(21);
+    D_0058F9D4->unk50764 = 21;
+
+    i = 0;
+    sz[i] = ptr[i];
+    dat[i] = ptr[i];
+    if (ptr[i] != 0) {
+        do {
+            i++;
+            sz[i] = ptr[i];
+            dat[i] = ptr[i];
+        } while (ptr[i] != 0);
+    }
+
+    j = i;
+    if (j != 0) {
+        for (j--; j > 0 && dat[j] != '/' && dat[j] != '.'; j--) {
+        }
+        if (dat[j] != '.') {
+            dat[i] = '.';
+            sz[i] = '.';
+            j = i;
+        }
+    }
+
+    dat[j + 1] = 'd';
+    dat[j + 2] = 'a';
+    dat[j + 3] = 't';
+    dat[j + 4] = '\0';
+
+    sz[j + 1] = 's';
+    sz[j + 2] = 'z';
+    sz[j + 3] = '\0';
+
+    func_00159128(sz, dat, flags);
+    return 0;
+}
 
 void func_00159620(s32 arg0) { D_0030D080 = arg0; }
 

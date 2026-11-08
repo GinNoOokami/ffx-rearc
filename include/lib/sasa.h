@@ -21,7 +21,7 @@ void movie_stop_prog(void);
 // 0x15BBD8-0x15C9D0: not split yet, between movie_cd.c and movie_str.c
 
 void func_0015C588(s32);
-/*?*/ void func_0015C598(s32, s32, MovieCtx*, s32); /* extern */
+/*?*/ void func_0015C598(u8*, u8*, MovieCtx*, s32); /* extern */
 
 // movie_str.c
 
