@@ -1,6 +1,8 @@
 #include "common.h"
 #include "lib/movie.h"
+#include "extern.h"
 
+extern MovieCtx* D_0030DA70;
 extern s32 D_0030DA74;
 
 void func_0015C588(s32 arg0) { D_0030DA74 = arg0; }
@@ -81,7 +83,105 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015F398);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015F4E8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015F7E0);
+void func_0015F7E0(MovieCtx* m, s32 arg1, s32 arg2, s32 arg3) {
+    s32 size;
+    s32 i;
+
+    D_0030DA70 = m;
+    if (arg1 != 0 || arg2 != 0) {
+        m->unk50514 = arg1 / 16;
+        m->unk50518 = arg2 / 16;
+        m->unk5051C = arg1;
+        m->unk50520 = arg2;
+    }
+
+    D_0030DA70->unk50708 = 0xFFFF;
+    D_0030DA70->unk506D8 = 0x7F;
+    D_0030DA70->unk50524 = 0;
+    D_0030DA70->unk50534 = 0;
+    D_0030DA70->unk50528 = 0;
+    D_0030DA70->unk5052C = 0;
+    D_0030DA70->unk50530 = 0;
+    D_0030DA70->unk50538 = 0;
+    D_0030DA70->unk5053C = 0;
+    D_0030DA70->unk50540 = 0;
+    D_0030DA70->unk506CC = 0;
+    D_0030DA70->unk506D0 = 0;
+    D_0030DA70->unk506D4 = -1;
+    D_0030DA70->unk505A0 = 0;
+    D_0030DA70->unk505A4 = 0;
+    D_0030DA70->unk505A8 = 0;
+    D_0030DA70->unk505AC = 0;
+    D_0030DA70->unk505C0 = 2;
+    D_0030DA70->unk506C4 = 0;
+    D_0030DA70->unk506C8 = 0;
+    D_0030DA70->unk506DC = 0;
+    D_0030DA70->fd = -1;
+    D_0030DA70->unk5075F = 0;
+    D_0030DA70->unk50760 = -1;
+    D_0030DA70->unk50761 = 0;
+    D_0030DA70->unk506E0 = 0;
+    D_0030DA70->unk50762 = 0;
+    D_0030DA70->unk50763 = 0;
+    D_0030DA70->unk50765 = 0;
+    D_0030DA70->unk50714 = 0;
+    D_0030DA70->unk50767 = 0;
+    D_0030DA70->unk5071C = 0;
+    D_0030DA70->unk5070C = 0;
+    D_0030DA70->unk50710 = 0;
+    D_0030DA70->unk5076A = 0;
+    D_0030DA70->unk5076B = 0;
+    D_0030DA70->unk50768 = 0;
+    D_0030DA70->unk50769 = 0;
+    D_0030DA70->unk50766 = 0;
+    D_0030DA70->unk50720 = 0;
+    D_0030DA70->unk50724 = -1;
+    D_0030DA70->unk50728 = -1;
+    D_0030DA70->unk5076F = 0;
+    D_0030DA70->unk50750 = 1;
+    D_0030DA70->unk50770 = 0;
+    D_0030DA70->unk50771 = 0;
+    D_0030DA70->unk50772 = 0;
+    D_0030DA70->unk50773 = 0;
+    D_0030DA70->unk50548 = 0;
+    D_0030DA70->unk5076D = 0;
+    D_0030DA70->unk5076E = 0;
+    D_0030DA70->unk50754 = 3;
+
+    for (i = 0; i < 5; i++) {
+        D_0030DA70->unk50588[i] = 0;
+        D_0030DA70->unk50574[i] = 0;
+        D_0030DA70->unk5054C[i] = 0;
+    }
+
+    if (arg3 == 0) {
+        D_0030DA70->unk506F8 = 0xE3000;
+        D_0030DA70->unk506FC = 0xE4000;
+    } else {
+        D_0030DA70->unk506F8 = 0xFF000;
+        D_0030DA70->unk506FC = 0x100000;
+    }
+
+    // Stream read slots: 0-2 are three unk506FC-byte buffers right after the context, 3-4 sit at
+    // 0x800000; unk506F4 marks the end of the in-RAM buffers
+    size = D_0030DA70->unk506FC;
+    D_0030DA70->unk50560[0] = (u8*)D_0030DA70 + sizeof(MovieCtx);
+    D_0030DA70->unk50560[1] = D_0030DA70->unk50560[0] + size;
+    D_0030DA70->unk50560[2] = D_0030DA70->unk50560[1] + size;
+    D_0030DA70->unk50560[3] = (u8*)0x800000;
+    D_0030DA70->unk50560[4] = D_0030DA70->unk50560[3] + size;
+    D_0030DA70->unk506F4 = D_0030DA70->unk50560[2] + size;
+
+    for (i = 0; i < 8; i++) {
+        D_0030DA70->unk50730[i] = 0;
+    }
+
+    if (func_002D94F8() == 0) {
+        D_0030DA70->unk50758 = 0x6400;
+    } else {
+        D_0030DA70->unk50758 = 0x7800;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015FB10);
 

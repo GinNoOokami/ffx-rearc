@@ -155,7 +155,7 @@ SaTask* TaskBuffInit(s32 n, void* buff, s32 owned) {
     s32 i;
 
     slotsSize = n * sizeof(TaskSlot);
-    slots = (s32)(task + 1);
+    slots = (s32)task + sizeof(SaTask);
 
     // round slots up to a multiple of 16
     pad = slots & 0xF;

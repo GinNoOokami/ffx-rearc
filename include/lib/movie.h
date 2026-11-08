@@ -7,7 +7,9 @@
 #include "lib/sasa.h"
 
 struct MovieCtx {
-    /* 0x00000 */ u8 pad00000[0x460E8];
+    /* 0x00000 */ u8 pad0[0x10100 - 0x0];
+    /* 0x10100 */ s32 unk10100;
+    /* 0x10104 */ u8 pad10104[0x460E8 - 0x10104];
     /* 0x460E8 */ s32 unk460E8;
     /* 0x460EC */ s32 unk460EC;
     /* 0x460F0 */ s32 unk460F0;
@@ -32,21 +34,14 @@ struct MovieCtx {
     /* 0x50530 */ s32 unk50530;
     /* 0x50534 */ s32 unk50534;
     /* 0x50538 */ s32 unk50538;
-    /* 0x5053C */ s32 unk5053C;
+    /* 0x5053C */ s32 unk5053C; // current slot
     /* 0x50540 */ s32 unk50540;
     /* 0x50544 */ s32 fd;
     /* 0x50548 */ s32 unk50548;
-    /* 0x5054C */ s32 unk5054C;
-    /* 0x50550 */ u8 pad50550[0x50560 - 0x50550];
-    /* 0x50560 */ s32 unk50560;
-    /* 0x50564 */ s32 unk50564;
-    /* 0x50568 */ s32 unk50568;
-    /* 0x5056C */ s32 unk5056C;
-    /* 0x50570 */ s32 unk50570;
-    /* 0x50574 */ s32 unk50574;
-    /* 0x50578 */ u8 pad50578[0x50588 - 0x50578];
-    /* 0x50588 */ s32 unk50588;
-    /* 0x5058C */ u8 pad5058C[0x5059C - 0x5058C];
+    /* 0x5054C */ s32 unk5054C[5];
+    /* 0x50560 */ u8* unk50560[5]; // slot buffers
+    /* 0x50574 */ s32 unk50574[5];
+    /* 0x50588 */ s32 unk50588[5];
     /* 0x5059C */ s32 unk5059C;
     /* 0x505A0 */ s32 unk505A0;
     /* 0x505A4 */ s8 unk505A4;
@@ -73,9 +68,9 @@ struct MovieCtx {
     /* 0x506E8 */ s32 unk506E8;
     /* 0x506EC */ s32 unk506EC;
     /* 0x506F0 */ s32 unk506F0;
-    /* 0x506F4 */ s32 unk506F4;
-    /* 0x506F8 */ s32 unk506F8;
-    /* 0x506FC */ s32 unk506FC;
+    /* 0x506F4 */ void* unk506F4; // buffer end
+    /* 0x506F8 */ s32 unk506F8;   // read size (size − 0x1000)
+    /* 0x506FC */ s32 unk506FC;   // slot size
     /* 0x50700 */ u8 pad50700[0x50708 - 0x50700];
     /* 0x50708 */ s32 unk50708;
     /* 0x5070C */ s32 unk5070C;
@@ -90,7 +85,7 @@ struct MovieCtx {
     /* 0x50730 */ s32 unk50730[7];
     /* 0x5074C */ u8 pad5074C[0x50750 - 0x5074C];
     /* 0x50750 */ s32 unk50750;
-    /* 0x50754 */ s32 unk50754;
+    /* 0x50754 */ s32 unk50754; // slot count
     /* 0x50758 */ s32 unk50758;
     /* 0x5075C */ s8 unk5075C;
     /* 0x5075D */ s8 unk5075D;
