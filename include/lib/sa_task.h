@@ -63,7 +63,6 @@ s32 task_create_asm(TaskThreadFunc fn, s32 unk, s32 bucket);
 /* Hand-written. Rebuilds the run queue (cur_queue) from the in-use slots, resumes each slot whose wait
  * count reaches 0, bucket by bucket, and returns how many it resumed. */
 s32 task_run_asm(void);
-void task_wait(s32);
 
 void TaskGroupInit(void);
 SaTask* TaskBuffAlloc(s32 n);

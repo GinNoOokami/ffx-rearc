@@ -9,7 +9,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C598);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C6F8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C7E8);
+void func_0015C7E8(void) { task_wait(1); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C7F0);
 
