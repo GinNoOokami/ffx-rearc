@@ -16,13 +16,13 @@
 
 typedef struct {
     /* 0x00000 */ u8 unk0[0xF7120];
-    /* 0xF7120 */ s32 unkF7120;
-    /* 0xF7124 */ s32 unkF7124;
+    /* 0xF7120 */ s32 unkF7120; // fid
+    /* 0xF7124 */ s32 unkF7124; // size
     /* 0xF7128 */ s32 unkF7128;
     /* 0xF712C */ s32 unkF712C;
     /* 0xF7130 */ s32 unkF7130; // use 16 bit pixel storage mode
     /* 0xF7134 */ s32 unkF7134;
-    /* 0xF7138 */ s32 unkF7138;
+    /* 0xF7138 */ s32 unkF7138; // group
     /* 0xF713C */ s32 unkF713C;
     /* 0xF7140 */ u32 unkF7140; // flags
     /* 0xF7144 */ s32 unkF7144;
@@ -34,7 +34,7 @@ typedef struct {
     /* 0xF715C */ s8 unkF715C;
     /* 0xF715D */ s8 unkF715D;
     /* 0xF715E */ u8 unkF715E[0xF7160 - 0xF715E];
-    /* 0xF7160 */ void* unkF7160; // second buffer (the same value as D_0058F9DC)
+    /* 0xF7160 */ void* unkF7160; // file buffer (the same value as D_0058F9DC, 64 bit aligned)
 } Unk0058F9E0;                    // size: 0xF7164
 
 // Likely the script call's argument stack (inferred): func_0013CEB8 reads a count at +0, values from +4 and
@@ -63,7 +63,7 @@ extern s32 D_0030D08C;
 extern s32 D_0030D090; // movie state
 extern s32 D_0030D094;
 extern SaTask* D_0030D098;
-extern char D_0030D0B8[];
+extern char D_0030D0B8[]; // a table of (fid, group) byte pairs, indexed by an even number
 
 extern char D_0056B1A8[]; // "movie_buff_org!=NULL"
 extern char D_0056B1C0[]; // "moviefunc.ac"
@@ -71,9 +71,9 @@ extern char D_0056B3B0[]; // "ipicture_flg==0"
 
 extern void* movie_buff_org;
 extern MovieCtx* D_0058F9D4;
-extern void* D_0058F9D8;
-extern void* D_0058F9DC;
-extern Unk0058F9E0* D_0058F9E0;
+extern void* D_0058F9D8;        // raw Unk0058F9E0 allocation
+extern u8* D_0058F9DC;          // raw file allocation
+extern Unk0058F9E0* D_0058F9E0; // 64 bit aligned Unk0058F9E0 allocation
 extern s32 D_0058F9E4;
 extern s32 D_0058F9E8;
 extern s32 D_0058F9EC;
@@ -682,11 +682,7 @@ void func_00159C68(void) {
     }
 }
 
-// The buffer behind D_0058F9E0 is allocated with 63 spare bytes so the pointer can be rounded
-// up to a 64-byte boundary (func_00159EA8).
-#define UNK0058F9E0_ALLOC_SIZE (sizeof(Unk0058F9E0) + 64 - 1)
-
-s32 func_00159CB8(void) { return ALIGN_64(UNK0058F9E0_ALLOC_SIZE); }
+s32 func_00159CB8(void) { return ALIGN_64(ALLOC_ALIGN_TYPE_64(Unk0058F9E0)); }
 
 void func_00159CC8(s32 arg0, void* arg1, s32 arg2, Unk0058F9E0* arg3, SaTask* task) {
     if (D_0030D068 != 0) {
@@ -733,17 +729,76 @@ void func_00159CC8(s32 arg0, void* arg1, s32 arg2, Unk0058F9E0* arg3, SaTask* ta
     D_0030D090 = 2;
 }
 
-void func_00159E60(s32 arg0, s32* arg1, s32* arg2) {
+void func_00159E60(s32 arg0, s32* group, s32* fid) {
     if (arg0 >= 0x68 && arg0 <= 0x78) {
-        *arg2 = arg0 - 0x32;
-        *arg1 = 0x31;
+        *fid = arg0 - 0x32;
+        *group = 0x31;
     } else {
-        *arg2 = D_0030D0B8[arg0];
-        *arg1 = D_0030D0B8[arg0 + 1];
+        *fid = D_0030D0B8[arg0];
+        *group = D_0030D0B8[arg0 + 1];
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159EA8);
+s32 func_00159EA8(s32 arg0, s32 arg1, s32 arg2) {
+    SaFile* archive;
+    s32 group;
+    s32 fid;
+    s32 size;
+    s32 val2;
+    s32 flags;
+
+    flags = func_0013CEB8(arg0, arg2);
+    val2 = func_0013CEB8(arg0, arg2);
+
+    if (D_0030D068 != 0) {
+        movie_err(D_0056B3B0, D_0056B1C0, 1907);
+    }
+
+    D_0030D068 = 1;
+    archive = SaFileGet();
+    func_00159E60(val2, &group, &fid);
+    archive->group_set(group);
+    size = archive->file_size_get(fid);
+
+    D_0030D098 = TaskBuffAlloc(1);
+    D_0058F9D8 = func_0011D370(ALLOC_ALIGN_TYPE_64(Unk0058F9E0), 10, D_0056B1C0, 1921);
+    D_0058F9DC = func_0011D370(ALLOC_ALIGN_SIZE_64(size), 10, D_0056B1C0, 1922);
+    D_0058F9E0 = (Unk0058F9E0*)ALIGN_64((u32)D_0058F9D8);
+    D_0058F9E0->unkF7160 = (void*)ALIGN_64((u32)D_0058F9DC);
+    D_0058F9E0->unkF7124 = size;
+    D_0058F9E0->unkF715D = 0;
+
+    D_0058F9E0->unkF715C = 1;
+    D_0058F9E0->unkF7138 = group;
+    D_0030D098->create(func_0015FC00, 0, 0)->args[0] = (s32)D_0058F9E0;
+
+    if (flags & 0x400) {
+        D_0058F9E4 = D_0058F9E0->unkF7128 = 0;
+        D_0058F9E4 = D_0058F9E0->unkF712C = 0xD00;
+    } else {
+        D_0058F9E4 = D_0058F9E0->unkF7128 = 0x2F00;
+        D_0058F9E4 = D_0058F9E0->unkF712C = 0x2F00;
+    }
+
+    D_0058F9E0->unkF7144 = 0;
+    D_0058F9E0->unkF7120 = fid;
+    D_0058F9E0->unkF7140 = flags & 0x480;
+    D_0058F9E0->unkF713C = 0;
+    D_0058F9E0->unkF7134 = 0;
+
+    if (flags & 0x800) {
+        D_0058F9E0->unkF7130 = 1;
+        if (flags & 0x1000) {
+            D_0058F9E0->unkF7134 = 1;
+        }
+    } else {
+        D_0058F9E0->unkF7130 = 0;
+    }
+
+    D_0030D088 = 1;
+    D_0030D090 = 2;
+    return 0;
+}
 
 s32 func_0015A100(void) {
     switch (D_0030D090) {
