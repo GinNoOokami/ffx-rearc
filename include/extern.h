@@ -13,6 +13,7 @@
 void FlushCache(s32);
 
 /* main program */
+void* func_001038F8();
 void func_0010E338(void);
 s32 func_00116068(void);
 void func_00119028(s32);

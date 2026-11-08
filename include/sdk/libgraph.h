@@ -134,6 +134,21 @@ typedef struct {
     long trxdiraddr;
 } sceGsStoreImage __attribute__((aligned(16)));
 
+/* Pixel storage modes, TEX0 PSM / FRAME PSM / ZBUF PSM (func_001583F0) */
+#define SCE_GS_PSMCT32 (0)
+#define SCE_GS_PSMCT24 (1)
+#define SCE_GS_PSMCT16 (2)
+#define SCE_GS_PSMCT16S (10)
+#define SCE_GS_PSMT8 (19)
+#define SCE_GS_PSMT4 (20)
+#define SCE_GS_PSMT8H (27)
+#define SCE_GS_PSMT4HL (36)
+#define SCE_GS_PSMT4HH (44)
+#define SCE_GS_PSMZ32 (48)
+#define SCE_GS_PSMZ24 (49)
+#define SCE_GS_PSMZ16 (50)
+#define SCE_GS_PSMZ16S (58)
+
 /* Texture filters, TEX1 MMAG/MMIN (func_001581E0). LENEAR is the SDK's spelling; the other name is
  * its alias. */
 #define SCE_GS_NEAREST (0)

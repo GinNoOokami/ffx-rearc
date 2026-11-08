@@ -1,6 +1,7 @@
 #include <string.h>
 #include <sdk/libgraph.h>
 #include <sdk/libvu0.h>
+#include <sdk/libdma.h>
 
 #include "common.h"
 #include "extern.h"
@@ -19,17 +20,17 @@ typedef struct {
     /* 0xF7124 */ s32 unkF7124;
     /* 0xF7128 */ s32 unkF7128;
     /* 0xF712C */ s32 unkF712C;
-    /* 0xF7130 */ s32 unkF7130;
+    /* 0xF7130 */ s32 unkF7130; // use 16 bit pixel storage mode
     /* 0xF7134 */ s32 unkF7134;
     /* 0xF7138 */ s32 unkF7138;
     /* 0xF713C */ s32 unkF713C;
     /* 0xF7140 */ u32 unkF7140; // flags
     /* 0xF7144 */ s32 unkF7144;
     /* 0xF7148 */ s32 unkF7148;
-    /* 0xF714C */ s32 unkF714C;
-    /* 0xF7150 */ s32 unkF7150;
-    /* 0xF7154 */ s32 unkF7154;
-    /* 0xF7158 */ s32 unkF7158;
+    /* 0xF714C */ s32 unkF714C; // x
+    /* 0xF7150 */ s32 unkF7150; // y
+    /* 0xF7154 */ s32 unkF7154; // w
+    /* 0xF7158 */ s32 unkF7158; // h
     /* 0xF715C */ s8 unkF715C;
     /* 0xF715D */ s8 unkF715D;
     /* 0xF715E */ u8 unkF715E[0xF7160 - 0xF715E];
@@ -59,7 +60,7 @@ extern s8 D_0030D085;
 extern s8 D_0030D086;
 extern s32 D_0030D088;
 extern s32 D_0030D08C;
-extern s32 D_0030D090;
+extern s32 D_0030D090; // movie state
 extern s32 D_0030D094;
 extern SaTask* D_0030D098;
 extern char D_0030D0B8[];
@@ -332,7 +333,26 @@ void func_001581E0(SpritePacket* p, u32 tbp, s32 x, s32 y, s32 w, s32 h, s32 psm
     p->endtag.ui32[0] = 0x70000000;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001583F0);
+void func_001583F0(void) {
+    void* buffer;
+    sceDmaChan* ch;
+    s32 psm;
+
+    if (D_0030D090 == 2 && D_0030D088 && D_0058F9E0->unkF7144 && D_0058F9E0->unkF7148) {
+        sceGsSyncPath(0, 0);
+        ch = sceDmaGetChan(SCE_DMA_GIF);
+        psm = !D_0058F9E0->unkF7130 ? SCE_GS_PSMCT32 : SCE_GS_PSMCT16;
+        buffer = func_001038F8();
+
+        func_001581E0(buffer, D_0058F9E4, D_0058F9E0->unkF714C, D_0058F9E0->unkF7150, D_0058F9E0->unkF7154,
+                      D_0058F9E0->unkF7158, psm);
+
+        FlushCache(0);
+        sceDmaSend(ch, buffer);
+        sceGsSyncPath(0, 0);
+    }
+    ReadTaskRun();
+}
 
 void func_001584E0(void) {}
 
