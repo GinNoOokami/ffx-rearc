@@ -873,7 +873,109 @@ void func_00159668(void) {
     }
 }
 
+/*?*/ void func_0015C6F8(s32, s32, s32, s32, MovieCtx*, s32); /* extern */
+void func_00159E60(s32 id, s32* group, s32* fid);
+
+// Not matching yet: with NON_MATCHING the C below is one register off (2 words). In the else
+// branch the target loads both cd->file_size_get(nextFid) and the next cd->file_lsn_get into v1;
+// ours puts the first in a1. gcse hoists the tail's flags >> 11 and %hi values into the branch and
+// sched1 spreads them between the calls; our order leaves the second call directly followed by the
+// third function-pointer load, and local-alloc pads lifetimes by one insn when sched2 runs, so the
+// two pointers can't share v1.
+#ifndef NON_MATCHING
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001596A8);
+#else
+void func_001596A8(s32 id, s32 flags) {
+    u8 buffer[0x40];
+    u8 dat[0x40];
+    SaFile* cd;
+    u8* name;
+    s32 size;
+    s32 group;
+    s32 fid;
+    s32 i;
+
+    if (movie_buff_org != NULL) {
+        movie_err(D_0056B378, D_0056B1C0, 1535);
+    }
+    if (ipicture_flg != 0) {
+        movie_err(D_0056B3B0, D_0056B1C0, 1537);
+    }
+
+    D_0030D085 = 0;
+    D_0030D087 = 0;
+    D_0030D084 = 1;
+    D_0030D08C = 0;
+    D_0030D086 = 0;
+
+    size = TaskBuffSize(1);
+    D_0030D098 = TaskBuffInit(1, OVERLAY_MEM_ADDR, 0);
+    D_0058F9D4 = movie_buff_org = OVERLAY_MEM_ADDR + size;
+
+    cd = SaFileGet();
+    func_00159E60(id, &group, &fid);
+    cd->group_set(group);
+
+    D_0058F9E8 = 0;
+    D_0058F9EC = 0;
+
+    if (cd->mode == 0 && D_00565DF4 == 0) {
+        name = (u8*)cd->file_name_get(fid);
+        for (i = 0;; i++) {
+            buffer[i] = name[i];
+            dat[i] = name[i];
+
+            if (name[i] == 0) {
+                break;
+            }
+        }
+
+        for (i--; dat[i] != '.'; i--) {
+        }
+
+        dat[i + 1] = 'd';
+        dat[i + 2] = 'a';
+        dat[i + 3] = 't';
+        dat[i + 4] = '\0';
+
+        func_0015C598(dat, buffer, D_0058F9D4, D_0030D080);
+    } else {
+        s32 nextFid = fid + 1;
+        s32 nextLsn = cd->file_lsn_get(nextFid);
+        s32 nextSize = cd->file_size_get(nextFid);
+        s32 lsn = cd->file_lsn_get(fid);
+        s32 size = cd->file_size_get(fid);
+
+        func_0015C6F8(nextLsn, nextSize, lsn, size, D_0058F9D4, D_0030D080);
+    }
+
+    if (id == 0x2E) {
+        D_0058F9D4->unk50773 = 1;
+    } else {
+        D_0058F9D4->unk50773 = 0;
+    }
+
+    D_0058F9D4->unk50764 = group;
+    D_0058F9D4->unk505C0 |= flags & 0x12000;
+    D_0058F9D4->unk5075F = D_0030D080;
+    D_0058F9D4->unk50760 = -1;
+    D_0058F9D4->unk50761 = 0;
+
+    if (id == 0x20) {
+        D_0058F9D4->unk5076C = 0;
+    } else {
+        D_0058F9D4->unk5076C = 1;
+    }
+
+    D_0058F9D4->unk5076E = (flags >> 11) & 1;
+    D_0030D098->create(func_0015CAC0, 1, 0);
+
+    func_001584E8(0x100);
+
+    D_0030D090 = MOVIE_STATE_MOVIE;
+    movie_ready = 1;
+}
+#endif
 
 void func_00159A68(s32 arg0, s32* arg1, s32 arg2) {
     s32 val1;
