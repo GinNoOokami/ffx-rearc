@@ -145,7 +145,8 @@ s32 func_00171A68(TaskThreadFunc fn, s32 unk, s32 bucket) { return task_create_a
 // Returns size needed for a task with n thread slots
 s32 TaskBuffSize(s32 n) { return ALIGN_64(sizeof(UnkSize5C8) + n * sizeof(TaskSlot) + n * sizeof(TaskQueueNode)); }
 
-SaTask* TaskBuffInit(s32 n, SaTask* task, s32 owned) {
+SaTask* TaskBuffInit(s32 n, void* buff, s32 owned) {
+    SaTask* task = buff;
     s32 prev_save_area = cur_save_area;
     s32 prev_slot_num = cur_slot_num;
     s32 slotsSize;

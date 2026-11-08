@@ -41,6 +41,6 @@ void ReadTaskRun(void);
 // sa_task.c
 
 s32 TaskBuffSize(s32 n);
-SaTask* TaskBuffInit(s32 n, SaTask* task, s32 owned);
+SaTask* TaskBuffInit(s32 n, void* buff, s32 owned);
 
 #endif

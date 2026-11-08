@@ -30,4 +30,6 @@ typedef double f64;
 
 static inline void dbgBreak(void) { asm("break 0\n\t"); }
 
+#define OVERLAY_MEM_ADDR ((u8*)0x01B00000)
+
 #endif
