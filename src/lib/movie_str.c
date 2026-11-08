@@ -1,7 +1,9 @@
 #include "common.h"
 #include "lib/movie.h"
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C588);
+extern s32 D_0030DA74;
+
+void func_0015C588(s32 arg0) { D_0030DA74 = arg0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C598);
 
