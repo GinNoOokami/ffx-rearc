@@ -65,7 +65,7 @@ segments:
     - [0x05A540, asm, 15A540]
     - [0x05B320, c, lib/movie_cd]
     - [0x05BBD8, asm, 15BBD8]
-    - [0x05C9D0, c, lib/movie_str]
+    - [0x05C588, c, lib/movie_str]
     - [0x060988, asm, 160988]
     - [0x0625F8, c, lib/libmscd]
     - [0x065E98, c, lib/hddcopy]

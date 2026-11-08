@@ -1,6 +1,24 @@
 #include "common.h"
 #include "lib/movie.h"
 
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C588);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C598);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C6F8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C7E8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C7F0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C868);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C908);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C948);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C990);
+
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C9D0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015CAC0);
