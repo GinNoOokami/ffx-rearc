@@ -19,7 +19,7 @@ s32 func_00116068(void);
 void func_00119028(s32);
 void func_00119038(s32);
 const char* func_0011A480(void); // returns "sugimoto"
-void* func_0011A538(s32* out);
+void func_0011A538(s32* out);
 void func_0011A5A0(s32, s32);
 void func_0011C348(s32);
 
@@ -91,12 +91,20 @@ void func_002D1C70(void (*)());
 // them in D_0078AC00) have passed since the last call, then resets the count and runs the
 // per-frame TK updates.
 void func_002D3C80(s32);
+void func_002D5BE8(s32);
+s32 func_002D6170(s32);
 s32 func_002D6418(void);
 s32 func_002D6478(void);
 void func_002D8E20(const char* ch, const char* str, u32 len);
 s32 func_002D93E8(void);
 s32 func_002D93F8(void); // isDevkit ?
 s32 func_002D94F8();
+
+// 0x0206C538: outside the ELF image (past the 32 MB of retail RAM)
+s32 func_206C538(s32);
+void func_206DB30(void);
+void func_2070000(s32);
+void func_20727C8(void);
 
 /* data */
 extern s8 D_00565DF4;

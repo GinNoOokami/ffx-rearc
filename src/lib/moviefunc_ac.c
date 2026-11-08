@@ -51,9 +51,6 @@ typedef struct {
 } UnkStructSize68; // size: 0x68
 
 void func_00159630(void);
-void func_2070000(s32);
-void func_20727C8(void);
-void func_206DB30(void);
 
 extern s8 ipicture_flg;
 extern s32 movie_ready;
@@ -526,7 +523,110 @@ INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/moviefunc_ac", D_0056B1A8);
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/moviefunc_ac", D_0056B1C0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00158A88);
+s32 func_00158A88(void) {
+    s32 out;
+
+    switch (D_0030D090) {
+    case MOVIE_STATE_MOVIE:
+        if (movie_buff_org == NULL) {
+            movie_err(D_0056B1A8, D_0056B1C0, 1096);
+        }
+        if (!movie_ready) {
+            movie_err("movie_ready!=0", D_0056B1C0, 1097);
+        }
+
+        D_0058F9D4->unk50772 = 0;
+        switch (D_0030D087) {
+        case 0:
+            func_0015A6A8(D_0058F9D4, 0);
+            D_0030D087 = 1;
+        case 1:
+            if (D_0058F9D4->fd < 0) {
+                D_0030D087 = 40;
+                goto step40;
+            }
+            D_0030D087 = 2;
+        case 2:
+            if (D_0058F9D4->unk5075D) {
+                D_0030D087 = 10;
+                goto step10;
+            }
+            if (D_0058F9D4->unk5075C) {
+                D_0030D087 = 30;
+                goto step30;
+            }
+            D_0030D087 = 3;
+        case 3:
+            if (func_0015C990(D_0058F9D4)) {
+                break;
+            }
+            func_206C538(D_0058F9D4->fd);
+            D_0030D087 = 40;
+            goto step40;
+        case 10:
+        step10:
+            if (func_0015C948(D_0058F9D4)) {
+                break;
+            }
+            func_206C538(D_0058F9D4->fd);
+            D_0030D087 = 40;
+            goto step40;
+        case 30:
+        step30:
+            if (!sceCdPause()) {
+                break;
+            }
+            D_0030D087 = 35;
+        case 35:
+            if (func_0015C990(D_0058F9D4)) {
+                break;
+            }
+            D_0030D087 = 40;
+        case 40:
+        step40:
+            D_0058F9D4->fd = -1;
+            if (!D_0058F9D4->unk50714) {
+                D_0030D087 = 100;
+                goto step100;
+            }
+            func_002D5BE8(1);
+            D_0030D087 = 50;
+        case 50:
+            if (func_002D6170(0)) {
+                break;
+            }
+            D_0030D087 = 100;
+            D_0058F9D4->unk50714 = 0;
+        case 100:
+        step100:
+            func_0011A538(&out);
+            if (!(out & 1)) {
+                break;
+            }
+            if (D_0030D080) {
+                func_0011A5A0(0, 0);
+                D_0030D080 = 0;
+            }
+            func_00158640();
+            func_001585B0();
+            if (D_0030D07C & 0x01000000) {
+                func_00173A50(0x01000000);
+            }
+            return 1;
+        }
+        return 0;
+    case MOVIE_STATE_IPICTURE:
+        if (D_0058F9D8 == NULL) {
+            return 1;
+        }
+        if (D_0058F9DC == NULL) {
+            return 1;
+        }
+        func_00158748();
+        return 1;
+    }
+    return 1;
+}
 
 void movie_stop_prog(void) {
     switch (D_0030D090) {
@@ -713,7 +813,7 @@ s32 movie_start_debug_resulti(s32 unused, s32* arg1) {
     if (ptr == NULL) {
         movie_err("ptr!=NULL", D_0056B1C0, 1468);
     }
-    
+
     if (ptr[0] == 0) {
         movie_err("ptr[0]!=0", D_0056B1C0, 1469);
     }

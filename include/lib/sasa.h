@@ -22,6 +22,8 @@ void movie_stop_prog(void);
 
 void func_0015C588(s32);
 /*?*/ void func_0015C598(u8*, u8*, MovieCtx*, s32); /* extern */
+s32 func_0015C948(MovieCtx*);
+s32 func_0015C990(MovieCtx*);
 
 // movie_str.c
 

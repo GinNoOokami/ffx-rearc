@@ -121,7 +121,7 @@ struct MovieCtx {
 
 // moviefunc.ac
 s32 func_0015A530(void);
-void func_0015A6A8(MovieCtx* m);
+s32 func_0015A6A8(); // callers pass 1 or 2 args (moviefunc.ac adds 0); body reads only a0
 
 // movie_cd.c
 sceCdRMode* func_0015B320(void);
