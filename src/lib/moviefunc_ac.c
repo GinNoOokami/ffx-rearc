@@ -58,6 +58,7 @@ extern s32 D_0030D080;
 extern s8 D_0030D084;
 extern s8 D_0030D085;
 extern s8 D_0030D086;
+extern s8 D_0030D087;
 extern s32 D_0030D088;
 extern s32 D_0030D08C;
 extern s32 D_0030D090; // movie state
@@ -67,6 +68,7 @@ extern char D_0030D0B8[]; // a table of (fid, group) byte pairs, indexed by an e
 
 extern char D_0056B1A8[]; // "movie_buff_org!=NULL"
 extern char D_0056B1C0[]; // "moviefunc.ac"
+extern char D_0056B378[]; // "movie_buff_org==NULL"
 extern char D_0056B3B0[]; // "ipicture_flg==0"
 
 extern void* movie_buff_org;
@@ -610,7 +612,52 @@ s32 movie_start_debug_exec(void) { return (func_002D6418() != 0) ? 0 : 5; }
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/moviefunc_ac", D_0056B378);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_00159128);
+void func_00159128(s32 arg0, s32 arg1, s32 flags) {
+    s32 size;
+
+    if (movie_buff_org != NULL) {
+        movie_err(D_0056B378, D_0056B1C0, 1380);
+    }
+
+    if (sa_file.mode != 0) {
+        movie_err("cd_read.m_mode==READ_MODE_PC", D_0056B1C0, 1381);
+    }
+
+    if (D_0030D068 != 0) {
+        movie_err(D_0056B3B0, D_0056B1C0, 1382);
+    }
+
+    D_0030D085 = 0;
+    D_0030D087 = 0;
+    D_0030D084 = 1;
+    D_0030D086 = 0;
+
+    size = TaskBuffSize(1);
+    D_0030D098 = TaskBuffInit(1, (SaTask*)0x01B00000, 0);
+
+    D_0058F9D4 = movie_buff_org = (void*)(size + 0x01B00000);
+    D_0058F9E8 = 0;
+    D_0058F9EC = 0;
+
+    sa_file.group_set(21);
+    D_0058F9D4->unk50764 = 21;
+
+    func_0015C598(arg1, arg0, D_0058F9D4, D_0030D080);
+
+    D_0058F9D4->unk505C0 |= flags & 0x12000;
+    D_0058F9D4->unk5075F = D_0030D080;
+    D_0058F9D4->unk50760 = -1;
+    D_0058F9D4->unk50761 = 0;
+    D_0058F9D4->unk5076C = 1;
+    D_0058F9D4->unk5076E = (flags >> 11) & 1;
+
+    D_0030D098->create(func_0015CAC0, 1, 0);
+
+    func_001584E8(0x100);
+
+    movie_ready = 1;
+    D_0030D090 = 1;
+}
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/moviefunc_ac", D_0056B3B0);
 

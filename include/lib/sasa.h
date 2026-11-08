@@ -21,9 +21,11 @@ void movie_stop_prog(void);
 // 0x15BBD8-0x15C9D0: not split yet, between movie_cd.c and movie_str.c
 
 void func_0015C588(s32);
+/*?*/ void func_0015C598(s32, s32, MovieCtx*, s32); /* extern */
 
 // movie_str.c
 
+void func_0015CAC0();
 /*?*/ void func_0015D570(MovieCtx*, /*?*/ s32);
 void func_0015FC00();
 void func_0015FC88();
@@ -38,6 +40,7 @@ void ReadTaskRun(void);
 
 // sa_task.c
 
+s32 TaskBuffSize(s32 n);
 SaTask* TaskBuffInit(s32 n, SaTask* task, s32 owned);
 
 #endif
