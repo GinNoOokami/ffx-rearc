@@ -42,7 +42,7 @@ struct MovieCtx {
     /* 0x50560 */ u8* unk50560[5]; // slot buffers
     /* 0x50574 */ s32 unk50574[5];
     /* 0x50588 */ s32 unk50588[5];
-    /* 0x5059C */ void* unk5059C;
+    /* 0x5059C */ void* unk5059C; // cursor to buffer frame?
     /* 0x505A0 */ s32 unk505A0;
     /* 0x505A4 */ s8 unk505A4;
     /* 0x505A5 */ u8 pad505A5[0x505A8 - 0x505A5];

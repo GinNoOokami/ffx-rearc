@@ -126,7 +126,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C9D0);
 
 void func_0015CAC0(void) {
     // Unclear why this offsets 0x80 bytes into MovieCtx*
-    SPAD_CALL((u8*)D_0030DA70 + 0x80, 0x10000, func_0015CAE0, NULL); 
+    SPAD_CALL((u8*)D_0030DA70 + 0x80, 0x10000, func_0015CAE0, NULL);
 }
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/movie_str", D_0056B448);
@@ -155,7 +155,16 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015E1B0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015E838);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015E8A0);
+void func_0015E8A0(void) {
+    switch (D_0030DA70->unk506C8) {
+    case 0:
+        func_0015AEF0(D_0030DA70->unk5059C + 0x10, NULL, D_0030DA70);
+        break;
+    case 1:
+        func_0015AEF0(D_0030DA70->unk5059C + 0x10, D_0030DA70->unk5059C + (D_0030DA70->unk50758 + 0x10), D_0030DA70);
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015E8F0);
 
