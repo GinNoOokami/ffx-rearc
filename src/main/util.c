@@ -1,8 +1,18 @@
+#include <string.h>
+#include <stdio.h>
+#include <sdk/sifdev.h>
+
 #include "common.h"
+#include "mem.h"
 
 extern s32 D_00307C20;
 
-extern s32 D_00580680;
+extern char D_00569978[]; // "host0:%s"
+extern char D_005699C0[]; // "Sg_PcRead"
+extern char D_005699D0[]; // "File Open Error"
+extern char D_005699E8[]; // ""
+
+extern s32 D_00580680; // size
 
 void func_0011EE40(s32 arg0) { D_00307C20 = arg0; }
 
@@ -10,26 +20,66 @@ s32 func_0011EE50(void) { return D_00580680; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", Sg_PcReadL);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", Sg_PcRead);
+void* func_0011D4B8(s32, s32, const char*, s32);
+void func_00179058(s32, const char*, const char*, const char*);
 
-void* Sg_PcRead(/*?*/ s32, s32); /* extern */
+void* Sg_PcRead(const char* path, s32 mode) {
+    char filename[0x80];
+    void* buffer;
+    s32 fd;
+
+    sprintf(filename, D_00569978, path);
+
+    fd = sceOpen(filename, SCE_RDONLY);
+    if (fd < 0) {
+        if (D_00307C20 != 0) {
+            D_00307C20 = 1;
+            return NULL;
+        }
+
+        func_00179058(0, D_005699C0, D_005699D0, path);
+    }
+
+    D_00580680 = sceLseek(fd, 0, SCE_SEEK_END);
+    sceLseek(fd, 0, SCE_SEEK_SET);
+
+    buffer = NULL;
+    switch (mode) {
+    case 2:
+        buffer = func_0011D4B8(D_00580680, 6, D_005699E8, 147);
+        break;
+    case 1:
+        buffer = func_0011D420(D_00580680, 6, D_005699E8, 148);
+        break;
+    case 0:
+        buffer = func_0011D370(D_00580680, 6, D_005699E8, 149);
+        break;
+    }
+
+    sceRead(fd, buffer, D_00580680);
+    sceClose(fd);
+
+    D_00307C20 = 1;
+    return buffer;
+}
+
 /*?*/ void func_0011BD08(void*); /* extern */
 
-void* func_0011F0E8(s32 arg0) {
-    void* ptr = Sg_PcRead(arg0, 0);
+void* func_0011F0E8(const char* path) {
+    void* ptr = Sg_PcRead(path, 0);
 
     func_0011BD08(ptr);
     return ptr;
 }
 
-void* func_0011F120(s32 arg0) {
-    void* ptr = Sg_PcRead(arg0, 1);
+void* func_0011F120(const char* path) {
+    void* ptr = Sg_PcRead(path, 1);
     func_0011BD08(ptr);
     return ptr;
 }
 
-void* func_0011F158(s32 arg0) {
-    void* ptr = Sg_PcRead(arg0, 2);
+void* func_0011F158(const char* path) {
+    void* ptr = Sg_PcRead(path, 2);
     func_0011BD08(ptr);
     return ptr;
 }
