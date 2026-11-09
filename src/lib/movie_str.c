@@ -4,6 +4,7 @@
 #include "lib/movie.h"
 #include "extern.h"
 
+/*?*/ void func_0015CAE0(); /* static */
 void func_0015F7E0(MovieCtx* m, s32 width, s32 height, s32 arg3);
 
 extern MovieCtx* D_0030DA70;
@@ -123,7 +124,10 @@ s32 func_0015C990(MovieCtx* m) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C9D0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015CAC0);
+void func_0015CAC0(void) {
+    // Unclear why this offsets 0x80 bytes into MovieCtx*
+    SPAD_CALL((u8*)D_0030DA70 + 0x80, 0x10000, func_0015CAE0, NULL); 
+}
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/movie_str", D_0056B448);
 
