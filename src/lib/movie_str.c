@@ -1,4 +1,5 @@
 #include <sdk/sifdev.h>
+#include <sdk/eeregs.h>
 
 #include "common.h"
 #include "lib/movie.h"
@@ -296,7 +297,18 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015FC00);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015FC88);
 
+// SDK volatile writes reproduce the target with dtls13010's assembler; 991111-01 leaves the return slot empty.
+// Two IPU DMA siblings show the same difference; movie-library assembler choice remains unresolved.
+// Siblings: func_0015F178, func_0015F1D8
+#ifndef NON_MATCHING
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015FC98);
+#else
+void func_0015FC98(u32* tag) {
+    DPUT_D4_TADR(tag);
+    DPUT_D4_QWC(0);
+    DPUT_D4_CHCR(0x105);
+}
+#endif
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015FCC8);
 
