@@ -24,10 +24,10 @@ struct MovieCtx {
     /* 0x503D0 */ s32 unk503D0;
     /* 0x503D4 */ s32 unk503D4;
     /* 0x503D8 */ u8 pad503D8[0x50514 - 0x503D8];
-    /* 0x50514 */ s32 unk50514;
-    /* 0x50518 */ s32 unk50518;
-    /* 0x5051C */ s32 unk5051C;
-    /* 0x50520 */ s32 unk50520;
+    /* 0x50514 */ s32 unk50514; // w mpeg macroblock
+    /* 0x50518 */ s32 unk50518; // h mpeg macroblock
+    /* 0x5051C */ s32 unk5051C; // w pixels
+    /* 0x50520 */ s32 unk50520; // h pixels
     /* 0x50524 */ s32 unk50524;
     /* 0x50528 */ s32 unk50528;
     /* 0x5052C */ s32 unk5052C;

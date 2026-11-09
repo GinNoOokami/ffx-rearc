@@ -2,12 +2,54 @@
 #include "lib/movie.h"
 #include "extern.h"
 
+void func_0015F7E0(MovieCtx* m, s32 width, s32 height, s32 arg3);
+
 extern MovieCtx* D_0030DA70;
 extern s32 D_0030DA74;
 
 void func_0015C588(s32 arg0) { D_0030DA74 = arg0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C598);
+s32 func_0015C598(s8* datName, s8* fileName, MovieCtx* m, s32 mode) {
+    s32 i;
+
+    if (mode == 0) {
+        func_0015F7E0(m, 512, 416, mode);
+    } else {
+        func_0015F7E0(m, 640, 448, mode);
+    }
+
+    func_0015A630(m);
+
+    D_0030DA70->unk5075C = 0;
+
+    for (i = 0;; i++) {
+        D_0030DA70->unk505C4[i] = datName[i];
+
+        if (datName[i] == 0) {
+            break;
+        }
+    }
+
+    for (i = 0;; i++) {
+        D_0030DA70->unk50644[i] = fileName[i];
+
+        if (fileName[i] == 0) {
+            break;
+        }
+    }
+
+    D_0030DA70->unk506E4 = 0;
+    D_0030DA70->unk506E8 = 0;
+    D_0030DA70->unk506EC = 0;
+    D_0030DA70->unk506F0 = 0;
+    D_0030DA70->unk503C0 = 0;
+    D_0030DA70->unk503C4 = 0;
+    D_0030DA70->unk503C8 = 0;
+    D_0030DA70->unk503CC = 0;
+    D_0030DA70->unk503D0 = 0;
+
+    return 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C6F8);
 
@@ -17,11 +59,11 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C7F0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C868);
 
-s32 func_0015C908(s32 arg0, s32 arg1, MovieCtx* arg2) {
-    if (arg2->unk5075C) {
-        return func_0015B9C8(arg1, arg2);
+s32 func_0015C908(s32 arg0, s32 arg1, MovieCtx* m) {
+    if (m->unk5075C) {
+        return func_0015B9C8(arg1, m);
     } else {
-        return func_206C558(arg1, arg2);
+        return func_206C558(arg1, m);
     }
 }
 
@@ -83,16 +125,16 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015F398);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015F4E8);
 
-void func_0015F7E0(MovieCtx* m, s32 arg1, s32 arg2, s32 arg3) {
+void func_0015F7E0(MovieCtx* m, s32 width, s32 height, s32 arg3) {
     s32 size;
     s32 i;
 
     D_0030DA70 = m;
-    if (arg1 != 0 || arg2 != 0) {
-        m->unk50514 = arg1 / 16;
-        m->unk50518 = arg2 / 16;
-        m->unk5051C = arg1;
-        m->unk50520 = arg2;
+    if (width != 0 || height != 0) {
+        m->unk50514 = width / 16;
+        m->unk50518 = height / 16;
+        m->unk5051C = width;
+        m->unk50520 = height;
     }
 
     D_0030DA70->unk50708 = 0xFFFF;
