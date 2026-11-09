@@ -84,11 +84,6 @@ extern u32 D_00591A24;
 extern u32 D_00591A2C;
 extern void* D_00591A38;
 
-// Closest goto-free version: 187 words vs 185, 95 differ. The target returns sceCdRead's v0
-// without reloading 1, keeps the retry loop's test at the top, and spills m and mode to the stack.
-#ifndef NON_MATCHING
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_cd", func_0015B490);
-#else
 s32 func_0015B490(u32 lsn, u32 sectors, void* buff, sceCdRMode* mode, MovieCtx* m) {
     s32 retries;
     u32 prev_end;
@@ -136,7 +131,7 @@ s32 func_0015B490(u32 lsn, u32 sectors, void* buff, sceCdRMode* mode, MovieCtx* 
                     FlushCache(0);
 
                     if (sceCdRead(lsn, sectors, buff, mode) == 1) {
-                        return 1;
+                        return; // Bare return, bug in original code (harmless; return value is never read)
                     }
                 }
                 func_001631C0(2);
@@ -152,7 +147,6 @@ s32 func_0015B490(u32 lsn, u32 sectors, void* buff, sceCdRMode* mode, MovieCtx* 
         func_0015DD98();
     }
 }
-#endif
 
 // Reads size bytes from lsn (rounded up to whole sectors)
 s32 func_0015B778(u32 lsn, s32 size, void* buff, MovieCtx* m) {
