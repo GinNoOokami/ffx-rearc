@@ -326,7 +326,7 @@ void DiscCheckSet(s8 arg0) { disc_check = arg0; }
 // Allocates the ex-file table (512 entries), zeroes it and resets ex_file_cnt.
 void ExFileTblInit(void) {
     ex_file_cnt = 0;
-    ex_file_tbl = (ExFile*)func_0011D370(512 * sizeof(ExFile), 10, D_0056B720, 515);
+    ex_file_tbl = (ExFile*)Mem_Alloc(512 * sizeof(ExFile), 10, D_0056B720, 515);
     memset(ex_file_tbl, 0, 512 * sizeof(ExFile));
 }
 
@@ -1324,9 +1324,9 @@ void SaFileReadInit(s32 mode) {
     sa_file.unk4C = func_00162BF8();
 
     ReadSpinSet(0);
-    func_0011C348(0x40);
+    Mem_SetAlignment(0x40);
 
-    scratch_buff = func_0011D370(SCRATCH_BUFF_SIZE, 10, D_0056B720, 1737);
+    scratch_buff = Mem_Alloc(SCRATCH_BUFF_SIZE, 10, D_0056B720, 1737);
     func_00165ED8();
 
     D_0030DA7E = 0;
@@ -1365,8 +1365,8 @@ void SaFileReadInit(s32 mode) {
                     dbgBreak();
                 }
                 size = sceLseek(fd, 0, SCE_SEEK_END);
-                func_0011C348(0x40);
-                sa_file.file_tbl = func_0011D370(size, 10, D_0056B720, 1794);
+                Mem_SetAlignment(0x40);
+                sa_file.file_tbl = Mem_Alloc(size, 10, D_0056B720, 1794);
                 sceLseek(fd, 0, SCE_SEEK_SET);
                 if (sceRead(fd, sa_file.file_tbl, size) != size) {
                     dbgBreak();
@@ -1379,8 +1379,8 @@ void SaFileReadInit(s32 mode) {
                     dbgBreak();
                 }
                 size = sceLseek(fd, 0, SCE_SEEK_END);
-                func_0011C348(0x40);
-                sa_file.group_tbl = func_0011D370(size, 10, D_0056B720, 1810);
+                Mem_SetAlignment(0x40);
+                sa_file.group_tbl = Mem_Alloc(size, 10, D_0056B720, 1810);
                 sceLseek(fd, 0, SCE_SEEK_SET);
                 if (sceRead(fd, sa_file.group_tbl, size) != size) {
                     dbgBreak();
@@ -1393,8 +1393,8 @@ void SaFileReadInit(s32 mode) {
                     dbgBreak();
                 }
                 size = sceLseek(fd, 0, SCE_SEEK_END);
-                func_0011C348(0x40);
-                size_tbl = func_0011D370(size, 10, D_0056B720, 1826);
+                Mem_SetAlignment(0x40);
+                size_tbl = Mem_Alloc(size, 10, D_0056B720, 1826);
                 sceLseek(fd, 0, SCE_SEEK_SET);
                 if (sceRead(fd, size_tbl, size) != size) {
                     dbgBreak();
@@ -1407,8 +1407,8 @@ void SaFileReadInit(s32 mode) {
                     dbgBreak();
                 }
                 size = sceLseek(fd, 0, SCE_SEEK_END);
-                func_0011C348(0x40);
-                module_size_tbl = func_0011D370(size, 10, D_0056B720, 1842);
+                Mem_SetAlignment(0x40);
+                module_size_tbl = Mem_Alloc(size, 10, D_0056B720, 1842);
                 sceLseek(fd, 0, SCE_SEEK_SET);
                 if (sceRead(fd, module_size_tbl, size) != size) {
                     dbgBreak();
@@ -1438,8 +1438,8 @@ void SaFileReadInit(s32 mode) {
             // sceCdRead transfers whole sectors: the buffer is rounded up to them, and the unmasked
             // size makes CdReadStart's size / 2048 round up too.
             size += 0x7FF;
-            func_0011C348(0x40);
-            sa_file.file_tbl = func_0011D370(size & ~0x7FF, 10, D_0056B720, 1883);
+            Mem_SetAlignment(0x40);
+            sa_file.file_tbl = Mem_Alloc(size & ~0x7FF, 10, D_0056B720, 1883);
 
             while (CdReadStart(lsn, size, sa_file.file_tbl, &read_mode) == 0) {
                 do {
@@ -1460,8 +1460,8 @@ void SaFileReadInit(s32 mode) {
             }
 
             size += 0x7FF;
-            func_0011C348(0x40);
-            sa_file.group_tbl = func_0011D370(size & ~0x7FF, 10, D_0056B720, 1906);
+            Mem_SetAlignment(0x40);
+            sa_file.group_tbl = Mem_Alloc(size & ~0x7FF, 10, D_0056B720, 1906);
 
             while (CdReadStart(lsn, size, sa_file.group_tbl, &read_mode) == 0) {
                 do {
@@ -1482,9 +1482,9 @@ void SaFileReadInit(s32 mode) {
             GroupSet(1);
 
             size = FileSizeGet(SizeTblNoGet());
-            func_0011C348(0x40);
+            Mem_SetAlignment(0x40);
             size += 0x7FF;
-            size_tbl = func_0011D370(size & ~0x7FF, 10, D_0056B720, 1933);
+            size_tbl = Mem_Alloc(size & ~0x7FF, 10, D_0056B720, 1933);
 
             while (CdReadStart(TblLsnGet(SizeTblNoGet()), size, size_tbl, &read_mode) == 0) {
                 do {
@@ -1497,9 +1497,9 @@ void SaFileReadInit(s32 mode) {
             }
 
             size = FileSizeGet(ModuleSizeTblNoGet());
-            func_0011C348(0x40);
+            Mem_SetAlignment(0x40);
             size += 0x7FF;
-            module_size_tbl = func_0011D370(size & ~0x7FF, 10, D_0056B720, 1948);
+            module_size_tbl = Mem_Alloc(size & ~0x7FF, 10, D_0056B720, 1948);
 
             while (CdReadStart(TblLsnGet(ModuleSizeTblNoGet()), size, module_size_tbl, &read_mode) == 0) {
                 do {
@@ -1853,7 +1853,7 @@ void DebugLogFlush(void) {
         }
 
         if (len != 0) {
-            buffer = func_0011D370(len, 10, D_0056B720, 2344);
+            buffer = Mem_Alloc(len, 10, D_0056B720, 2344);
 
             index = dbg_line_index;
             cursor = buffer;
@@ -1868,7 +1868,7 @@ void DebugLogFlush(void) {
                 index &= DBG_LINE_COUNT - 1;
             }
 
-            func_0011D590(buffer, 10);
+            Mem_Free(buffer, 10);
         }
         break;
     }

@@ -438,8 +438,8 @@ void func_00158748(void) {
 
     func_00160098();
     if (D_0058F9E0->unkF715C) {
-        func_0011D590(D_0058F9DC, 10);
-        func_0011D590(D_0058F9D8, 10);
+        Mem_Free(D_0058F9DC, 10);
+        Mem_Free(D_0058F9D8, 10);
     }
 
     D_0030D098->remove();
@@ -1110,8 +1110,8 @@ s32 func_00159EA8(s32 arg0, s32 arg1, s32 arg2) {
     size = archive->file_size_get(fid);
 
     D_0030D098 = TaskBuffAlloc(1);
-    D_0058F9D8 = func_0011D370(ALLOC_ALIGN_TYPE_64(Unk0058F9E0), 10, D_0056B1C0, 1921);
-    D_0058F9DC = func_0011D370(ALLOC_ALIGN_SIZE_64(size), 10, D_0056B1C0, 1922);
+    D_0058F9D8 = Mem_Alloc(ALLOC_ALIGN_TYPE_64(Unk0058F9E0), 10, D_0056B1C0, 1921);
+    D_0058F9DC = Mem_Alloc(ALLOC_ALIGN_SIZE_64(size), 10, D_0056B1C0, 1922);
     D_0058F9E0 = (Unk0058F9E0*)ALIGN_64((u32)D_0058F9D8);
     D_0058F9E0->unkF7160 = (void*)ALIGN_64((u32)D_0058F9DC);
     D_0058F9E0->unkF7124 = size;

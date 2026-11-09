@@ -20,6 +20,7 @@ extern char cdidx_fid_path[];        // host:/ffx/proj/prog/cdidx/jp/cdrom.fid
 extern char cdidx_sizetbl_path[];    // host:/ffx/proj/prog/cdidx/jp/sizetbl.bin
 extern char cdidx_modulesize_path[]; // host:/ffx/proj/prog/cdidx/jp/modulesize.bin
 extern s8 file_name_chg_init;
+// Debug-mode flag: the allocator init (0x11BE48) sets up the second (debug) heap only when it is set
 extern s8 D_00565DF0;
 extern const char* file_name_chg_from[FILE_NAME_CHG_TBL_CNT];
 extern const char* file_name_chg_to[FILE_NAME_CHG_TBL_CNT];
@@ -203,7 +204,7 @@ void* HostPcLoad(const char* path, s32* arg1) {
     size = sceLseek(fd, 0, SCE_SEEK_END);
     sceLseek(fd, 0, SCE_SEEK_SET);
 
-    block = func_0011D370((size + 3) / 4 * 4, 10, D_00573400, 0x165);
+    block = Mem_Alloc((size + 3) / 4 * 4, 10, D_00573400, 0x165);
 
     FlushCache(0);
 
@@ -230,9 +231,9 @@ void* func_00255020(const char* path, s32* arg1) {
     sceLseek(fd, 0, SCE_SEEK_SET);
 
     if ((func_002D93E8() == 1) && D_00565DF0 == 0) {
-        block = func_0011D370((size + 3) / 4 * 4, 10, D_00573400, 0x188);
+        block = Mem_Alloc((size + 3) / 4 * 4, 10, D_00573400, 0x188);
     } else {
-        block = func_0011D420((size + 3) / 4 * 4, 10, D_00573400, 0x18A);
+        block = Mem_AllocDebug((size + 3) / 4 * 4, 10, D_00573400, 0x18A);
     }
     FlushCache(0);
 
@@ -405,7 +406,7 @@ void HostReadQServe(void) {
 // Debug PcFileTblSet
 void HostPcFileTblSet(const char* path) {
     if (sa_file.name_tbl != NULL) {
-        func_0011D590(sa_file.name_tbl, 10);
+        Mem_Free(sa_file.name_tbl, 10);
     }
     sa_file.name_tbl = func_00255020(path, NULL);
 }

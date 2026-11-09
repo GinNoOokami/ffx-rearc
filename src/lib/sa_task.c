@@ -103,7 +103,7 @@ void TaskRemove(s32 group) {
     SaTask* task = *slot;
 
     if (task->owned != 0) {
-        func_0011D590(task, 10);
+        Mem_Free(task, 10);
     }
     *slot = NULL;
 }
@@ -199,5 +199,5 @@ SaTask* TaskBuffInit(s32 n, void* buff, s32 owned) {
 
 SaTask* TaskBuffAlloc(s32 n) {
     s32 size = TaskBuffSize(n);
-    return TaskBuffInit(n, func_0011D370(size, 10, "sa_task.c", 282), 1);
+    return TaskBuffInit(n, Mem_Alloc(size, 10, "sa_task.c", 282), 1);
 }
