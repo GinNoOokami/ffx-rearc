@@ -1,0 +1,7 @@
+# Only image dependencies enter the build context. Mount the checkout at runtime.
+**
+!Dockerfile
+!requirements.txt
+!tools/
+!tools/fetch_toolchain
+!tools/fetch_headers

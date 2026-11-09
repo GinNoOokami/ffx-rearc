@@ -57,11 +57,11 @@ LD_FLAGS := -EL
 # The original compiler, unpacked into tools/cc/ by tools/fetch_toolchain. Its ee-gcc finds its own
 # cc1 and as (bin/../lib/gcc-lib, bin/../ee/bin), so C goes through the original assembler too.
 EE_CC_NAME := ee-gcc2.9-991111-01
-EE_CC_DIR  := tools/cc/$(EE_CC_NAME)
+EE_CC_DIR  ?= tools/cc/$(EE_CC_NAME)
 EE_CC      := $(EE_CC_DIR)/bin/ee-gcc
 
 # The system headers the package lacks (newlib's libc, gcc's own), unpacked by tools/fetch_headers.
-SYS_INC    := tools/cc/include
+SYS_INC    ?= tools/cc/include
 C_INCLUDES := -I include -isystem $(SYS_INC)/gcc -isystem $(SYS_INC)/newlib
 C_FLAGS    := -O2 -G0 -fno-strict-aliasing $(C_INCLUDES)
 
