@@ -1,3 +1,5 @@
+#include <sdk/sifdev.h>
+
 #include "common.h"
 #include "lib/movie.h"
 #include "extern.h"
@@ -67,7 +69,16 @@ s32 func_0015C908(s32 arg0, s32 arg1, MovieCtx* m) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C948);
+s32 func_0015C948(MovieCtx* m) {
+    s32 status = -1;
+
+    if (m->fd < 0) {
+        return 0;
+    }
+
+    sceIoctl(m->fd, SCE_FS_EXECUTING, &status);
+    return status != 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C990);
 
