@@ -52,8 +52,9 @@ typedef struct {
 
 void func_00159630(void);
 
-extern s8 ipicture_flg;
-extern s32 movie_ready;
+static s8 ipicture_flg = 0;
+static s32 movie_ready = 0;
+
 extern s32 D_0030D070;
 extern s32 D_0030D074;
 extern s32 D_0030D078;

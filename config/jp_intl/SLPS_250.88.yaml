@@ -80,6 +80,8 @@ segments:
     - [0x155928, hasm, lib/255928]
     - [0x155FB8, asm, 255FB8]
     - [0x200180, data, data]
+    - [0x20D068, .data, lib/moviefunc_ac]
+    - [0x20D070, data, 30D070]
     - [0x226CD0, .data, lib/decode]
     - [0x226CE0, data, 326CE0]
     - [0x226E20, data, 326E20]
