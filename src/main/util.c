@@ -20,7 +20,6 @@ s32 func_0011EE50(void) { return D_00580680; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", Sg_PcReadL);
 
-void* func_0011D4B8(s32, s32, const char*, s32);
 void func_00179058(s32, const char*, const char*, const char*);
 
 void* Sg_PcRead(const char* path, s32 mode) {
@@ -46,13 +45,13 @@ void* Sg_PcRead(const char* path, s32 mode) {
     buffer = NULL;
     switch (mode) {
     case 2:
-        buffer = func_0011D4B8(D_00580680, 6, D_005699E8, 147);
+        buffer = Mem_AllocFromEnd(D_00580680, 6, D_005699E8, 147);
         break;
     case 1:
-        buffer = func_0011D420(D_00580680, 6, D_005699E8, 148);
+        buffer = Mem_AllocDebug(D_00580680, 6, D_005699E8, 148);
         break;
     case 0:
-        buffer = func_0011D370(D_00580680, 6, D_005699E8, 149);
+        buffer = Mem_Alloc(D_00580680, 6, D_005699E8, 149);
         break;
     }
 
@@ -63,24 +62,22 @@ void* Sg_PcRead(const char* path, s32 mode) {
     return buffer;
 }
 
-/*?*/ void func_0011BD08(void*); /* extern */
-
 void* func_0011F0E8(const char* path) {
     void* ptr = Sg_PcRead(path, 0);
 
-    func_0011BD08(ptr);
+    Mem_SetBlockRA(ptr);
     return ptr;
 }
 
 void* func_0011F120(const char* path) {
     void* ptr = Sg_PcRead(path, 1);
-    func_0011BD08(ptr);
+    Mem_SetBlockRA(ptr);
     return ptr;
 }
 
 void* func_0011F158(const char* path) {
     void* ptr = Sg_PcRead(path, 2);
-    func_0011BD08(ptr);
+    Mem_SetBlockRA(ptr);
     return ptr;
 }
 
