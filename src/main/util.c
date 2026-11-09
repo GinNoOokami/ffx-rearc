@@ -1,0 +1,71 @@
+#include "common.h"
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011EE40);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011EE50);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", Sg_PcReadL);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", Sg_PcRead);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F0E8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F120);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F158);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F190);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F248);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F258);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F268);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F278);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F288);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F298);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F2A8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F2B8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F658);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F8D0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F8F8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F990);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FA30);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FAA8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FAB8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FC58);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FCE8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FD00);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FD18);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FD38);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FD70);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FE00);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FEC8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FED0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_00120080);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_00120108);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_00120150);
