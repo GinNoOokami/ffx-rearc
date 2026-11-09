@@ -22,7 +22,11 @@ void* func_0011F0E8(s32 arg0) {
     return ptr;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F120);
+void* func_0011F120(s32 arg0) {
+    void* ptr = Sg_PcRead(arg0, 1);
+    func_0011BD08(ptr);
+    return ptr;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F158);
 
