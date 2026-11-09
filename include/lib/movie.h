@@ -64,10 +64,10 @@ struct MovieCtx {
     /* 0x506D8 */ s32 unk506D8;
     /* 0x506DC */ s32 unk506DC;
     /* 0x506E0 */ s32 unk506E0;
-    /* 0x506E4 */ s32 unk506E4;
-    /* 0x506E8 */ s32 unk506E8;
-    /* 0x506EC */ s32 unk506EC;
-    /* 0x506F0 */ s32 unk506F0;
+    /* 0x506E4 */ s32 unk506E4;   // lsn
+    /* 0x506E8 */ s32 unk506E8;   // size
+    /* 0x506EC */ s32 unk506EC;   // lsn
+    /* 0x506F0 */ s32 unk506F0;   // size
     /* 0x506F4 */ void* unk506F4; // buffer end
     /* 0x506F8 */ s32 unk506F8;   // read size (size − 0x1000)
     /* 0x506FC */ s32 unk506FC;   // slot size

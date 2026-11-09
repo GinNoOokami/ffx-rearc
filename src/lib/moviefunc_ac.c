@@ -884,7 +884,6 @@ void func_001596A8(s32 id, s32 flags);
 #ifndef NON_MATCHING
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/moviefunc_ac", func_001596A8);
 #else
-/*?*/ void func_0015C6F8(s32, s32, s32, s32, MovieCtx*, s32); /* extern */
 void func_00159E60(s32 id, s32* group, s32* fid);
 
 void func_001596A8(s32 id, s32 flags) {

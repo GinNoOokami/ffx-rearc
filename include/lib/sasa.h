@@ -32,6 +32,7 @@ s32 func_0015BB88(MovieCtx*); /* extern */
 
 void func_0015C588(s32);
 s32 func_0015C598(s8*, s8*, MovieCtx*, s32);
+s32 func_0015C6F8(s32, s32, s32, s32, MovieCtx*, s32);
 s32 func_0015C948(MovieCtx*);
 s32 func_0015C990(MovieCtx*);
 void func_0015CAC0();

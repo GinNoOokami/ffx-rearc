@@ -53,7 +53,30 @@ s32 func_0015C598(s8* datName, s8* fileName, MovieCtx* m, s32 mode) {
     return 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C6F8);
+s32 func_0015C6F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, MovieCtx* m, s32 mode) {
+    if (mode == 0) {
+        func_0015F7E0(m, 512, 416, mode);
+    } else {
+        func_0015F7E0(m, 640, 448, mode);
+    }
+
+    func_0015A630(m);
+
+    D_0030DA70->unk5075C = 1;
+    D_0030DA70->unk505C4[0] = 0;
+    D_0030DA70->unk50644[0] = 0;
+    D_0030DA70->unk506E4 = arg0;
+    D_0030DA70->unk506E8 = arg1;
+    D_0030DA70->unk506EC = arg2;
+    D_0030DA70->unk506F0 = arg3;
+    D_0030DA70->unk503C0 = 0;
+    D_0030DA70->unk503C4 = 0;
+    D_0030DA70->unk503C8 = 0;
+    D_0030DA70->unk503CC = 0;
+    D_0030DA70->unk503D0 = 0;
+
+    return 0;
+}
 
 void func_0015C7E8(void) { task_wait(1); }
 
