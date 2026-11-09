@@ -2,9 +2,11 @@
 
 extern s32 D_00307C20;
 
+extern s32 D_00580680;
+
 void func_0011EE40(s32 arg0) { D_00307C20 = arg0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011EE50);
+s32 func_0011EE50(void) { return D_00580680; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", Sg_PcReadL);
 
