@@ -80,7 +80,18 @@ s32 func_0015C6F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, MovieCtx* m, s32 mode)
 
 void func_0015C7E8(void) { task_wait(1); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C7F0);
+void func_0015C7F0(void) {
+    u8* cursor = D_0030DA70->unk5059C;
+    u8* payload = cursor + 0x10;
+    s32 recordSize = *(s32*)cursor + 0x10; // probably a header struct with first field representing size
+
+    D_0030DA70->unk5059C = cursor + recordSize;
+
+    if (recordSize != 0x10) {
+        func_00254650(payload, D_0030DA70->unk5051C, 0x1C0, D_0030DA70);
+        D_0030DA70->unk5076D = 1;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C868);
 

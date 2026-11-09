@@ -78,6 +78,7 @@ Unk0031CE5C* func_001BF2B8(void); // returns &D_0031CE5C
 /*?*/ void func_0020D2A0();
 s32 func_0020D378(void);
 void func_00254500(MovieCtx*);
+/*?*/ void func_00254650(void*, s32, /*?*/ s32, MovieCtx*);
 
 // 0x292DD8-0x2D19F8: (op) effect operations and op_md model drawing
 /*?*/ void func_002B2DF8(s32);
