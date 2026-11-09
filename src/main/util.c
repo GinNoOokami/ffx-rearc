@@ -1,6 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011EE40);
+extern s32 D_00307C20;
+
+void func_0011EE40(s32 arg0) { D_00307C20 = arg0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011EE50);
 
