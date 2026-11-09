@@ -12,7 +12,15 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", Sg_PcReadL);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", Sg_PcRead);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F0E8);
+void* Sg_PcRead(/*?*/ s32, s32); /* extern */
+/*?*/ void func_0011BD08(void*); /* extern */
+
+void* func_0011F0E8(s32 arg0) {
+    void* ptr = Sg_PcRead(arg0, 0);
+
+    func_0011BD08(ptr);
+    return ptr;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F120);
 
