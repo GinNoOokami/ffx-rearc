@@ -294,7 +294,7 @@ s32 func_0015B9C8(s32 arg0, MovieCtx* m) {
     }
 }
 
-s8 func_0015BB88(MovieCtx* m) {
+s32 func_0015BB88(MovieCtx* m) {
     if (m->unk5075D != 0) {
         return D_00591A30;
     }

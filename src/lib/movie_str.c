@@ -80,7 +80,12 @@ s32 func_0015C948(MovieCtx* m) {
     return status != 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C990);
+s32 func_0015C990(MovieCtx* m) {
+    if (m->unk5075C) {
+        return func_0015BB88(m);
+    }
+    return func_0015C948(m);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/movie_str", func_0015C9D0);
 

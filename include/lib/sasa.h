@@ -18,11 +18,15 @@ typedef struct TaskSlot TaskSlot;
 void movie_err(const char* expr, const char* file, s32 line);
 void movie_stop_prog(void);
 
-// 0x15A540-0x05B320: not split yet, between moviefunc_ac.c and movie_cd.c
+// 0x05A540-0x05B320: not split yet, between moviefunc_ac.c and movie_cd.c
 
 /*?*/ void func_0015A630(MovieCtx*); /* extern */
 
-// 0x15BBD8-0x05C588: not split yet, between movie_cd.c and movie_str.c
+// movie_cd.c
+
+s32 func_0015BB88(MovieCtx*); /* extern */
+
+// 0x05BBD8-0x05C588: not split yet, between movie_cd.c and movie_str.c
 
 // movie_str.c
 
