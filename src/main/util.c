@@ -19,12 +19,12 @@ typedef struct {
 extern s32 D_00307C20;
 extern s8 D_00307C5E;
 extern s8 D_00307C5F;
-extern s32 D_00307C60; // Captures remaining / capture enabled?
-extern s32 D_00307C64; // Startup delay before finite captures?
-extern s32 D_00307C68; // Capture ID used in the filename?
-extern s32 D_00307C6C; // Continuous capture flag?
-extern s32 D_00307C70; // Capture index within the sequence?
-extern s32 D_00307C74; // Capture directory setup pending?
+extern s32 D_00307C60;  // Captures remaining / capture enabled?
+extern s32 D_00307C64;  // Startup delay before finite captures?
+extern s32 D_00307C68;  // Capture ID used in the filename?
+extern s32 D_00307C6C;  // Continuous capture flag?
+extern s32 D_00307C70;  // Capture index within the sequence?
+extern s32 D_00307C74;  // Capture directory setup pending?
 extern u8 D_00307C79[]; // Character classification flags?
 extern s32 D_00307D7C;
 
@@ -443,6 +443,15 @@ void func_00120080(s32 arg0, s32 arg1, s32 arg2, s32 arg3, const char* format, s
     func_0011FED0(arg0, arg1, arg2, arg3, message, arg5);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_00120108);
+void func_00120108(s8* format, ...) {
+    char message[0x400];
+    va_list args;
+
+    va_start(args, format);
+    vsprintf(message, format, args);
+    va_end(args);
+
+    printf(message);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_00120150);
