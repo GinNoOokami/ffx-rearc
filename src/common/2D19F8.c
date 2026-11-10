@@ -16,7 +16,8 @@ extern /*?*/ s32 D_00788720;
 extern TkCallback D_0078A760; // array of callbacks?
 extern s32 D_0078A780;
 extern s32 D_0078A7BC;
-extern /*?*/ s32 D_0078A7A0[];
+extern /*?*/ s32 D_0078A7A0[3];
+extern TkCallback D_0078A7B0[3];
 
 void func_002D19F8(s32 arg0) {
     s32 i;
@@ -85,7 +86,22 @@ s32 func_002D1BA8(s32 index) {
     return D_0078A7A0[i];
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1BD8);
+void func_002D1BD8(s32 index, TkCallback callback) {
+    s32 i;
+
+    if (index < 3) {
+        if (index >= 0) {
+            if (index > 2) {
+                i = 2;
+            } else {
+                i = index;
+            }
+        } else {
+            i = 0;
+        }
+        D_0078A7B0[i] = callback;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1C18);
 
