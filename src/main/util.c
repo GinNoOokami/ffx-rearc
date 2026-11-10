@@ -212,8 +212,9 @@ void func_0011F298(s8 arg0) { D_00307C5F = arg0; }
 s8 func_0011F2A8(void) { return D_00307C5F; }
 
 extern s32 D_00307BAC;
-extern s8 D_00307C28[];
+extern char D_00307C28[54]; // "BM6"
 extern sceGsStoreImage D_00580530[2];
+extern sceGsStoreImage D_00580610;
 
 void func_0011F2B8(const char* path);
 
@@ -336,7 +337,78 @@ void func_0011F2B8(const char* path) {
 }
 #endif
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F658);
+// Capture the GS depth buffer as grayscale BMP output on the host.
+void func_0011F658(const char* path) {
+    const s32 width = 512;
+    const s32 height = 416;
+    const s32 captureSize = width * height * 4;
+    const s32 lineSize = width * 3 * 2;
+    const s32 depthBufferBase = 0x1A00;
+    char filename[0x100];
+    s32 fd;
+    s32 row;
+    s32 col;
+    s32 depth;
+    void* image1;
+    void* image2;
+    u8* line;
+    u8* dst;
+
+    sprintf(filename, D_005699F0, D_005699F8, path);
+    fd = sceOpen(filename, SCE_WRONLY | SCE_CREAT | SCE_TRUNC);
+    image1 = Mem_Alloc(captureSize, 6, D_005699E8, 413);
+    image2 = Mem_Alloc(captureSize, 6, D_005699E8, 414);
+    line = Mem_Alloc(lineSize, 6, D_005699E8, 415);
+
+    sceGsSetDefStoreImage(&D_00580610, depthBufferBase, width / 64, SCE_GS_PSMZ32, 0, 0, width, height);
+    FlushCache(0);
+    sceGsExecStoreImage(&D_00580610, image1);
+    sceGsSyncPath(0, 0);
+    sceGsSetDefStoreImage(&D_00580610, depthBufferBase, width / 64, SCE_GS_PSMZ32, 0, 0, width, height);
+    FlushCache(0);
+    sceGsExecStoreImage(&D_00580610, image2);
+
+    sceGsSyncPath(0, 0);
+    sceWrite(fd, D_00307C28, sizeof(D_00307C28));
+
+    for (row = height; row >= 0; row--) {
+        u8* src;
+
+        dst = line;
+        src = image1 + row * width * 4;
+        for (col = 0; col < width; col++) {
+            depth = *src++;
+            depth |= *src++ << 8;
+            depth |= *src++ << 16;
+            src++;
+            // Use depth bits 10-17 as the grayscale byte
+            depth >>= 10;
+            dst[2] = dst[1] = dst[0] = depth;
+            dst += 3;
+        }
+        src = image2 + row * width * 4;
+        for (col = 0; col < width; col++) {
+            depth = *src++;
+            depth |= *src++ << 8;
+            depth |= *src++ << 16;
+            src++;
+            // Use depth bits 10-17 as the grayscale byte
+            depth >>= 10;
+            dst[2] = dst[1] = dst[0] = depth;
+            dst += 3;
+        }
+        sceWrite(fd, line, lineSize);
+    }
+
+    sceClose(fd);
+    sprintf(filename, D_00569A30, path);
+
+    func_202CEF8(filename, (char*)line);
+
+    Mem_Free(line, 6);
+    Mem_Free(image2, 6);
+    Mem_Free(image1, 6);
+}
 
 s32 func_0011F8D0(void) { return D_00307C60 != 0 && D_00580688 != 0; }
 
