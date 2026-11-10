@@ -52,6 +52,47 @@ struct sce_dirent {
 /* sceIoctl requests */
 #define SCE_FS_EXECUTING 0x1 /* *arg = nonzero while an async operation runs */
 
+/* DEV9 requests (SDK 2.4.2) */
+#define DDIOC_MODEL (('D' << 8) | 1)
+#define DDIOC_OFF (('D' << 8) | 2)
+
+/* HDD requests */
+#define HIOCADDSUB (('h' << 8) | 1)
+#define HIOCDELSUB (('h' << 8) | 2)
+#define HIOCNSUB (('h' << 8) | 3)
+#define HIOCFLUSH (('h' << 8) | 4)
+
+#define HDIOC_MAXSECTOR (('H' << 8) | 1)
+#define HDIOC_TOTALSECTOR (('H' << 8) | 2)
+#define HDIOC_IDLE (('H' << 8) | 3)
+#define HDIOC_FLUSH (('H' << 8) | 4)
+#define HDIOC_SWAPTMP (('H' << 8) | 5)
+#define HDIOC_DEV9OFF (('H' << 8) | 6)
+#define HDIOC_STATUS (('H' << 8) | 7)
+#define HDIOC_FORMATVER (('H' << 8) | 8)
+#define HDIOC_SMARTSTAT (('H' << 8) | 9)
+#define HDIOC_FREESECTOR (('H' << 8) | 10)
+
+/* sceMount flags */
+#define SCE_MT_RDWR 0x00
+#define SCE_MT_RDONLY 0x01
+#define SCE_MT_ROBUST 0x02
+#define SCE_MT_ERRCHECK 0x04
+
+/* PFS requests */
+#define PIOCALLOC (('p' << 8) | 1)
+#define PIOCFREE (('p' << 8) | 2)
+#define PIOCATTRADD (('p' << 8) | 3)
+#define PIOCATTRDEL (('p' << 8) | 4)
+#define PIOCATTRLOOKUP (('p' << 8) | 5)
+#define PIOCATTRREAD (('p' << 8) | 6)
+
+#define PDIOC_ZONESZ (('P' << 8) | 1)
+#define PDIOC_ZONEFREE (('P' << 8) | 2)
+#define PDIOC_CLOSEALL (('P' << 8) | 3)
+#define PDIOC_GETFSCKSTAT (('P' << 8) | 4)
+#define PDIOC_CLRFSCKSTAT (('P' << 8) | 5)
+
 int sceOpen(const char* filename, int flag, ...); /* 0x2FC1A0, fno 0 */
 int sceClose(int fd);                             /* 0x2FC428, fno 1 */
 int sceRead(int fd, void* buf, int nbyte);        /* 0x2FC7E0, fno 2 */

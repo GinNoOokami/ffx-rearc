@@ -1,9 +1,14 @@
 #include <sdk/eekernel.h>
 #include <sdk/eeregs.h>
+#include <sdk/sifdev.h>
+#include <sdk/libcdvd.h>
 
 #include "common.h"
 #include "common/tklib.h"
 #include "extern.h"
+
+extern char D_00575B88[]; // "pfs:"
+extern char D_00575B90[]; // "hdd:"
 
 extern TkCallback D_0078A760; // array of callbacks?
 extern s32 D_0078A780;
@@ -19,7 +24,23 @@ void func_002D19F8(s32 arg0) {
 
 s32 func_002D1A30(void) { return D_0078A7BC; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1A40);
+void func_002D1A40(s32 semaId) {
+    s32 status;
+    while (1) {
+        WaitSema(semaId);
+        if (func_002D8F48() & 0x800) {
+            sceDevctl(D_00575B88, PDIOC_CLOSEALL, NULL, 0, NULL, 0);
+        }
+
+        while (sceDevctl(D_00575B90, HDIOC_DEV9OFF, NULL, 0, NULL, 0) < 0) {
+            func_002D19F8(100000);
+        }
+
+        while (sceCdPowerOff(&status) == 0) {
+            func_002D19F8(100000);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1AF8);
 
