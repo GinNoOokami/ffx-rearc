@@ -28,6 +28,12 @@ typedef unsigned int u128 __attribute__((mode(TI)));
 typedef float f32;
 typedef double f64;
 
+// Store the return address held in ra before another call overwrites it.
+// t7 is the temporary pointer register used by this capture sequence.
+static inline void GetReturnAddress(s32* address) {
+    __asm__("move $15, %0\n\tsw $31, 0($15)" : : "r"(address) : "t7", "memory");
+}
+
 static inline void dbgBreak(void) { asm("break 0\n\t"); }
 
 #define OVERLAY_MEM_ADDR ((u8*)0x01B00000)

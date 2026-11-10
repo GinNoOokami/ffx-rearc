@@ -13,11 +13,13 @@
 void FlushCache(s32);
 
 /* main program */
+/*?*/ void func_00103828();
 void* func_001038F8();
 void func_0010E338(void);
 s32 func_00116068(void);
 void func_00119028(s32);
 void func_00119038(s32);
+char* func_0011A330(s32);
 s32 func_0011A470();
 const char* func_0011A480(void); // returns "sugimoto"
 void func_0011A538(s32* out);

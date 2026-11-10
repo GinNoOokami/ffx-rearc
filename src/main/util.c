@@ -1,5 +1,6 @@
 #include <string.h>
 #include <stdio.h>
+#include <stdarg.h>
 #include <sdk/sifdev.h>
 #include <sdk/libgraph.h>
 
@@ -24,6 +25,7 @@ extern s32 D_00307C68; // Capture ID used in the filename?
 extern s32 D_00307C6C; // Continuous capture flag?
 extern s32 D_00307C70; // Capture index within the sequence?
 extern s32 D_00307C74; // Capture directory setup pending?
+extern s32 D_00307D7C;
 
 extern char D_00569978[]; // "host0:%s"
 extern char D_00569988[]; // "Sg_PcReadL"
@@ -39,6 +41,10 @@ extern char D_00569A48[]; // "/bin/mkdir /ffx/proj/proj/capture/%s"
 extern char D_00569A70[]; // "/bin/chmod 777 /ffx/proj/proj/capture/%s"
 extern char D_00569AA0[]; // "/ffx/proj/proj/capture/%s/%d_%02d%02d%02d%02d%02d_%d.bmp"
 extern char D_00569AE0[]; // "/ffx/proj/proj/capture/%d_%02d%02d%02d%02d%02d_%d.bmp"
+extern char
+    D_00569B18[]; // "\033[31mSG:[%s]ASSERT(%s)\nSG:file=%s:%d\nSG:caller=%s(%x)\nSG:caller2=%s(%x)\nSG:%s\n\033[m\n"
+extern char D_00569B70[]; // "file=%s:%d\ncaller=%s(%x)\ncaller2=%s(%x)\n%s\n"
+extern char D_00569BA0[]; // "SG:[ %s ]ASSERT(%s)"
 
 extern s8 D_00565DF0;
 
@@ -342,15 +348,54 @@ void func_0011FD38(s32* arg0, s32* arg1, s32* arg2) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FD70);
 
-/*?*/ void func_0011FE00(); /* extern */
+void func_0011FE00(char*, char*);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FE00);
 
-void func_0011FEC8(void) { func_0011FE00(); }
+void func_0011FEC8(char* message, char* buffer) { func_0011FE00(message, buffer); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FED0);
+void func_0011FED0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, char* arg4, s32 arg5) {
+    char message[0x400];
+    char buffer[0x400];
+    s32 caller;
+    char* sourceName;
+    char* callerName;
+    char* gcallerName;
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_00120080);
+    GetReturnAddress(&caller);
+    callerName = func_0011A330(arg5);
+    if (D_00307D7C != 0) {
+        gcallerName = func_0011A330(D_00307D7C);
+    } else {
+        gcallerName = D_005699E8;
+    }
+
+    sourceName = func_0011A330(caller);
+    sprintf(message, D_00569B18, sourceName, arg1, arg2, arg3, callerName, arg5, gcallerName, D_00307D7C,
+            arg4 ? arg4 : D_005699E8);
+    func_0011FEC8(message, buffer);
+
+    if (arg0) {
+        func_00103828();
+        Mem_Dump(0);
+
+        sprintf(message, D_00569B70, arg2, arg3, callerName, arg5, gcallerName, D_00307D7C, arg4 ? arg4 : D_005699E8);
+        func_0011FEC8(message, buffer);
+
+        sprintf(message, D_00569BA0, sourceName, arg1);
+        func_00179058(arg0 == 2, message, buffer);
+    }
+}
+
+void func_00120080(s32 arg0, s32 arg1, s32 arg2, s32 arg3, const char* format, s32 arg5, ...) {
+    char message[0x400];
+    va_list args;
+
+    va_start(args, arg5);
+    vsprintf(message, format, args);
+    va_end(args);
+    func_0011FED0(arg0, arg1, arg2, arg3, message, arg5);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_00120108);
 

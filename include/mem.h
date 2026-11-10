@@ -23,7 +23,7 @@ void Mem_SetAlignment(s32);
 void* Mem_AllocBlock(s32 fromEnd, s32 heapIdx, s32 owner, s32 size, const char* name);
 void* Mem_ReallocBlock(s32 heapIdx, s32 owner, void* ptr, u32 size);
 void Mem_FreeBlock(void* ptr, s32 owner);
-void Mem_Dump(s32 heapIdx);
+s32 Mem_Dump(s32 heapIdx);
 void* Mem_FindFreeBlockAbove(void* ptr);
 void* Mem_SlideUp(void* ptr);
 void* Mem_MoveIntoFreeBlock(void* freePtr, void* ptr);
