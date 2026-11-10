@@ -322,7 +322,11 @@ s8 func_0011FD00(s32 val) {
     return oldVal;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FD18);
+void func_0011FD18(s32 arg0, s32 arg1, s32 arg2) {
+    D_00580698 = arg0;
+    D_0058069C = arg1;
+    D_005806A0 = arg2;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FD38);
 
