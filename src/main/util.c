@@ -9,6 +9,7 @@
 extern s32 D_00307C20;
 extern s8 D_00307C5E;
 extern s8 D_00307C5F;
+extern s32 D_00307C60;
 
 extern char D_00569978[]; // "host0:%s"
 extern char D_00569988[]; // "Sg_PcReadL"
@@ -26,6 +27,7 @@ extern s8 D_00565DF0;
 extern s32 D_00580680; // size
 extern s8 D_00580684;
 extern s8 D_00580685;
+extern s32 D_00580688;
 
 void func_0011EDA0(void) {}
 
@@ -182,7 +184,9 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F2B8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F658);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F8D0);
+s32 func_0011F8D0(void) {
+    return D_00307C60 != 0 && D_00580688 != 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F8F8);
 
