@@ -1,10 +1,14 @@
+#include <sdk/eeregs.h>
+
 #include "common.h"
+#include "common/tklib.h"
 
 extern volatile s32 D_0078AC00;
 extern volatile s64 D_0078AC10;
 extern s32 D_0078AC24;
 extern s32 D_0078AC28;
 extern s32 D_0078AC2C;
+extern volatile s32 D_0078AC34;
 
 void func_002D3A08(void) { D_0078AC24 = 0; }
 
@@ -31,7 +35,11 @@ void func_002D3A98(void) {
 
 s32 func_002D3AC0(void) { return D_0078AC00; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3AD0);
+void func_002D3AD0(void) {
+    D_0078AC34 = DGET_GS_CSR();
+    func_002D1CA0();
+    func_002D34F8();
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3B08);
 

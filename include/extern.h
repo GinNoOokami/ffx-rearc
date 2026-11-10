@@ -90,6 +90,9 @@ void func_00254500(MovieCtx*);
 /*?*/ s32 func_002B3518(/*?*/ s32);
 void func_002B3650(s32);
 
+// 0x2D2258-
+/*?*/ void func_002D34F8();
+
 /* 0x2D5BE8- */
 void func_002D5BE8(s32);
 s32 func_002D6170(s32);
