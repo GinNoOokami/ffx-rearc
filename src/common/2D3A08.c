@@ -52,7 +52,12 @@ s32 func_002D3B98(s32 arg0) {
     return D_0078ABF0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3BC0);
+void func_002D3BC0(s32 arg0, s32 arg1) {
+    func_002D3B98(0);
+    func_002D1BA8(arg0);
+    func_002D1BD8(arg0, arg1);
+    func_002D3B98(1);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3C10);
 
