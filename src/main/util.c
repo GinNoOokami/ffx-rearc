@@ -20,7 +20,13 @@ extern s32 D_00580680; // size
 
 void func_0011EDA0(void) {}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011EDA8);
+void func_0011EDA8(s32 arg0, s32 arg1) {
+    if (arg1 > 0) {
+        while (arg1 != 0) {
+            arg1--;
+        }
+    }
+}
 
 void func_0011EDD8(s32 arg0, s32 arg1) {
     if (arg1 > 0) {
