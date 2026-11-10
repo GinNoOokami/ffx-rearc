@@ -17,7 +17,7 @@ void func_002D19F8(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1A30);
+s32 func_002D1A30(void) { return D_0078A7BC; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1A40);
 
