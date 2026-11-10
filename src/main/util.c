@@ -347,9 +347,31 @@ void func_0011FD38(s32* arg0, s32* arg1, s32* arg2) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FD70);
+// Convert one packed Shift-JIS character to JIS row/column bytes; return 0 for invalid input
+u16 func_0011FD70(u16 code) {
+    s32 lead = code >> 8;
+    s32 trail = code & 0xFF;
 
-// Converts between different character encodings for debug strings
+    if (lead < 0xF0 && (D_00307C79[lead] & 4) && (D_00307C79[trail] & 8)) {
+        // Normalize the lead-byte ranges, then select the JIS row.
+        lead = lead >= 0xE0 ? lead - 0x40 : lead;
+        lead -= 0x70;
+        lead *= 2;
+        if (trail < 0x9F) {
+            trail -= 0x1F;
+            lead--;
+            if (trail >= 0x61) {
+                trail--;
+            }
+        } else {
+            trail -= 0x7E;
+        }
+        return (lead << 8) | trail;
+    }
+    return 0;
+}
+
+// Convert a Shift-JIS string to EUC-JP for debug output
 void func_0011FE00(const char* input, char* dst) {
     const u8* src = (const u8*)input;
     u8 c;
