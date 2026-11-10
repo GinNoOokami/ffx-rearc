@@ -7,6 +7,7 @@
 #include "mem.h"
 
 extern s32 D_00307C20;
+extern s8 D_00307C5E;
 
 extern char D_00569978[]; // "host0:%s"
 extern char D_00569988[]; // "Sg_PcReadL"
@@ -160,7 +161,7 @@ void Sg_PcWrite(void* buffer, s32 size, const char* path) {
     sceClose(fd);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F248);
+void func_0011F248(s8 arg0) { D_00307C5E = arg0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F258);
 
