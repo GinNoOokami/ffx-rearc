@@ -10,6 +10,9 @@
 extern char D_00575B88[]; // "pfs:"
 extern char D_00575B90[]; // "hdd:"
 
+extern /*?*/ s32 D_005841F0;
+
+extern /*?*/ s32 D_00788720;
 extern TkCallback D_0078A760; // array of callbacks?
 extern s32 D_0078A780;
 extern s32 D_0078A7BC;
@@ -42,9 +45,29 @@ void func_002D1A40(s32 semaId) {
     }
 }
 
-void func_002D1AF8(s32 semaId) { iSignalSema(semaId); }
+void func_002D1AF8(void* arg) { iSignalSema((s32)arg); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1B00);
+void func_002D1B00(void) {
+    struct ThreadParam thread;
+    struct SemaParam sema;
+    s32 semaId; // Pass the semaphore ID as the thread and callback argument
+
+    sema.initCount = 0;
+    sema.maxCount = 1;
+    sema.option = 0;
+    semaId = CreateSema(&sema);
+
+    thread.stackSize = 0x1000;
+    thread.gpReg = &D_005841F0;
+    thread.entry = func_002D1A40;
+    thread.stack = &D_00788720;
+    thread.initPriority = 1;
+    StartThread(CreateThread(&thread), (void*)semaId);
+
+    if (func_002D8F48() & 0x400) {
+        sceCdPOffCallback(func_002D1AF8, (void*)semaId);
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1BA8);
 
