@@ -24,6 +24,7 @@ extern s8 D_00565DF0;
 
 extern s32 D_00580680; // size
 extern s8 D_00580684;
+extern s8 D_00580685;
 
 void func_0011EDA0(void) {}
 
@@ -168,7 +169,7 @@ void func_0011F258(s8 arg0) { D_00580684 = arg0; }
 
 s8 func_0011F268(void) { return D_00580684; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F278);
+void func_0011F278(s8 arg0) { D_00580685 = arg0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F288);
 
