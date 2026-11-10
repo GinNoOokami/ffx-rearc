@@ -1,4 +1,11 @@
+#include <sdk/eekernel.h>
+#include <sdk/eeregs.h>
+
 #include "common.h"
+#include "common/tklib.h"
+#include "extern.h"
+
+extern s32 D_0078A780;
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D19F8);
 
@@ -28,7 +35,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1C90);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1CA0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1CE0);
+s32 func_002D1CE0(void) { return D_0078A780; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1CF0);
 
