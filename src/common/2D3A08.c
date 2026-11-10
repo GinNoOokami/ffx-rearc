@@ -174,7 +174,7 @@ void func_002D3E38(s32 unused, u16 arg1, s32 index) {
     D_0078AC38[index] = -1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3E68);
+void func_002D3E68(void) {}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3E70);
 
