@@ -2,6 +2,7 @@
 
 extern s32 D_0078AC24;
 extern s32 D_0078AC28;
+extern s32 D_0078AC2C;
 
 void func_002D3A08(void) { D_0078AC24 = 0; }
 
@@ -15,7 +16,7 @@ void func_002D3A48(void) { D_0078AC28 = 1; }
 
 s32 func_002D3A58(void) { return D_0078AC28; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3A68);
+void func_002D3A68(void) { D_0078AC2C = 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3A78);
 
