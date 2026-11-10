@@ -24,7 +24,6 @@ s32 func_0011A470();
 const char* func_0011A480(void); // returns "sugimoto"
 void func_0011A538(s32* out);
 void func_0011A5A0(s32, s32);
-u16 func_0011FD70(u16 code);
 
 // 0x126108-0x157778: not split yet, before moviefunc.ac (event script VM and native functions)
 s32 func_0013AD80(s32, s32);
