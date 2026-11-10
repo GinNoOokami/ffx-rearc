@@ -176,7 +176,7 @@ s8 func_0011F288(void) { return D_00580685; }
 
 void func_0011F298(s8 arg0) { D_00307C5F = arg0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F2A8);
+s8 func_0011F2A8(void) { return D_00307C5F; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F2B8);
 
