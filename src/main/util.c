@@ -22,7 +22,13 @@ void func_0011EDA0(void) {}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011EDA8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011EDD8);
+void func_0011EDD8(s32 arg0, s32 arg1) {
+    if (arg1 > 0) {
+        while (arg1 != 0) {
+            arg1--;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011EE08);
 
