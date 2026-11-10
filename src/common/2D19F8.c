@@ -42,7 +42,7 @@ void func_002D1A40(s32 semaId) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1AF8);
+void func_002D1AF8(s32 semaId) { iSignalSema(semaId); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1B00);
 
