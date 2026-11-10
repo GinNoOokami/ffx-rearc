@@ -19,6 +19,7 @@ extern TkCallback D_0078A760; // array of callbacks?
 extern s32 D_0078A780;
 extern s32 D_0078A7BC;
 extern /*?*/ s32 D_0078A7A0[3];
+extern s32 D_0078A7AC;
 extern TkCallback D_0078A7B0[3];
 
 void func_002D19F8(s32 arg0) {
@@ -147,7 +148,18 @@ void func_002D1CF0(struct ThreadParam* thread) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1D60);
+void func_002D1D60(s32 (*handler)(s32)) {
+    if (D_0078A7AC != -1) {
+        DisableIntc(2);
+        RemoveIntcHandler(2, D_0078A7AC);
+        D_0078A7AC = -1;
+    }
+
+    if (handler && D_0078A7AC == -1) {
+        D_0078A7AC = AddIntcHandler(2, handler, -1);
+        EnableIntc(2);
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1DF8);
 
