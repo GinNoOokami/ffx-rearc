@@ -3,14 +3,18 @@
 #include <sdk/sifdev.h>
 
 #include "common.h"
+#include "extern.h"
 #include "mem.h"
 
 extern s32 D_00307C20;
 
 extern char D_00569978[]; // "host0:%s"
+extern char D_00569988[]; // "Sg_PcReadL"
+extern char D_00569998[]; // "File Open Error"
 extern char D_005699C0[]; // "Sg_PcRead"
 extern char D_005699D0[]; // "File Open Error"
 extern char D_005699E8[]; // ""
+extern s8 D_00565DF0;
 
 extern s32 D_00580680; // size
 
@@ -18,9 +22,32 @@ void func_0011EE40(s32 arg0) { D_00307C20 = arg0; }
 
 s32 func_0011EE50(void) { return D_00580680; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", Sg_PcReadL);
+void* Sg_PcReadL(const char* path, void* buffer, s32 offset, s32 size) {
+    char filename[0x80];
+    s32 fd = 0;
+    s32 error = D_00565DF0 == 0;
 
-void func_00179058(s32, const char*, const char*, const char*);
+    if (!error) {
+        sprintf(filename, D_00569978, path);
+        fd = sceOpen(filename, SCE_RDONLY);
+        error = fd < 0;
+    }
+
+    if (error) {
+        if (D_00307C20 != 0) {
+            D_00307C20 = 1;
+            return NULL;
+        }
+        func_00179058(0, D_00569988, D_00569998, path, offset, size);
+    }
+
+    sceLseek(fd, offset, 0);
+    sceRead(fd, buffer, size);
+    sceClose(fd);
+
+    D_00307C20 = 1;
+    return buffer;
+}
 
 void* Sg_PcRead(const char* path, s32 mode) {
     char filename[0x80];
