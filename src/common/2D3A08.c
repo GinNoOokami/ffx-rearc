@@ -1,6 +1,7 @@
 #include "common.h"
 
 extern s32 D_0078AC24;
+extern s32 D_0078AC28;
 
 void func_002D3A08(void) { D_0078AC24 = 0; }
 
@@ -8,7 +9,7 @@ void func_002D3A18(void) { D_0078AC24 = 1; }
 
 s32 func_002D3A28(void) { return D_0078AC24; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3A38);
+void func_002D3A38(void) { D_0078AC28 = 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3A48);
 
