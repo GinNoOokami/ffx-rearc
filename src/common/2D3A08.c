@@ -17,6 +17,8 @@ extern s32 D_0078AC28;
 extern s32 D_0078AC2C;
 extern volatile s32 D_0078AC30;
 extern volatile s32 D_0078AC34;
+extern s32 D_0078AC38[];
+extern s32 D_0078AC60[];
 
 void func_002D3A08(void) { D_0078AC24 = 0; }
 
@@ -167,7 +169,10 @@ void func_002D3DD8(void) {
     func_002D3A78();
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3E38);
+void func_002D3E38(s32 unused, u16 arg1, s32 index) {
+    D_0078AC60[index] = arg1;
+    D_0078AC38[index] = -1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3E68);
 
