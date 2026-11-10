@@ -23,6 +23,7 @@ extern char D_00569A10[]; // "SG write file open error '%s'"
 extern s8 D_00565DF0;
 
 extern s32 D_00580680; // size
+extern s8 D_00580684;
 
 void func_0011EDA0(void) {}
 
@@ -163,7 +164,7 @@ void Sg_PcWrite(void* buffer, s32 size, const char* path) {
 
 void func_0011F248(s8 arg0) { D_00307C5E = arg0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F258);
+void func_0011F258(s8 arg0) { D_00580684 = arg0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F268);
 
