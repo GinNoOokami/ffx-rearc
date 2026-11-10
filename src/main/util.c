@@ -38,6 +38,7 @@ extern char D_005699F0[]; // "%s%s"
 extern char D_005699F8[]; // "host0:"
 extern char D_00569A00[]; // "Sg_PcWrite"
 extern char D_00569A10[]; // "SG write file open error '%s'"
+extern char D_00569A30[]; // "/bin/chmod 777 %s"
 extern char D_00569A48[]; // "/bin/mkdir /ffx/proj/proj/capture/%s"
 extern char D_00569A70[]; // "/bin/chmod 777 /ffx/proj/proj/capture/%s"
 extern char D_00569AA0[]; // "/ffx/proj/proj/capture/%s/%d_%02d%02d%02d%02d%02d_%d.bmp"
@@ -210,9 +211,130 @@ void func_0011F298(s8 arg0) { D_00307C5F = arg0; }
 
 s8 func_0011F2A8(void) { return D_00307C5F; }
 
-/*?*/ void func_0011F2B8(const char*); /* extern */
+extern s32 D_00307BAC;
+extern s8 D_00307C28[];
+extern sceGsStoreImage D_00580530[2];
 
+void func_0011F2B8(const char* path);
+
+// Not matching yet: with NON_MATCHING the C below is 10 words off, all in the row loops' headers.
+// gcse PRE moves each latch's row-- into the header as t0 = row - 1, after the last use of row,
+// so row dies there; sched1 then ranks it ahead of written += 0x600 (lower register weight).
+// The target has written += first (and src in a0 in the last two loops).
+#ifndef NON_MATCHING
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F2B8);
+#else
+void func_0011F2B8(const char* path) {
+    char filename[0x100];
+    s16 bufferPage1;
+    s16 bufferPage2;
+    s32 fd;
+    s32 row;
+    s32 col;
+    s32 written;
+    u8* block1;
+    u8* block2;
+    u8* block3;
+    u8* dst;
+
+    if (D_00307BAC & 1) {
+        bufferPage1 = 0;
+        bufferPage2 = 0xD00;
+    } else {
+        bufferPage2 = 0;
+        bufferPage1 = 0xD00;
+    }
+
+    sprintf(filename, D_005699F0, D_005699F8, path);
+    fd = sceOpen(filename, 0x602);
+
+    block1 = Mem_AllocDebug(0xD0000, 6, D_005699E8, 259);
+    block2 = Mem_AllocDebug(0xD0000, 6, D_005699E8, 260);
+    block3 = Mem_AllocDebug(0x138000, 6, D_005699E8, 261);
+
+    sceGsSetDefStoreImage(&D_00580530[0], bufferPage1, 8, 0, 0, 0, 0x200, 0x1A0);
+    sceGsSetDefStoreImage(&D_00580530[1], bufferPage2, 8, 0, 0, 0, 0x200, 0x1A0);
+
+    FlushCache(0);
+    sceGsExecStoreImage(&D_00580530[0], (u_long128*)block1);
+    sceGsExecStoreImage(&D_00580530[1], (u_long128*)block2);
+    sceGsSyncPath(0, 0);
+
+    D_00307C28[0x16] = -0x60;
+    D_00307C28[0x17] = 1;
+
+    sceWrite(fd, D_00307C28, 0x36);
+
+    written = 0;
+    dst = block3;
+    if (D_00307C5E) {
+        if (D_00307C5F) {
+            for (row = 0x19F; row >= 0; row--) {
+                u8* src;
+
+                src = block1 + (row << 11);
+                if (row) {
+                    written += 0x600;
+                    for (col = 0; col < 0x200; col++) {
+                        dst[2] = (src[0] + src[0x800]) >> 1;
+                        dst[1] = (src[1] + src[0x801]) >> 1;
+                        dst[0] = (src[2] + src[0x802]) >> 1;
+                        src += 4;
+                        dst += 3;
+                    }
+                } else {
+                    written += 0x600;
+                    for (col = 0; col < 0x200; col++) {
+                        dst[2] = src[0];
+                        dst[1] = src[1];
+                        dst[0] = src[2];
+                        src += 4;
+                        dst += 3;
+                    }
+                }
+            }
+        } else {
+            for (row = 0x19F; row >= 0; row--) {
+                u8* src;
+
+                written += 0x600;
+                src = block1 + (row << 11);
+                for (col = 0; col < 0x200; col++) {
+                    dst[2] = *src++;
+                    dst[1] = *src++;
+                    dst[0] = *src++;
+                    src++;
+                    dst += 3;
+                }
+            }
+        }
+    } else {
+        for (row = 0x19E; row >= 0; row -= 2) {
+            u8* src;
+
+            written += 0xC00;
+            src = block1 + (row << 11);
+            for (col = 0; col < 0x200; col++) {
+                dst[0x602] = dst[2] = *src++;
+                dst[0x601] = dst[1] = *src++;
+                dst[0x600] = dst[0] = *src++;
+                src++;
+                dst += 3;
+            }
+            dst += 0x600;
+        }
+    }
+    sceWrite(fd, block3, written);
+    sceClose(fd);
+
+    sprintf(filename, D_00569A30, path);
+    func_202CEF8(filename, (char*)block3);
+
+    Mem_Free(block2, 6);
+    Mem_Free(block1, 6);
+    Mem_Free(block3, 6);
+}
+#endif
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F658);
 
