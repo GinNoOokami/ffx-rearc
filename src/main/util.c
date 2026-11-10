@@ -21,6 +21,7 @@ extern s32 D_00307C60;
 extern s32 D_00307C64;
 extern s32 D_00307C68;
 extern s32 D_00307C6C;
+extern s32 D_00307C70;
 
 extern char D_00569978[]; // "host0:%s"
 extern char D_00569988[]; // "Sg_PcReadL"
@@ -211,7 +212,22 @@ void func_0011F8F8(void) {
     D_00580690.unk4 = D_02004A24;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F990);
+void func_0011F990(s32 arg0, s32 arg1) {
+    if (!arg1) {
+        return;
+    }
+    D_00307C68 = arg0;
+    D_00307C60 = arg1;
+    D_00580688 = 1;
+    D_00307C64 = 3;
+    D_00307C6C = 0;
+    D_00307C70 = 0;
+    D_00580690.unk0 = D_02004A28;
+    D_00580690.unk1 = D_02004A2C;
+    D_00580690.unk2 = D_02004A1C;
+    D_00580690.unk3 = D_02004A20;
+    D_00580690.unk4 = D_02004A24;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FA30);
 
