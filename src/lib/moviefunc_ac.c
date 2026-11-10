@@ -1,3 +1,4 @@
+#include <sdk/eekernel.h>
 #include <string.h>
 #include <sdk/libgraph.h>
 #include <sdk/libvu0.h>

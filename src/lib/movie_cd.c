@@ -1,3 +1,4 @@
+#include <sdk/eekernel.h>
 #include <sdk/libcdvd.h>
 #include <sdk/sifdev.h>
 

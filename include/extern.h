@@ -9,9 +9,6 @@
 #include "lib/sa_task.h"
 #include "lib/sasa.h"
 
-/* SDK: kernel */
-void FlushCache(s32);
-
 /* main program */
 /*?*/ void func_00103828();
 void* func_001038F8();
@@ -94,6 +91,7 @@ void func_002B3650(s32);
 /*?*/ void func_002D34F8();
 
 /* 0x2D5BE8- */
+/*?*/ void func_002D5978();
 void func_002D5BE8(s32);
 s32 func_002D6170(s32);
 s32 func_002D6418(void);

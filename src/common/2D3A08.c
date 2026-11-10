@@ -3,14 +3,19 @@
 
 #include "common.h"
 #include "common/tklib.h"
+#include "extern.h"
+
+/*?*/ void func_002D3E70();
 
 extern volatile s32 D_0078ABE0;
 extern volatile s32 D_0078ABF0;
 extern volatile s32 D_0078AC00;
 extern volatile s64 D_0078AC10;
+extern volatile s32 D_0078AC20;
 extern s32 D_0078AC24;
 extern s32 D_0078AC28;
 extern s32 D_0078AC2C;
+extern volatile s32 D_0078AC30;
 extern volatile s32 D_0078AC34;
 
 void func_002D3A08(void) { D_0078AC24 = 0; }
@@ -97,7 +102,51 @@ s32 func_002D3C40(void) {
     return func_002D3B98(1);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3C80);
+// Wait for the minimum accumulated VBlank count and then another VBlank, and run per-frame updates.
+// Reset the counter to 1 and return the observed count minus one.
+s32 func_002D3C80(s32 minVBlanks) {
+    s32 isPositive = minVBlanks > 0;
+    s32 waitCount = isPositive ? minVBlanks : 1;
+    s32 targetCount;
+    s32 count;
+
+    // Sleep between checks until the counter reaches the minimum
+    while ((count = D_0078AC00) < waitCount) {
+        WaitSema(func_002D1CE0());
+    }
+
+    // Wait for a new VBlank after this sample
+    targetCount = count;
+    do {
+        WaitSema(func_002D1CE0());
+        count = D_0078AC00;
+    } while (targetCount == count);
+
+    // Exclude the VBlank carried into the next counting interval
+    count--;
+
+    // Preserve the graphics status sampled by func_002D3AD0
+    D_0078AC30 = D_0078AC34;
+
+    func_002D3E70();
+
+    // Temporarily suppress part of the VBlank handler while resetting its counter
+    func_002D3C10();
+    D_0078AC00 = 1;
+    func_002D3C40();
+
+    // Save the elapsed count for other readers
+    D_0078AC20 = count;
+
+    // Set the three per-frame flags and run the remaining update helper
+    func_002D3A18();
+    func_002D3A48();
+    func_002D3A78();
+
+    func_002D5978();
+
+    return count;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3DA8);
 

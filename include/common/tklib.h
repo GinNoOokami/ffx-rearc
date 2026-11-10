@@ -25,12 +25,13 @@ s32 func_002D1BA8(s32);
 s32 func_002D1C60(void);
 void func_002D1C70(void (*)());
 /*?*/ void func_002D1CA0();
+s32 func_002D1CE0();
 
 // 2D3A08.c
 // TK frame wait: blocks until at least max(n, 1) VBlanks (INTC 2 handler func_002D3B08 counts
 // them in D_0078AC00) have passed since the last call, then resets the count and runs the
 // per-frame TK updates.
-void func_002D3C80(s32);
+s32 func_002D3C80(s32);
 
 // 2D8658.c
 void func_002D8E20(const char* ch, const char* str, u32 len);

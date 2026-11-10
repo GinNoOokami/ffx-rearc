@@ -1,3 +1,4 @@
+#include <sdk/eekernel.h>
 #include <sdk/sifdev.h>
 #include <stdio.h>
 #include <string.h>
