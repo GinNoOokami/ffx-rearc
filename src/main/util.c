@@ -18,6 +18,22 @@ extern s8 D_00565DF0;
 
 extern s32 D_00580680; // size
 
+void func_0011EDA0(void) {}
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011EDA8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011EDD8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011EE08);
+
+void func_0011EE10(s32 arg0, s32 arg1) {
+    if (arg1 > 0) {
+        while (arg1 != 0) {
+            arg1--;
+        }
+    }
+}
+
 void func_0011EE40(s32 arg0) { D_00307C20 = arg0; }
 
 s32 func_0011EE50(void) { return D_00580680; }

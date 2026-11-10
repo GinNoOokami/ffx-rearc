@@ -57,7 +57,7 @@ segments:
     - [0x01BA20, c, main/mem]
     - [0x01D230, c, main/mem2]
     - [0x01D740, asm, 11D740]
-    - [0x01EE40, c, main/util]
+    - [0x01EDA0, c, main/util]
     - [0x0201B0, asm, 1201B0]
     - [0x024440, c, common/tklib]
     - [0x026108, asm, 126108]
