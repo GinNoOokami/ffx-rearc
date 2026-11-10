@@ -25,6 +25,7 @@ extern s32 D_00307C68; // Capture ID used in the filename?
 extern s32 D_00307C6C; // Continuous capture flag?
 extern s32 D_00307C70; // Capture index within the sequence?
 extern s32 D_00307C74; // Capture directory setup pending?
+extern u8 D_00307C79[]; // Character classification flags?
 extern s32 D_00307D7C;
 
 extern char D_00569978[]; // "host0:%s"
@@ -348,9 +349,32 @@ void func_0011FD38(s32* arg0, s32* arg1, s32* arg2) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FD70);
 
-void func_0011FE00(char*, char*);
+// Converts between different character encodings for debug strings
+void func_0011FE00(const char* input, char* dst) {
+    const u8* src = (const u8*)input;
+    u8 c;
+    u16 code;
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FE00);
+    while (*src) {
+        c = *src;
+        if (!(D_00307C79[c] & 3)) {
+            if (!(D_00307C79[c] & 4) || !(D_00307C79[src[1]] & 8)) {
+                *dst = c;
+                src++;
+            } else {
+                // Set the high bit of each converted character byte
+                code = func_0011FD70((c << 8) | src[1]) + 0x8080;
+                src += 2;
+                *dst++ = code >> 8;
+                *dst = code;
+            }
+        } else {
+            *dst = ' ';
+        }
+        dst++;
+    }
+    *dst = '\0';
+}
 
 void func_0011FEC8(char* message, char* buffer) { func_0011FE00(message, buffer); }
 
