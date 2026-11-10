@@ -161,7 +161,7 @@ void func_002D1D60(s32 (*handler)(s32)) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1DF8);
+void func_002D1DF8(void) { func_002D1D60(TkVBlankHandler); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1E08);
 

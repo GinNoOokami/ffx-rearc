@@ -36,7 +36,7 @@ s32 func_002D3A28(void);
 void func_002D3A68(void);
 s32 func_002D3A88(void);
 s32 TkGetVBlankCount(void);
-void TkVBlankHandler(void);
+s32 TkVBlankHandler(s32);
 void func_002D3BC0(s32, void (*callback)(void));
 s32 func_002D3C10(void);
 s32 func_002D3C40(void);

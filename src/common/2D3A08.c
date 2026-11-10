@@ -51,7 +51,7 @@ void func_002D3AD0(void) {
     func_002D34F8();
 }
 
-void TkVBlankHandler(void) {
+s32 TkVBlankHandler(s32 unused) {
     s32 enabled;
     s32 i;
 
