@@ -3,7 +3,8 @@
 
 #include "common.h"
 
-#define TK_SYNC() __asm__ volatile("sync; sync.p" ::: "memory")
+#define TK_SYNC() __asm__ volatile("sync" ::: "memory")
+#define TK_SYNCP() __asm__ volatile("sync; sync.p" ::: "memory")
 
 typedef struct {
     /* 0x00 */ u8 pad0[0xB];
@@ -18,8 +19,9 @@ Unk00588A00* func_001244D0(void);
 void func_00125B40(void);
 
 // 2D19F8.c
-/*?*/ void func_002D1BA8(s32);
+s32 func_002D1BA8(s32);
 /*?*/ void func_002D1BD8(s32, s32);
+/*?*/ void func_002D1C48(s32);
 s32 func_002D1C60(void);
 void func_002D1C70(void (*)());
 /*?*/ void func_002D1CA0();

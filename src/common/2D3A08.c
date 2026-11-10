@@ -1,8 +1,10 @@
+#include <sdk/eekernel.h>
 #include <sdk/eeregs.h>
 
 #include "common.h"
 #include "common/tklib.h"
 
+extern s32 D_0078ABE0;
 extern volatile s32 D_0078ABF0;
 extern volatile s32 D_0078AC00;
 extern volatile s64 D_0078AC10;
@@ -42,13 +44,35 @@ void func_002D3AD0(void) {
     func_002D34F8();
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3B08);
+void func_002D3B08(void) {
+    s32 enabled;
+    s32 i;
+
+    TK_SYNC();
+    enabled = D_0078ABF0;
+    func_002D3A98();
+
+    if (enabled) {
+        if (func_002D1BA8(0) >= 0) {
+            func_002D1C48(0);
+        }
+
+        if (D_0078ABE0 == 0) {
+            for (i = 1; i < 3; i++) {
+                if (func_002D1BA8(i) >= 0) {
+                    func_002D1C48(i);
+                }
+            }
+        }
+    }
+    ExitHandler();
+}
 
 s32 func_002D3B98(s32 arg0) {
-    TK_SYNC();
+    TK_SYNCP();
     (void)D_0078ABF0; // discarded read, original intent unknown
     D_0078ABF0 = arg0;
-    TK_SYNC();
+    TK_SYNCP();
     return D_0078ABF0;
 }
 
