@@ -1,6 +1,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <sdk/sifdev.h>
+#include <sdk/libgraph.h>
 
 #include "common.h"
 #include "extern.h"
@@ -46,6 +47,10 @@ extern s8 D_00580684;
 extern u8 D_00580685;
 extern s32 D_00580688;
 extern Unk00580690 D_00580690;
+extern s32 D_00580698;
+extern s32 D_0058069C;
+extern s32 D_005806A0;
+extern s8 D_005806A4;
 
 void func_0011EDA0(void) {}
 
@@ -289,7 +294,22 @@ s32 func_0011FAB8(void) {
     return 1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FC58);
+void func_0011FC58(sceGsDispEnv* disp) {
+    u_long display = *(u_long*)&disp->display;
+    u_long pmode = *(u_long*)&disp->pmode;
+
+    if (D_005806A4) {
+        pmode |= (D_005806A0 << GS_PMODE_ALP_O) | GS_PMODE_EN1_M | GS_PMODE_MMOD_M;
+        DPUT_GS_PMODE(pmode);
+        DPUT_GS_DISPFB1(*(u_long*)&disp->dispfb);
+        DPUT_GS_DISPFB2(*(u_long*)&disp->dispfb);
+        DPUT_GS_DISPLAY2(display);
+
+        // Offset display circuit 1 relative to circuit 2
+        display -= (D_0058069C << GS_DISPLAY1_DY_O) | (D_00580698 << GS_DISPLAY1_DX_O);
+        DPUT_GS_DISPLAY1(display);
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FCE8);
 
