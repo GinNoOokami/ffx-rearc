@@ -7,8 +7,15 @@
 
 extern TkCallback D_0078A760; // array of callbacks?
 extern s32 D_0078A780;
+extern s32 D_0078A7BC;
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D19F8);
+void func_002D19F8(s32 arg0) {
+    s32 i;
+
+    for (i = 0; i < arg0; i++) {
+        D_0078A7BC++;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1A30);
 
