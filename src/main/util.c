@@ -311,7 +311,10 @@ void func_0011FC58(sceGsDispEnv* disp) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FCE8);
+void func_0011FCE8(void) {
+    D_005806A4++;
+    D_005806A4 &= 1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FD00);
 
