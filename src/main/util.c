@@ -342,9 +342,11 @@ void func_0011FD38(s32* arg0, s32* arg1, s32* arg2) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FD70);
 
+/*?*/ void func_0011FE00(); /* extern */
+
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FE00);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FEC8);
+void func_0011FEC8(void) { func_0011FE00(); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FED0);
 
