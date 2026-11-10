@@ -11,9 +11,28 @@ typedef struct {
     /* 0x10 */ s8 unk10;
 } Unk00588A00;
 
+// tklib.c
 Unk00588A00* func_001244D0(void);
 void func_00125B40(void);
 
+// 2D19F8.c
+s32 func_002D1C60(void);
+void func_002D1C70(void (*)());
+
+// 2D3A08.c
+// TK frame wait: blocks until at least max(n, 1) VBlanks (INTC 2 handler func_002D3B08 counts
+// them in D_0078AC00) have passed since the last call, then resets the count and runs the
+// per-frame TK updates.
+void func_002D3C80(s32);
+
+// 2D8658.c
+void func_002D8E20(const char* ch, const char* str, u32 len);
+
+// 2D8E28.c
+s32 func_002D93E8(void);
+s32 func_002D93F8(void); // isDevkit ?
+
+// 2D9430.c
 // Release the game runs as (one .data byte, set by script command C05D). Codes from the US alpha's
 // per-release host paths (menu/<code>/...).
 typedef enum {
@@ -27,5 +46,6 @@ typedef enum {
 } GameRegion;
 
 GameRegion GetGameRegion(void);
+s32 func_002D94F8();
 
 #endif

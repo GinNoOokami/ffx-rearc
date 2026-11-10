@@ -90,21 +90,11 @@ void func_00254500(MovieCtx*);
 /*?*/ s32 func_002B3518(/*?*/ s32);
 void func_002B3650(s32);
 
-/* 0x2D1C60- */
-s32 func_002D1C60(void);
-void func_002D1C70(void (*)());
-// TK frame wait: blocks until at least max(n, 1) VBlanks (INTC 2 handler func_002D3B08 counts
-// them in D_0078AC00) have passed since the last call, then resets the count and runs the
-// per-frame TK updates.
-void func_002D3C80(s32);
+/* 0x2D5BE8- */
 void func_002D5BE8(s32);
 s32 func_002D6170(s32);
 s32 func_002D6418(void);
 s32 func_002D6478(void);
-void func_002D8E20(const char* ch, const char* str, u32 len);
-s32 func_002D93E8(void);
-s32 func_002D93F8(void); // isDevkit ?
-s32 func_002D94F8();
 
 // 0x0206C538: outside the ELF image (past the 32 MB of retail RAM)
 s32 func_206C538(s32);

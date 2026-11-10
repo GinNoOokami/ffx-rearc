@@ -10,6 +10,7 @@
 #include "lib/sa_task.h"
 #include "lib/sasa.h"
 #include "mem.h"
+#include "common/tklib.h"
 
 #define FPS_NTSC 30
 #define FPS_PAL 25
