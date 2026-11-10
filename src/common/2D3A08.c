@@ -3,6 +3,7 @@
 #include "common.h"
 #include "common/tklib.h"
 
+extern volatile s32 D_0078ABF0;
 extern volatile s32 D_0078AC00;
 extern volatile s64 D_0078AC10;
 extern s32 D_0078AC24;
@@ -43,7 +44,13 @@ void func_002D3AD0(void) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3B08);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3B98);
+s32 func_002D3B98(s32 arg0) {
+    TK_SYNC();
+    (void)D_0078ABF0; // discarded read, original intent unknown
+    D_0078ABF0 = arg0;
+    TK_SYNC();
+    return D_0078ABF0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3BC0);
 

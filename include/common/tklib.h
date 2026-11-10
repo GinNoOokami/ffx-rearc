@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+#define TK_SYNC() __asm__ volatile("sync; sync.p" ::: "memory")
+
 typedef struct {
     /* 0x00 */ u8 pad0[0xB];
     /* 0x0B */ s8 unkB;
