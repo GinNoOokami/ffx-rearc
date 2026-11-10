@@ -115,9 +115,9 @@ TkCallback func_002D1C70(TkCallback callback) {
     return prev;
 }
 
-void func_002D1C80() { WaitSema(D_0078A758); }
+void func_002D1C80(void) { WaitSema(D_0078A758); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1C90);
+void func_002D1C90(void) { iSignalSema(D_0078A780); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1CA0);
 
