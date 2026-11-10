@@ -454,4 +454,15 @@ void func_00120108(s8* format, ...) {
     printf(message);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_00120150);
+void func_00120150(s8* format, ...) {
+    char raw[0x400];
+    char message[0x400];
+    va_list args;
+
+    va_start(args, format);
+    vsprintf(raw, format, args);
+    va_end(args);
+
+    func_0011FE00(raw, message);
+    printf(message);
+}
