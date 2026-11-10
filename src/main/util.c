@@ -30,7 +30,7 @@ void func_0011EDD8(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011EE08);
+void func_0011EE08(s32 arg0, s32 arg1) { func_0011EDD8(arg0, arg1); }
 
 void func_0011EE10(s32 arg0, s32 arg1) {
     if (arg1 > 0) {
