@@ -29,7 +29,7 @@ void func_002D3A98(void) {
     D_0078AC00 += 1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3AC0);
+s32 func_002D3AC0(void) { return D_0078AC00; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3AD0);
 
