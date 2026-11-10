@@ -316,7 +316,11 @@ void func_0011FCE8(void) {
     D_005806A4 &= 1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FD00);
+s8 func_0011FD00(s32 val) {
+    s8 oldVal = D_005806A4;
+    D_005806A4 = val & 1;
+    return oldVal;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FD18);
 
