@@ -28,13 +28,23 @@ struct SemaParam {
     unsigned int option;
 };
 
-void FlushCache(int);                        /* 0x002F8320 */
-int CreateThread(struct ThreadParam*);       /* 0x002F7EA0 */
-int StartThread(int, void* arg);             /* 0x002F7EC0 */
-int CreateSema(struct SemaParam*);           /* 0x002F80A0 */
-int SignalSema(int);                         /* 0x002F80C0 */
-int iSignalSema(int);                        /* 0x002F80D0 */
-int WaitSema(int);                           /* 0x002F80E0 */
-int ReferSemaStatus(int, struct SemaParam*); /* 0x002F8110 */
+void FlushCache(int);                            /* 0x002F8320 */
+int CreateThread(struct ThreadParam*);           /* 0x002F7EA0 */
+int DeleteThread(int);                           /* 0x002F7EB0 */
+int StartThread(int, void* arg);                 /* 0x002F7EC0 */
+int TerminateThread(int);                        /* 0x002F7EF0 */
+int GetThreadId(void);                           /* 0x002F7F90 */
+int ReferThreadStatus(int, struct ThreadParam*); /* 0x002F7FA0 */
+int CreateSema(struct SemaParam*);               /* 0x002F80A0 */
+int DeleteSema(int);                             /* 0x002F80B0 */
+int SignalSema(int);                             /* 0x002F80C0 */
+int iSignalSema(int);                            /* 0x002F80D0 */
+int WaitSema(int);                               /* 0x002F80E0 */
+int ReferSemaStatus(int, struct SemaParam*);     /* 0x002F8110 */
+
+int AddIntcHandler(int, int (*)(int), int); /* 0x002F7D80 */
+int RemoveIntcHandler(int, int);            /* 0x002F7DA0 */
+int DisableIntc(int);                       /* 0x002F8AC8 */
+int EnableIntc(int);                        /* 0x002F8B30 */
 
 #endif

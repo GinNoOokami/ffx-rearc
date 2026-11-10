@@ -131,7 +131,21 @@ void func_002D1CA0(void) {
 
 s32 func_002D1CE0(void) { return D_0078A780; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1CF0);
+void func_002D1CF0(struct ThreadParam* thread) {
+    TkCallback callback;
+
+    while (1) {
+        volatile s32 threadId = GetThreadId(); // unused
+        WaitSema(D_007886C0[thread->option]);
+
+        callback = D_0078A7B0[thread->option];
+        if (callback == NULL) {
+            continue;
+        }
+
+        callback();
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1D60);
 
