@@ -6,6 +6,8 @@
 #define TK_SYNC() __asm__ volatile("sync" ::: "memory")
 #define TK_SYNCP() __asm__ volatile("sync; sync.p" ::: "memory")
 
+typedef void (*TkCallback)(void);
+
 typedef struct {
     /* 0x00 */ u8 pad0[0xB];
     /* 0x0B */ s8 unkB;
@@ -23,7 +25,7 @@ s32 func_002D1BA8(s32);
 /*?*/ void func_002D1BD8(s32, void (*callback)(void));
 /*?*/ void func_002D1C48(s32);
 s32 func_002D1C60(void);
-void func_002D1C70(void (*)());
+TkCallback func_002D1C70(TkCallback);
 /*?*/ void func_002D1CA0();
 s32 func_002D1CE0();
 

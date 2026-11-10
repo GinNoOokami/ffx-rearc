@@ -5,6 +5,7 @@
 #include "common/tklib.h"
 #include "extern.h"
 
+extern TkCallback D_0078A760; // array of callbacks?
 extern s32 D_0078A780;
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D19F8);
@@ -27,7 +28,11 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1C48);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1C60);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1C70);
+TkCallback func_002D1C70(TkCallback callback) {
+    TkCallback prev = D_0078A760;
+    D_0078A760 = callback;
+    return prev;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1C80);
 
