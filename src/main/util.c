@@ -10,10 +10,15 @@ extern s32 D_00307C20;
 
 extern char D_00569978[]; // "host0:%s"
 extern char D_00569988[]; // "Sg_PcReadL"
-extern char D_00569998[]; // "File Open Error"
+extern char D_00569998[]; // "File Open Error\n%s\nseek=%xh\nsize=%xh\n"
 extern char D_005699C0[]; // "Sg_PcRead"
-extern char D_005699D0[]; // "File Open Error"
+extern char D_005699D0[]; // "File Open Error\n%s\n"
 extern char D_005699E8[]; // ""
+extern char D_005699F0[]; // "%s%s"
+extern char D_005699F8[]; // "host0:"
+extern char D_00569A00[]; // "Sg_PcWrite"
+extern char D_00569A10[]; // "SG write file open error '%s'"
+
 extern s8 D_00565DF0;
 
 extern s32 D_00580680; // size
@@ -136,7 +141,24 @@ void* func_0011F158(const char* path) {
     return ptr;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F190);
+void Sg_PcWrite(void* buffer, s32 size, const char* path) {
+    char filename[0x100];
+    s32 fd;
+
+    if (D_00565DF0 == 0) {
+        return;
+    }
+
+    sprintf(filename, D_005699F0, D_005699F8, path);
+    fd = sceOpen(filename, SCE_WRONLY | SCE_CREAT | SCE_TRUNC);
+    if (fd < 0) {
+        func_00179058(0, D_00569A00, D_00569A10, path);
+        return;
+    }
+
+    sceWrite(fd, buffer, size);
+    sceClose(fd);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F248);
 
