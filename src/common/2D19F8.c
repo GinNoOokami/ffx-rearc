@@ -71,7 +71,7 @@ void func_002D1B00(void) {
     }
 }
 
-s32 func_002D1BA8(s32 index) {
+static inline s32 clampIndex(s32 index) {
     s32 i;
 
     if (index >= 0) {
@@ -83,27 +83,25 @@ s32 func_002D1BA8(s32 index) {
     } else {
         i = 0;
     }
+    return i;
+}
+
+s32 func_002D1BA8(s32 index) {
+    s32 i = clampIndex(index);
     return D_0078A7A0[i];
 }
 
 void func_002D1BD8(s32 index, TkCallback callback) {
-    s32 i;
-
     if (index < 3) {
-        if (index >= 0) {
-            if (index > 2) {
-                i = 2;
-            } else {
-                i = index;
-            }
-        } else {
-            i = 0;
-        }
+        s32 i = clampIndex(index);
         D_0078A7B0[i] = callback;
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1C18);
+TkCallback func_002D1C18(s32 index) {
+    s32 i = clampIndex(index);
+    return D_0078A7B0[i];
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1C48);
 
