@@ -12,6 +12,7 @@ extern char D_00575B90[]; // "hdd:"
 
 extern /*?*/ s32 D_005841F0;
 
+extern /*?*/ s32 D_007886C0[];
 extern /*?*/ s32 D_00788720;
 extern TkCallback D_0078A760; // array of callbacks?
 extern s32 D_0078A780;
@@ -103,7 +104,7 @@ TkCallback func_002D1C18(s32 index) {
     return D_0078A7B0[i];
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1C48);
+void func_002D1C48(s32 index) { iSignalSema(D_007886C0[index]); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1C60);
 
