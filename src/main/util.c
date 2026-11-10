@@ -17,11 +17,12 @@ typedef struct {
 extern s32 D_00307C20;
 extern s8 D_00307C5E;
 extern s8 D_00307C5F;
-extern s32 D_00307C60;
-extern s32 D_00307C64;
-extern s32 D_00307C68;
-extern s32 D_00307C6C;
-extern s32 D_00307C70;
+extern s32 D_00307C60; // Captures remaining / capture enabled?
+extern s32 D_00307C64; // Startup delay before finite captures?
+extern s32 D_00307C68; // Capture ID used in the filename?
+extern s32 D_00307C6C; // Continuous capture flag?
+extern s32 D_00307C70; // Capture index within the sequence?
+extern s32 D_00307C74; // Capture directory setup pending?
 
 extern char D_00569978[]; // "host0:%s"
 extern char D_00569988[]; // "Sg_PcReadL"
@@ -33,6 +34,10 @@ extern char D_005699F0[]; // "%s%s"
 extern char D_005699F8[]; // "host0:"
 extern char D_00569A00[]; // "Sg_PcWrite"
 extern char D_00569A10[]; // "SG write file open error '%s'"
+extern char D_00569A48[]; // "/bin/mkdir /ffx/proj/proj/capture/%s"
+extern char D_00569A70[]; // "/bin/chmod 777 /ffx/proj/proj/capture/%s"
+extern char D_00569AA0[]; // "/ffx/proj/proj/capture/%s/%d_%02d%02d%02d%02d%02d_%d.bmp"
+extern char D_00569AE0[]; // "/ffx/proj/proj/capture/%d_%02d%02d%02d%02d%02d_%d.bmp"
 
 extern s8 D_00565DF0;
 
@@ -193,6 +198,8 @@ void func_0011F298(s8 arg0) { D_00307C5F = arg0; }
 
 s8 func_0011F2A8(void) { return D_00307C5F; }
 
+/*?*/ void func_0011F2B8(const char*); /* extern */
+
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F2B8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F658);
@@ -244,7 +251,43 @@ void func_0011FA30(s32 arg0) {
 
 void func_0011FAA8(void) { D_00307C60 = 0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FAB8);
+// Process pending screen captures, building timestamped BMP filenames on the host.
+// Supports delayed finite captures and continuous capture; returns 1 while active.
+s32 func_0011FAB8(void) {
+    char filename[0x200];
+
+    if (D_00307C60 == 0) {
+        return 0;
+    }
+
+    if (func_0011A470()) {
+        if (D_00307C74) {
+            sprintf(filename, D_00569A48, func_0011A470());
+            func_202CEF8(filename, filename);
+            sprintf(filename, D_00569A70, func_0011A470());
+            func_202CEF8(filename, filename);
+            D_00307C74 = 0;
+        }
+        sprintf(filename, D_00569AA0, func_0011A470(), D_00307C68, D_00580690.unk0, D_00580690.unk1, D_00580690.unk2,
+                D_00580690.unk3, D_00580690.unk4, D_00307C70);
+    } else {
+        sprintf(filename, D_00569AE0, D_00307C68, D_00580690.unk0, D_00580690.unk1, D_00580690.unk2, D_00580690.unk3,
+                D_00580690.unk4, D_00307C70);
+    }
+
+    if (D_00307C6C) {
+        func_0011F2B8(filename);
+        D_00307C70 += 1;
+    } else if (!D_00307C64) {
+        func_0011F2B8(filename);
+        D_00307C70 += 1;
+        D_00307C60 -= 1;
+    } else {
+        D_00307C64 -= 1;
+    }
+
+    return 1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FC58);
 

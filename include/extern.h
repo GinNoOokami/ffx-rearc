@@ -18,6 +18,7 @@ void func_0010E338(void);
 s32 func_00116068(void);
 void func_00119028(s32);
 void func_00119038(s32);
+s32 func_0011A470();
 const char* func_0011A480(void); // returns "sugimoto"
 void func_0011A538(s32* out);
 void func_0011A5A0(s32, s32);
@@ -116,6 +117,7 @@ extern s8 D_00565DF4;
 extern s32 D_02004A28;
 extern s32 D_02004A24;
 extern s32 D_02004A2C;
+/*?*/ void func_202CEF8(const char*, const char*);
 extern s32 D_02004A1C;
 extern s32 D_02004A20;
 
