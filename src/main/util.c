@@ -8,6 +8,7 @@
 
 extern s32 D_00307C20;
 extern s8 D_00307C5E;
+extern s8 D_00307C5F;
 
 extern char D_00569978[]; // "host0:%s"
 extern char D_00569988[]; // "Sg_PcReadL"
@@ -173,7 +174,7 @@ void func_0011F278(s8 arg0) { D_00580685 = arg0; }
 
 s8 func_0011F288(void) { return D_00580685; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F298);
+void func_0011F298(s8 arg0) { D_00307C5F = arg0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F2A8);
 
