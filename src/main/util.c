@@ -242,7 +242,7 @@ void func_0011FA30(s32 arg0) {
     D_00580690.unk4 = D_02004A24;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FAA8);
+void func_0011FAA8(void) { D_00307C60 = 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011FAB8);
 
