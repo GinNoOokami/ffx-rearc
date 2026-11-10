@@ -5,7 +5,7 @@
 #include "common/tklib.h"
 #include "extern.h"
 
-/*?*/ void func_002D3E70();
+void func_002D3E70();
 
 extern volatile s32 D_0078ABE0;
 extern volatile s32 D_0078ABF0;
@@ -184,4 +184,4 @@ void func_002D3E80(void) {}
 
 s32 func_002D3E88(s32 arg0) { return D_0078AC60[arg0]; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3EA0);
+void func_002D3EA0(void) {}
