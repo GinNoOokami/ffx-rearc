@@ -1032,7 +1032,7 @@ s32 ReadQFileAdd(s32 id, void* buffer, void* callback, ReadQEntry* arg3) {
 
         if (D_00565DF4 == 0) {
             str = HostFileNameGet(id);
-            func_002D3C80(2);
+            TkWaitFrame(2);
         } else {
             entry->lsn = FileLsnGet(id);
             entry->disc_size = FileDiscSizeGet(id);
@@ -1122,7 +1122,7 @@ s32 ReadQFilePartAdd(s32 id, void* buffer, s32 arg2, u32 size, void* callback, R
         if (D_00565DF4 == 0) {
             entry->lsn = arg2 / 2048;
             str = HostFileNameGet(id);
-            func_002D3C80(2);
+            TkWaitFrame(2);
         } else {
             entry->lsn = FileLsnGet(id) + arg2 / 2048;
             entry->disc_size = size;
@@ -1229,7 +1229,7 @@ void ReadQWait(void) {
 
     // Waits until no queue entry is active: the task step and frame wait sit in the for's
     // increment, so they run only between searches (the target jumps straight to the first search)
-    for (;; read_task_buff->run(), func_002D3C80(0)) {
+    for (;; read_task_buff->run(), TkWaitFrame(0)) {
         for (i = 0; i < READ_Q_CNT; i++) {
             if (read_q[i].active != 0) {
                 if (func_002D6478() != 0) {
@@ -1342,16 +1342,16 @@ void SaFileReadInit(s32 mode) {
     } else {
         if (D_0030DAC4 != 0) {
             while (sceCdSync(1) != 0) {
-                func_002D3C80(0);
+                TkWaitFrame(0);
             }
 
             while (sceCdStandby() == 0) {
-                func_002D3C80(0);
+                TkWaitFrame(0);
             }
         }
 
         while (sceCdSync(1) != 0) {
-            func_002D3C80(0);
+            TkWaitFrame(0);
         }
 
         switch (sceCdGetDiskType()) {
@@ -1444,12 +1444,12 @@ void SaFileReadInit(s32 mode) {
 
             while (CdReadStart(lsn, size, sa_file.file_tbl, &read_mode) == 0) {
                 do {
-                    func_002D3C80(0);
+                    TkWaitFrame(0);
                 } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
             }
 
             while (CdReadPoll() != 0) {
-                func_002D3C80(0);
+                TkWaitFrame(0);
             }
 
             if (demo_desc.group_tbl_lsn == 0) {
@@ -1466,12 +1466,12 @@ void SaFileReadInit(s32 mode) {
 
             while (CdReadStart(lsn, size, sa_file.group_tbl, &read_mode) == 0) {
                 do {
-                    func_002D3C80(0);
+                    TkWaitFrame(0);
                 } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
             }
 
             while (CdReadPoll() != 0) {
-                func_002D3C80(0);
+                TkWaitFrame(0);
             }
 
             // Rebase so that group 1, file 0 lands on the LSN DemoDescSet found (if any).
@@ -1489,12 +1489,12 @@ void SaFileReadInit(s32 mode) {
 
             while (CdReadStart(TblLsnGet(SizeTblNoGet()), size, size_tbl, &read_mode) == 0) {
                 do {
-                    func_002D3C80(0);
+                    TkWaitFrame(0);
                 } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
             }
 
             while (CdReadPoll() != 0) {
-                func_002D3C80(0);
+                TkWaitFrame(0);
             }
 
             size = FileSizeGet(ModuleSizeTblNoGet());
@@ -1504,12 +1504,12 @@ void SaFileReadInit(s32 mode) {
 
             while (CdReadStart(TblLsnGet(ModuleSizeTblNoGet()), size, module_size_tbl, &read_mode) == 0) {
                 do {
-                    func_002D3C80(0);
+                    TkWaitFrame(0);
                 } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
             }
 
             while (CdReadPoll() != 0) {
-                func_002D3C80(0);
+                TkWaitFrame(0);
             }
             FlushCache(0);
             break;
@@ -1916,18 +1916,18 @@ void DemoDescSet(const char** arg0) {
     sceCdlFILE fp;
     if (arg0 != NULL) {
         while (sceCdSearchFile(&fp, arg0[0]) == 0) {
-            func_002D3C80(1);
+            TkWaitFrame(1);
         }
         lsn_base = fp.lsn;
 
         while (sceCdSearchFile(&fp, arg0[1]) == 0) {
-            func_002D3C80(1);
+            TkWaitFrame(1);
         }
         demo_desc.file_tbl_lsn = fp.lsn;
         demo_desc.file_tbl_size = fp.size;
 
         while (sceCdSearchFile(&fp, arg0[2]) == 0) {
-            func_002D3C80(1);
+            TkWaitFrame(1);
         }
         demo_desc.group_tbl_lsn = fp.lsn;
         demo_desc.group_tbl_size = fp.size;

@@ -28,10 +28,29 @@ void func_002D1C70(void (*)());
 s32 func_002D1CE0();
 
 // 2D3A08.c
-// TK frame wait: blocks until at least max(n, 1) VBlanks (INTC 2 handler func_002D3B08 counts
-// them in D_0078AC00) have passed since the last call, then resets the count and runs the
+void func_002D3A08(void);
+void func_002D3A18(void);
+s32 func_002D3A28(void);
+void func_002D3A68(void);
+s32 func_002D3A88(void);
+s32 TkGetVBlankCount(void);
+void TkVBlankHandler(void);
+void func_002D3BC0(s32, void (*callback)(void));
+s32 func_002D3C10(void);
+s32 func_002D3C40(void);
+// TK frame wait: blocks until at least max(n, 1) VBlanks (INTC 2 handler TkVBlankHandler counts
+// them in gTkVBlankCount) have passed since the last call, then resets the count and runs the
 // per-frame TK updates.
-s32 func_002D3C80(s32);
+s32 TkWaitFrame(s32);
+s32 TkGetFrameGsStatus(void);
+s32 TkGetFrameVBlankCount(void);
+s64 TkGetTotalVBlankCount(void);
+void func_002D3DD8(void);
+void func_002D3E68(void);
+void func_002D3E78(void);
+void func_002D3E80(void);
+s32 func_002D3E88(s32);
+void func_002D3EA0(void);
 
 // 2D8658.c
 void func_002D8E20(const char* ch, const char* str, u32 len);

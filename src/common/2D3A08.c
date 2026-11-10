@@ -5,18 +5,18 @@
 #include "common/tklib.h"
 #include "extern.h"
 
-void func_002D3E70();
+void func_002D3E70(void);
 
 extern volatile s32 D_0078ABE0;
-extern volatile s32 D_0078ABF0;
-extern volatile s32 D_0078AC00;
-extern volatile s64 D_0078AC10;
-extern volatile s32 D_0078AC20;
+extern volatile s32 gTkVBlankDispatchEnabled;
+extern volatile s32 gTkVBlankCount;
+extern volatile s64 gTkTotalVBlankCount;
+extern volatile s32 gTkFrameVBlankCount;
 extern s32 D_0078AC24;
 extern s32 D_0078AC28;
 extern s32 D_0078AC2C;
-extern volatile s32 D_0078AC30;
-extern volatile s32 D_0078AC34;
+extern volatile s32 gTkFrameGsStatus;
+extern volatile s32 gTkLatestGsStatus;
 extern s32 D_0078AC38[];
 extern s32 D_0078AC60[];
 
@@ -38,33 +38,33 @@ void func_002D3A78(void) { D_0078AC2C = 1; }
 
 s32 func_002D3A88(void) { return D_0078AC2C; }
 
-void func_002D3A98(void) {
-    D_0078AC10 += 1;
-    D_0078AC00 += 1;
+void TkCountVBlank(void) {
+    gTkTotalVBlankCount++;
+    gTkVBlankCount++;
 }
 
-s32 func_002D3AC0(void) { return D_0078AC00; }
+s32 TkGetVBlankCount(void) { return gTkVBlankCount; }
 
 void func_002D3AD0(void) {
-    D_0078AC34 = DGET_GS_CSR();
+    gTkLatestGsStatus = DGET_GS_CSR();
     func_002D1CA0();
     func_002D34F8();
 }
 
-void func_002D3B08(void) {
+void TkVBlankHandler(void) {
     s32 enabled;
     s32 i;
 
     TK_SYNC();
-    enabled = D_0078ABF0;
-    func_002D3A98();
+    enabled = gTkVBlankDispatchEnabled;
+    TkCountVBlank();
 
     if (enabled) {
         if (func_002D1BA8(0) >= 0) {
             func_002D1C48(0);
         }
 
-        if (D_0078ABE0 == 0) {
+        if (!D_0078ABE0) {
             for (i = 1; i < 3; i++) {
                 if (func_002D1BA8(i) >= 0) {
                     func_002D1C48(i);
@@ -75,24 +75,24 @@ void func_002D3B08(void) {
     ExitHandler();
 }
 
-s32 func_002D3B98(s32 arg0) {
+s32 TkSetVBlankDispatchEnabled(s32 enabled) {
     TK_SYNCP();
-    (void)D_0078ABF0; // discarded read, original intent unknown
-    D_0078ABF0 = arg0;
+    (void)gTkVBlankDispatchEnabled; // discarded read, original intent unknown
+    gTkVBlankDispatchEnabled = enabled;
     TK_SYNCP();
-    return D_0078ABF0;
+    return gTkVBlankDispatchEnabled;
 }
 
 void func_002D3BC0(s32 arg0, void (*callback)(void)) {
-    func_002D3B98(0);
+    TkSetVBlankDispatchEnabled(0);
     func_002D1BA8(arg0);
     func_002D1BD8(arg0, callback);
-    func_002D3B98(1);
+    TkSetVBlankDispatchEnabled(1);
 }
 
 s32 func_002D3C10(void) {
     D_0078ABE0++;
-    return func_002D3B98(0);
+    return TkSetVBlankDispatchEnabled(0);
 }
 
 s32 func_002D3C40(void) {
@@ -101,19 +101,19 @@ s32 func_002D3C40(void) {
     } else {
         D_0078ABE0 = 0;
     }
-    return func_002D3B98(1);
+    return TkSetVBlankDispatchEnabled(1);
 }
 
 // Wait for the minimum accumulated VBlank count and then another VBlank, and run per-frame updates.
 // Reset the counter to 1 and return the observed count minus one.
-s32 func_002D3C80(s32 minVBlanks) {
+s32 TkWaitFrame(s32 minVBlanks) {
     s32 isPositive = minVBlanks > 0;
     s32 waitCount = isPositive ? minVBlanks : 1;
     s32 targetCount;
     s32 count;
 
     // Sleep between checks until the counter reaches the minimum
-    while ((count = D_0078AC00) < waitCount) {
+    while ((count = gTkVBlankCount) < waitCount) {
         WaitSema(func_002D1CE0());
     }
 
@@ -121,24 +121,24 @@ s32 func_002D3C80(s32 minVBlanks) {
     targetCount = count;
     do {
         WaitSema(func_002D1CE0());
-        count = D_0078AC00;
+        count = gTkVBlankCount;
     } while (targetCount == count);
 
     // Exclude the VBlank carried into the next counting interval
     count--;
 
     // Preserve the graphics status sampled by func_002D3AD0
-    D_0078AC30 = D_0078AC34;
+    gTkFrameGsStatus = gTkLatestGsStatus;
 
     func_002D3E70();
 
     // Temporarily suppress part of the VBlank handler while resetting its counter
     func_002D3C10();
-    D_0078AC00 = 1;
+    gTkVBlankCount = 1;
     func_002D3C40();
 
     // Save the elapsed count for other readers
-    D_0078AC20 = count;
+    gTkFrameVBlankCount = count;
 
     // Set the three per-frame flags and run the remaining update helper
     func_002D3A18();
@@ -150,27 +150,28 @@ s32 func_002D3C80(s32 minVBlanks) {
     return count;
 }
 
-s32 func_002D3DA8(void) { return D_0078AC30; }
+s32 TkGetFrameGsStatus(void) { return gTkFrameGsStatus; }
 
-s32 func_002D3DB8(void) { return D_0078AC20; }
+s32 TkGetFrameVBlankCount(void) { return gTkFrameVBlankCount; }
 
-s64 func_002D3DC8(void) { return D_0078AC10; }
+s64 TkGetTotalVBlankCount(void) { return gTkTotalVBlankCount; }
 
 void func_002D3DD8(void) {
-    D_0078AC20 = 0;
-    D_0078AC00 = 0;
-    D_0078AC10 = 0;
-    D_0078ABF0 = 0;
+    gTkFrameVBlankCount = 0;
+    gTkVBlankCount = 0;
+    gTkTotalVBlankCount = 0;
+    gTkVBlankDispatchEnabled = 0;
     D_0078ABE0 = 0;
 
     func_002D3BC0(0, func_002D3AD0);
+
     func_002D3A18();
     func_002D3A48();
     func_002D3A78();
 }
 
-void func_002D3E38(s32 unused, u16 arg1, s32 index) {
-    D_0078AC60[index] = arg1;
+void func_002D3E38(s32 unused, u16 value, s32 index) {
+    D_0078AC60[index] = value;
     D_0078AC38[index] = -1;
 }
 
@@ -182,6 +183,6 @@ void func_002D3E78(void) {}
 
 void func_002D3E80(void) {}
 
-s32 func_002D3E88(s32 arg0) { return D_0078AC60[arg0]; }
+s32 func_002D3E88(s32 index) { return D_0078AC60[index]; }
 
 void func_002D3EA0(void) {}
