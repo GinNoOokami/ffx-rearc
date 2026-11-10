@@ -152,7 +152,7 @@ s32 func_002D3DA8(void) { return D_0078AC30; }
 
 s32 func_002D3DB8(void) { return D_0078AC20; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3DC8);
+s64 func_002D3DC8(void) { return D_0078AC10; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3DD8);
 
