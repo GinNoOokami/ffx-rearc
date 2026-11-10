@@ -28,12 +28,13 @@ struct SemaParam {
     unsigned int option;
 };
 
-void FlushCache(int);                  /* 0x002F8320 */
-int CreateThread(struct ThreadParam*); /* 0x002F7EA0 */
-int StartThread(int, void* arg);       /* 0x002F7EC0 */
-int CreateSema(struct SemaParam*);     /* 0x002F80A0 */
-int SignalSema(int);                   /* 0x002F80C0 */
-int iSignalSema(int);                  /* 0x002F80D0 */
-int WaitSema(int);                     /* 0x002F80E0 */
+void FlushCache(int);                        /* 0x002F8320 */
+int CreateThread(struct ThreadParam*);       /* 0x002F7EA0 */
+int StartThread(int, void* arg);             /* 0x002F7EC0 */
+int CreateSema(struct SemaParam*);           /* 0x002F80A0 */
+int SignalSema(int);                         /* 0x002F80C0 */
+int iSignalSema(int);                        /* 0x002F80D0 */
+int WaitSema(int);                           /* 0x002F80E0 */
+int ReferSemaStatus(int, struct SemaParam*); /* 0x002F8110 */
 
 #endif
