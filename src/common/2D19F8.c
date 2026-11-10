@@ -165,7 +165,10 @@ void func_002D1DF8(void) { func_002D1D60(TkVBlankHandler); }
 
 void func_002D1E08(void) { func_002D1D60(NULL); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1E10);
+void func_002D1E10(void) {
+    struct ThreadParam thread;
+    ReferThreadStatus(GetThreadId(), &thread);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1E38);
 
