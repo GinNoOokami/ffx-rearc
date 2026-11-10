@@ -109,7 +109,14 @@ void func_206DB30(void);
 void func_2070000(s32);
 void func_20727C8(void);
 
-/* data */
+// data
 extern s8 D_00565DF4;
+
+// devkit only data
+extern s32 D_02004A28;
+extern s32 D_02004A24;
+extern s32 D_02004A2C;
+extern s32 D_02004A1C;
+extern s32 D_02004A20;
 
 #endif

@@ -11059,3 +11059,13 @@ func_002EEE20 = 0x002EEE20; // type:func
 func_002EEE28 = 0x002EEE28; // type:func
 func_002F5948 = 0x002F5948; // type:func
 func_002F5950 = 0x002F5950; // type:func
+
+// DevKit only symbols
+D_02004A1C = 0x02004A1C; // size:0x4 absolute:true
+D_02004A20 = 0x02004A20; // size:0x4 absolute:true
+D_02004A24 = 0x02004A24; // size:0x4 absolute:true
+D_02004A28 = 0x02004A28; // size:0x4 absolute:true
+D_02004A2C = 0x02004A2C; // size:0x4 absolute:true
+D_02004ABC = 0x02004ABC; // size:0x4 absolute:true
+D_02004AC0 = 0x02004AC0; // size:0x4 absolute:true
+D_02004AC4 = 0x02004AC4; // size:0x4 absolute:true

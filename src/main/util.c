@@ -6,10 +6,21 @@
 #include "extern.h"
 #include "mem.h"
 
+typedef struct {
+    /* 0x0 */ s8 unk0; // month?
+    /* 0x1 */ s8 unk1; // day?
+    /* 0x2 */ s8 unk2; // hour?
+    /* 0x3 */ s8 unk3; // min?
+    /* 0x4 */ s8 unk4; // sec?
+} Unk00580690;
+
 extern s32 D_00307C20;
 extern s8 D_00307C5E;
 extern s8 D_00307C5F;
 extern s32 D_00307C60;
+extern s32 D_00307C64;
+extern s32 D_00307C68;
+extern s32 D_00307C6C;
 
 extern char D_00569978[]; // "host0:%s"
 extern char D_00569988[]; // "Sg_PcReadL"
@@ -26,8 +37,9 @@ extern s8 D_00565DF0;
 
 extern s32 D_00580680; // size
 extern s8 D_00580684;
-extern s8 D_00580685;
+extern u8 D_00580685;
 extern s32 D_00580688;
+extern Unk00580690 D_00580690;
 
 void func_0011EDA0(void) {}
 
@@ -184,11 +196,20 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F2B8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F658);
 
-s32 func_0011F8D0(void) {
-    return D_00307C60 != 0 && D_00580688 != 0;
-}
+s32 func_0011F8D0(void) { return D_00307C60 != 0 && D_00580688 != 0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F8F8);
+void func_0011F8F8(void) {
+    D_00307C60 = 1;
+    D_00580688 = 1 - (D_00580685 & 1);
+    D_00307C64 = 3;
+    D_00307C68 = 0;
+    D_00307C6C = 0;
+    D_00580690.unk0 = D_02004A28;
+    D_00580690.unk1 = D_02004A2C;
+    D_00580690.unk2 = D_02004A1C;
+    D_00580690.unk3 = D_02004A20;
+    D_00580690.unk4 = D_02004A24;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", func_0011F990);
 

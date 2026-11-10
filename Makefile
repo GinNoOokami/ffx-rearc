@@ -34,7 +34,7 @@ ELF        := $(BUILD_DIR)/$(BASENAME).elf
 IMAGE      := $(BUILD_DIR)/$(BASENAME).bin
 
 # Written by splat: symbols referenced at addresses outside every segment, defined at fixed values.
-UNDEF_SYMS := $(ASM_DIR)/undefined_syms_auto.txt $(ASM_DIR)/undefined_funcs_auto.txt
+UNDEF_SYMS := $(CONFIG_DIR)/undefined_syms.txt $(ASM_DIR)/undefined_syms_auto.txt $(ASM_DIR)/undefined_funcs_auto.txt
 
 # ---- Tools ----
 CROSS   ?= mips-linux-gnu-
@@ -165,7 +165,7 @@ $(SYS_INC):
 # Each C object's header dependencies, written by the host cpp after the compile (the old ee-gcc's
 # -MMD puts its .d in the current directory under the wrong target name).
 -include $(patsubst %.c,$(BUILD_DIR)/%.c.d,$(C_FILES))
-$(ELF): $(O_FILES) $(LD_SCRIPT)
+$(ELF): $(O_FILES) $(LD_SCRIPT) $(UNDEF_SYMS)
 	$(LD) $(LD_FLAGS) -T $(LD_SCRIPT) $(addprefix -T ,$(UNDEF_SYMS)) -Map $(@:.elf=.map) -o $@
 
 $(IMAGE): $(ELF)
