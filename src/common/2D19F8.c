@@ -17,6 +17,7 @@ extern /*?*/ s32 D_00788720;
 extern s32 D_0078A758[];
 extern TkCallback D_0078A760[]; // array of callbacks?
 extern s32 D_0078A780;
+extern struct SemaParam D_0078A788;
 extern s32 D_0078A7BC;
 extern /*?*/ s32 D_0078A7A0[3];
 extern s32 D_0078A7AC;
@@ -187,7 +188,12 @@ void func_002D1E38(struct ThreadParam* thread) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1EA0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1FC0);
+void func_002D1FC0(void) {
+    D_0078A788.maxCount = 0x10000;
+    D_0078A788.initCount = 0;
+    D_0078A788.option = 0;
+    D_0078A780 = CreateSema(&D_0078A788);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D2000);
 
