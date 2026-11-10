@@ -14,8 +14,8 @@ extern /*?*/ s32 D_005841F0;
 
 extern /*?*/ s32 D_007886C0[];
 extern /*?*/ s32 D_00788720;
-extern s32 D_0078A758;
-extern TkCallback D_0078A760; // array of callbacks?
+extern s32 D_0078A758[];
+extern TkCallback D_0078A760[]; // array of callbacks?
 extern s32 D_0078A780;
 extern s32 D_0078A7BC;
 extern /*?*/ s32 D_0078A7A0[3];
@@ -108,15 +108,15 @@ TkCallback func_002D1C18(s32 index) {
 
 void func_002D1C48(s32 index) { iSignalSema(D_007886C0[index]); }
 
-void func_002D1C60(void) { SignalSema(D_0078A758); }
+void func_002D1C60(void) { SignalSema(D_0078A758[0]); }
 
 TkCallback func_002D1C70(TkCallback callback) {
-    TkCallback prev = D_0078A760;
-    D_0078A760 = callback;
+    TkCallback prev = D_0078A760[0];
+    D_0078A760[0] = callback;
     return prev;
 }
 
-void func_002D1C80(void) { WaitSema(D_0078A758); }
+void func_002D1C80(void) { WaitSema(D_0078A758[0]); }
 
 void func_002D1C90(void) { iSignalSema(D_0078A780); }
 
@@ -170,7 +170,20 @@ void func_002D1E10(void) {
     ReferThreadStatus(GetThreadId(), &thread);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1E38);
+void func_002D1E38(struct ThreadParam* thread) {
+    TkCallback callback;
+
+    while (1) {
+        WaitSema(D_0078A758[thread->option]);
+
+        callback = D_0078A760[thread->option];
+        if (callback == NULL) {
+            continue;
+        }
+
+        callback();
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1EA0);
 
