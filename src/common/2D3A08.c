@@ -178,7 +178,7 @@ void func_002D3E68(void) {}
 
 void func_002D3E70(void) {}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3E78);
+void func_002D3E78(void) {}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D3A08", func_002D3E80);
 
