@@ -20,7 +20,7 @@ void func_00125B40(void);
 
 // 2D19F8.c
 s32 func_002D1BA8(s32);
-/*?*/ void func_002D1BD8(s32, s32);
+/*?*/ void func_002D1BD8(s32, void (*callback)(void));
 /*?*/ void func_002D1C48(s32);
 s32 func_002D1C60(void);
 void func_002D1C70(void (*)());
