@@ -11,36 +11,36 @@ extern char D_00575B88[]; // "pfs:"
 extern char D_00575B90[]; // "hdd:"
 
 extern /*?*/ s32 D_005841F0;
-extern u8 D_00785630[][0x1000];
-extern struct ThreadParam D_00788630[];
+extern u8 gTkVBlankThreadStacks[TK_VBLANK_THREAD_COUNT][0x1000];
+extern struct ThreadParam gTkVBlankThreadParams[TK_VBLANK_THREAD_COUNT];
 
-extern /*?*/ s32 D_007886C0[];
-extern struct SemaParam D_007886D0[];
-extern /*?*/ s32 D_00788720;
-extern u8 D_00789720[1][0x1000];
-extern struct ThreadParam D_0078A720[1];
-extern s32 D_0078A750[1];
-extern s32 D_0078A758[1];
-extern TkCallback D_0078A760[1];
-extern struct SemaParam D_0078A768[1];
-extern s32 D_0078A780;
-extern struct SemaParam D_0078A788;
-extern s32 D_0078A7BC;
-extern /*?*/ s32 D_0078A7A0[3];
-extern s32 D_0078A7AC;
-extern TkCallback D_0078A7B0[3];
+extern s32 gTkVBlankThreadSemas[TK_VBLANK_THREAD_COUNT];
+extern struct SemaParam gTkVBlankThreadSemaParams[TK_VBLANK_THREAD_COUNT];
+extern u8 gTkPowerOffThreadStack[0x1000];
+extern u8 gTkBGThreadStacks[TK_BG_THREAD_COUNT][0x1000];
+extern struct ThreadParam gTkBGThreadParams[TK_BG_THREAD_COUNT];
+extern s32 gTkBGThreadIds[TK_BG_THREAD_COUNT];
+extern s32 gTkBGThreadSemas[TK_BG_THREAD_COUNT];
+extern TkCallback gTkBGThreadCallbacks[TK_BG_THREAD_COUNT];
+extern struct SemaParam gTkBGThreadSemaParams[TK_BG_THREAD_COUNT];
+extern s32 gTkMainThreadSema;
+extern struct SemaParam gTkMainThreadSemaParams;
+extern s32 gTkVBlankThreadIds[TK_VBLANK_THREAD_COUNT];
+extern s32 gTkVBlankHandlerId;
+extern TkCallback gTkVBlankCallbacks[TK_VBLANK_THREAD_COUNT];
+extern s32 gTkBusyWaitCount;
 
-void func_002D19F8(s32 arg0) {
+void TkBusyWait(s32 iterations) {
     s32 i;
 
-    for (i = 0; i < arg0; i++) {
-        D_0078A7BC++;
+    for (i = 0; i < iterations; i++) {
+        gTkBusyWaitCount++;
     }
 }
 
-s32 func_002D1A30(void) { return D_0078A7BC; }
+s32 TkGetBusyWaitCount(void) { return gTkBusyWaitCount; }
 
-void func_002D1A40(s32 semaId) {
+void TkPowerOffThread(s32 semaId) {
     s32 status;
     while (1) {
         WaitSema(semaId);
@@ -49,18 +49,18 @@ void func_002D1A40(s32 semaId) {
         }
 
         while (sceDevctl(D_00575B90, HDIOC_DEV9OFF, NULL, 0, NULL, 0) < 0) {
-            func_002D19F8(100000);
+            TkBusyWait(100000);
         }
 
         while (sceCdPowerOff(&status) == 0) {
-            func_002D19F8(100000);
+            TkBusyWait(100000);
         }
     }
 }
 
-void func_002D1AF8(void* arg) { iSignalSema((s32)arg); }
+void TkPowerOffCallback(void* semaId) { iSignalSema((s32)semaId); }
 
-void func_002D1B00(void) {
+void TkInitPowerOffThread(void) {
     struct ThreadParam thread;
     struct SemaParam sema;
     s32 semaId; // Pass the semaphore ID as the thread and callback argument
@@ -70,24 +70,24 @@ void func_002D1B00(void) {
     sema.option = 0;
     semaId = CreateSema(&sema);
 
-    thread.stackSize = 0x1000;
+    thread.stackSize = sizeof(gTkPowerOffThreadStack);
     thread.gpReg = &D_005841F0;
-    thread.entry = func_002D1A40;
-    thread.stack = &D_00788720;
+    thread.entry = TkPowerOffThread;
+    thread.stack = gTkPowerOffThreadStack;
     thread.initPriority = 1;
     StartThread(CreateThread(&thread), (void*)semaId);
 
     if (func_002D8F48() & 0x400) {
-        sceCdPOffCallback(func_002D1AF8, (void*)semaId);
+        sceCdPOffCallback(TkPowerOffCallback, (void*)semaId);
     }
 }
 
-static inline s32 clampIndex(s32 index) {
+static inline s32 clampVBlankThreadIndex(s32 index) {
     s32 i;
 
     if (index >= 0) {
-        if (index > 2) {
-            i = 2;
+        if (index >= TK_VBLANK_THREAD_COUNT) {
+            i = TK_VBLANK_THREAD_COUNT - 1;
         } else {
             i = index;
         }
@@ -97,57 +97,58 @@ static inline s32 clampIndex(s32 index) {
     return i;
 }
 
-s32 func_002D1BA8(s32 index) {
-    s32 i = clampIndex(index);
-    return D_0078A7A0[i];
+s32 TkGetVBlankThreadId(s32 index) {
+    s32 i = clampVBlankThreadIndex(index);
+    return gTkVBlankThreadIds[i];
 }
 
-void func_002D1BD8(s32 index, TkCallback callback) {
-    if (index < 3) {
-        s32 i = clampIndex(index);
-        D_0078A7B0[i] = callback;
+void TkSetVBlankCallback(s32 index, TkCallback callback) {
+    if (index < TK_VBLANK_THREAD_COUNT) {
+        s32 i = clampVBlankThreadIndex(index);
+        gTkVBlankCallbacks[i] = callback;
     }
 }
 
-TkCallback func_002D1C18(s32 index) {
-    s32 i = clampIndex(index);
-    return D_0078A7B0[i];
+TkCallback TkGetVBlankCallback(s32 index) {
+    s32 i = clampVBlankThreadIndex(index);
+    return gTkVBlankCallbacks[i];
 }
 
-void func_002D1C48(s32 index) { iSignalSema(D_007886C0[index]); }
+void TkSignalVBlankThread(s32 index) { iSignalSema(gTkVBlankThreadSemas[index]); }
 
-void func_002D1C60(void) { SignalSema(D_0078A758[0]); }
+void TkSignalBGThread(void) { SignalSema(gTkBGThreadSemas[0]); }
 
-TkCallback func_002D1C70(TkCallback callback) {
-    TkCallback prev = D_0078A760[0];
-    D_0078A760[0] = callback;
+TkCallback TkSetBGThreadCallback(TkCallback callback) {
+    TkCallback prev = gTkBGThreadCallbacks[0];
+    gTkBGThreadCallbacks[0] = callback;
     return prev;
 }
 
-void func_002D1C80(void) { WaitSema(D_0078A758[0]); }
+// Wait on the BG thread semaphore; this does not wait for callback completion.
+void TkWaitBGThread(void) { WaitSema(gTkBGThreadSemas[0]); }
 
-void func_002D1C90(void) { iSignalSema(D_0078A780); }
+void TkSignalMainThreadFromInterrupt(void) { iSignalSema(gTkMainThreadSema); }
 
-void func_002D1CA0(void) {
+void TkSignalMainThreadIfWaiting(void) {
     struct SemaParam sema;
 
-    ReferSemaStatus(D_0078A780, &sema);
+    ReferSemaStatus(gTkMainThreadSema, &sema);
 
     if (sema.numWaitThreads) {
-        SignalSema(D_0078A780);
+        SignalSema(gTkMainThreadSema);
     }
 }
 
-s32 func_002D1CE0(void) { return D_0078A780; }
+s32 TkGetMainThreadSema(void) { return gTkMainThreadSema; }
 
-void func_002D1CF0(struct ThreadParam* thread) {
+void TkVBlankThread(struct ThreadParam* thread) {
     TkCallback callback;
 
     while (1) {
         volatile s32 threadId = GetThreadId(); // unused
-        WaitSema(D_007886C0[thread->option]);
+        WaitSema(gTkVBlankThreadSemas[thread->option]);
 
-        callback = D_0078A7B0[thread->option];
+        callback = gTkVBlankCallbacks[thread->option];
         if (callback == NULL) {
             continue;
         }
@@ -156,35 +157,36 @@ void func_002D1CF0(struct ThreadParam* thread) {
     }
 }
 
-void func_002D1D60(s32 (*handler)(s32)) {
-    if (D_0078A7AC != -1) {
-        DisableIntc(2);
-        RemoveIntcHandler(2, D_0078A7AC);
-        D_0078A7AC = -1;
+void TkSetVBlankHandler(s32 (*handler)(s32)) {
+    if (gTkVBlankHandlerId != -1) {
+        DisableIntc(INTC_VBLANK_S);
+        RemoveIntcHandler(INTC_VBLANK_S, gTkVBlankHandlerId);
+        gTkVBlankHandlerId = -1;
     }
 
-    if (handler && D_0078A7AC == -1) {
-        D_0078A7AC = AddIntcHandler(2, handler, -1);
-        EnableIntc(2);
+    if (handler && gTkVBlankHandlerId == -1) {
+        gTkVBlankHandlerId = AddIntcHandler(INTC_VBLANK_S, handler, -1);
+        EnableIntc(INTC_VBLANK_S);
     }
 }
 
-void func_002D1DF8(void) { func_002D1D60(TkVBlankHandler); }
+void TkInstallVBlankHandler(void) { TkSetVBlankHandler(TkVBlankHandler); }
 
-void func_002D1E08(void) { func_002D1D60(NULL); }
+void TkRemoveVBlankHandler(void) { TkSetVBlankHandler(NULL); }
 
-void func_002D1E10(void) {
+// Alpha prints the current thread ID and priority; International retains only the query.
+void TkPrintCurrentThread(void) {
     struct ThreadParam thread;
     ReferThreadStatus(GetThreadId(), &thread);
 }
 
-void func_002D1E38(struct ThreadParam* thread) {
+void TkBGThread(struct ThreadParam* thread) {
     TkCallback callback;
 
     while (1) {
-        WaitSema(D_0078A758[thread->option]);
+        WaitSema(gTkBGThreadSemas[thread->option]);
 
-        callback = D_0078A760[thread->option];
+        callback = gTkBGThreadCallbacks[thread->option];
         if (callback == NULL) {
             continue;
         }
@@ -193,98 +195,98 @@ void func_002D1E38(struct ThreadParam* thread) {
     }
 }
 
-void func_002D1EA0(void) {
+void TkInitBGThreads(void) {
     s32 i;
 
-    for (i = 0; i < 1; i++) {
+    for (i = 0; i < TK_BG_THREAD_COUNT; i++) {
         struct ThreadParam* thread;
 
-        D_0078A768[i].initCount = 0;
-        D_0078A768[i].maxCount = 0x10000;
-        D_0078A768[i].option = i;
-        D_0078A758[i] = CreateSema(&D_0078A768[i]);
+        gTkBGThreadSemaParams[i].initCount = 0;
+        gTkBGThreadSemaParams[i].maxCount = 0x10000;
+        gTkBGThreadSemaParams[i].option = i;
+        gTkBGThreadSemas[i] = CreateSema(&gTkBGThreadSemaParams[i]);
 
-        thread = &D_0078A720[i];
-        thread->stack = D_00789720[i];
+        thread = &gTkBGThreadParams[i];
+        thread->stack = gTkBGThreadStacks[i];
         thread->option = i;
-        thread->entry = func_002D1E38;
-        thread->stackSize = sizeof(D_00789720[i]);
+        thread->entry = TkBGThread;
+        thread->stackSize = sizeof(gTkBGThreadStacks[i]);
         thread->gpReg = &D_005841F0;
         thread->initPriority = 0x21;
-        D_0078A750[i] = CreateThread(thread);
+        gTkBGThreadIds[i] = CreateThread(thread);
 
-        StartThread(D_0078A750[i], thread);
+        StartThread(gTkBGThreadIds[i], thread);
     }
 }
 
-void func_002D1FC0(void) {
-    D_0078A788.maxCount = 0x10000;
-    D_0078A788.initCount = 0;
-    D_0078A788.option = 0;
-    D_0078A780 = CreateSema(&D_0078A788);
+void TkInitMainThreadSema(void) {
+    gTkMainThreadSemaParams.maxCount = 0x10000;
+    gTkMainThreadSemaParams.initCount = 0;
+    gTkMainThreadSemaParams.option = 0;
+    gTkMainThreadSema = CreateSema(&gTkMainThreadSemaParams);
 }
 
-void func_002D2000(void) {
+void TkInitThreads(void) {
     s32 i;
     s32 j;
 
     func_002D3C10();
 
-    D_0078A7AC = -1;
+    gTkVBlankHandlerId = -1;
 
-    for (i = 0; i < 1; i++) {
-        D_0078A760[i] = NULL;
+    for (i = 0; i < TK_BG_THREAD_COUNT; i++) {
+        gTkBGThreadCallbacks[i] = NULL;
     }
 
-    func_002D1B00();
+    TkInitPowerOffThread();
 
-    for (j = 0; j < 3; j++) {
+    for (j = 0; j < TK_VBLANK_THREAD_COUNT; j++) {
         struct ThreadParam* thread;
 
-        D_007886D0[j].initCount = 0;
-        D_007886D0[j].maxCount = 0x10000;
-        D_007886D0[j].option = j;
-        D_007886C0[j] = CreateSema(&D_007886D0[j]);
+        gTkVBlankThreadSemaParams[j].initCount = 0;
+        gTkVBlankThreadSemaParams[j].maxCount = 0x10000;
+        gTkVBlankThreadSemaParams[j].option = j;
+        gTkVBlankThreadSemas[j] = CreateSema(&gTkVBlankThreadSemaParams[j]);
 
-        thread = &D_00788630[j];
-        thread->stack = D_00785630[j];
+        thread = &gTkVBlankThreadParams[j];
+        thread->stack = gTkVBlankThreadStacks[j];
         thread->option = j;
-        thread->entry = func_002D1CF0;
-        thread->stackSize = sizeof(D_00785630[j]);
+        thread->entry = TkVBlankThread;
+        thread->stackSize = sizeof(gTkVBlankThreadStacks[j]);
         thread->gpReg = &D_005841F0;
         thread->initPriority = 31;
 
-        D_0078A7A0[j] = CreateThread(thread);
-        StartThread(D_0078A7A0[j], thread);
+        gTkVBlankThreadIds[j] = CreateThread(thread);
+        StartThread(gTkVBlankThreadIds[j], thread);
     }
 
-    func_002D1EA0();
-    func_002D1FC0();
+    TkInitBGThreads();
+    TkInitMainThreadSema();
     func_002D3C40();
-    func_002D1D60(TkVBlankHandler);
+    TkSetVBlankHandler(TkVBlankHandler);
 }
 
-void func_002D2188(void) {
+void TkShutdownThreads(void) {
     s32 i;
     s32 j;
 
     func_002D3C10();
 
-    for (i = 0; i < 3; i++) {
-        s32 threadId = func_002D1BA8(i);
+    for (i = 0; i < TK_VBLANK_THREAD_COUNT; i++) {
+        s32 threadId = TkGetVBlankThreadId(i);
         TerminateThread(threadId);
         DeleteThread(threadId);
-        DeleteSema(D_007886C0[i]);
+        DeleteSema(gTkVBlankThreadSemas[i]);
     }
 
-    DeleteSema(D_0078A780);
+    DeleteSema(gTkMainThreadSema);
 
-    for (j = 0; j < 1; j++) {
-        DeleteSema(D_0078A758[j]);
-        TerminateThread(D_0078A750[j]);
-        DeleteThread(D_0078A750[j]);
+    for (j = 0; j < TK_BG_THREAD_COUNT; j++) {
+        DeleteSema(gTkBGThreadSemas[j]);
+        TerminateThread(gTkBGThreadIds[j]);
+        DeleteThread(gTkBGThreadIds[j]);
     }
 
     func_002D3C40();
-    func_002D1D60(NULL);
+    TkSetVBlankHandler(NULL);
 }

@@ -47,10 +47,11 @@ s32 TkGetVBlankCount(void) { return gTkVBlankCount; }
 
 void func_002D3AD0(void) {
     gTkLatestGsStatus = DGET_GS_CSR();
-    func_002D1CA0();
+    TkSignalMainThreadIfWaiting();
     func_002D34F8();
 }
 
+// The alpha's TkInitThreads installs this as "SyncV Callback".
 s32 TkVBlankHandler(s32 unused) {
     s32 enabled;
     s32 i;
@@ -60,14 +61,14 @@ s32 TkVBlankHandler(s32 unused) {
     TkCountVBlank();
 
     if (enabled) {
-        if (func_002D1BA8(0) >= 0) {
-            func_002D1C48(0);
+        if (TkGetVBlankThreadId(0) >= 0) {
+            TkSignalVBlankThread(0);
         }
 
         if (!D_0078ABE0) {
-            for (i = 1; i < 3; i++) {
-                if (func_002D1BA8(i) >= 0) {
-                    func_002D1C48(i);
+            for (i = 1; i < TK_VBLANK_THREAD_COUNT; i++) {
+                if (TkGetVBlankThreadId(i) >= 0) {
+                    TkSignalVBlankThread(i);
                 }
             }
         }
@@ -85,8 +86,8 @@ s32 TkSetVBlankDispatchEnabled(s32 enabled) {
 
 void func_002D3BC0(s32 arg0, void (*callback)(void)) {
     TkSetVBlankDispatchEnabled(0);
-    func_002D1BA8(arg0);
-    func_002D1BD8(arg0, callback);
+    TkGetVBlankThreadId(arg0);
+    TkSetVBlankCallback(arg0, callback);
     TkSetVBlankDispatchEnabled(1);
 }
 
@@ -114,13 +115,13 @@ s32 TkWaitFrame(s32 minVBlanks) {
 
     // Sleep between checks until the counter reaches the minimum
     while ((count = gTkVBlankCount) < waitCount) {
-        WaitSema(func_002D1CE0());
+        WaitSema(TkGetMainThreadSema());
     }
 
     // Wait for a new VBlank after this sample
     targetCount = count;
     do {
-        WaitSema(func_002D1CE0());
+        WaitSema(TkGetMainThreadSema());
         count = gTkVBlankCount;
     } while (targetCount == count);
 

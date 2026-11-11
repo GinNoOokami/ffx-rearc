@@ -351,7 +351,7 @@ void func_00162D58(void) {
     }
 }
 
-void func_00162DC0(void) { func_002D1C70(func_00162D58); }
+void func_00162DC0(void) { TkSetBGThreadCallback(func_00162D58); }
 
 SaFile* SaFileGet(void) { return &sa_file; }
 
@@ -821,7 +821,7 @@ void ReadQEntryRead(SaFile* archive, ReadQEntry* entry, s32 index) {
                 }
                 D_0057C700 = entry;
                 D_0030DAB4 = 1;
-                func_002D1C60();
+                TkSignalBGThread();
                 while (D_0030DAB4 != 0) {
                     task_wait(1);
                 }

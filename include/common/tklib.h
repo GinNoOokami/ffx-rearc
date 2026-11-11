@@ -6,6 +6,9 @@
 #define TK_SYNC() __asm__ volatile("sync" ::: "memory")
 #define TK_SYNCP() __asm__ volatile("sync; sync.p" ::: "memory")
 
+#define TK_VBLANK_THREAD_COUNT 3
+#define TK_BG_THREAD_COUNT 1
+
 typedef void (*TkCallback)(void);
 
 typedef struct {
@@ -21,13 +24,17 @@ Unk00588A00* func_001244D0(void);
 void func_00125B40(void);
 
 // 2D19F8.c
-s32 func_002D1BA8(s32);
-/*?*/ void func_002D1BD8(s32, void (*callback)(void));
-/*?*/ void func_002D1C48(s32);
-void func_002D1C60(void);
-TkCallback func_002D1C70(TkCallback);
-/*?*/ void func_002D1CA0();
-s32 func_002D1CE0();
+void TkBusyWait(s32 iterations);
+s32 TkGetVBlankThreadId(s32 index);
+void TkSetVBlankCallback(s32 index, TkCallback callback);
+void TkSignalVBlankThread(s32 index);
+void TkSignalBGThread(void);
+TkCallback TkSetBGThreadCallback(TkCallback callback);
+void TkWaitBGThread(void);
+void TkSignalMainThreadIfWaiting(void);
+s32 TkGetMainThreadSema(void);
+void TkInitThreads(void);
+void TkShutdownThreads(void);
 
 // 2D3A08.c
 void func_002D3A08(void);
@@ -40,9 +47,6 @@ s32 TkVBlankHandler(s32);
 void func_002D3BC0(s32, void (*callback)(void));
 s32 func_002D3C10(void);
 s32 func_002D3C40(void);
-// TK frame wait: blocks until at least max(n, 1) VBlanks (INTC 2 handler TkVBlankHandler counts
-// them in gTkVBlankCount) have passed since the last call, then resets the count and runs the
-// per-frame TK updates.
 s32 TkWaitFrame(s32);
 s32 TkGetFrameGsStatus(void);
 s32 TkGetFrameVBlankCount(void);

@@ -360,7 +360,7 @@ void HostReadQServe(void) {
                         }
                         D_0030DAB4 = 1;
                         D_0057C700 = entry;
-                        func_002D1C60();
+                        TkSignalBGThread();
                         while (D_0030DAB4 != 0) {
                             task_wait(1);
                         }
