@@ -14,9 +14,12 @@ extern /*?*/ s32 D_005841F0;
 
 extern /*?*/ s32 D_007886C0[];
 extern /*?*/ s32 D_00788720;
+extern u8 D_00789720[1][0x1000];
+extern struct ThreadParam D_0078A720[1];
 extern s32 D_0078A750[];
 extern s32 D_0078A758[];
 extern TkCallback D_0078A760[]; // array of callbacks?
+extern struct SemaParam D_0078A768[1];
 extern s32 D_0078A780;
 extern struct SemaParam D_0078A788;
 extern s32 D_0078A7BC;
@@ -187,7 +190,29 @@ void func_002D1E38(struct ThreadParam* thread) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D1EA0);
+void func_002D1EA0(void) {
+    s32 i;
+
+    for (i = 0; i < 1; i++) {
+        struct ThreadParam* thread;
+
+        D_0078A768[i].initCount = 0;
+        D_0078A768[i].maxCount = 0x10000;
+        D_0078A768[i].option = i;
+        D_0078A758[i] = CreateSema(&D_0078A768[i]);
+
+        thread = &D_0078A720[i];
+        thread->stack = D_00789720[i];
+        thread->option = i;
+        thread->entry = func_002D1E38;
+        thread->stackSize = sizeof(D_00789720[i]);
+        thread->gpReg = &D_005841F0;
+        thread->initPriority = 0x21;
+        D_0078A750[i] = CreateThread(thread);
+
+        StartThread(D_0078A750[i], thread);
+    }
+}
 
 void func_002D1FC0(void) {
     D_0078A788.maxCount = 0x10000;
