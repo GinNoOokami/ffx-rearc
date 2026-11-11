@@ -14,6 +14,7 @@ extern /*?*/ s32 D_005841F0;
 
 extern /*?*/ s32 D_007886C0[];
 extern /*?*/ s32 D_00788720;
+extern s32 D_0078A750[];
 extern s32 D_0078A758[];
 extern TkCallback D_0078A760[]; // array of callbacks?
 extern s32 D_0078A780;
@@ -197,4 +198,27 @@ void func_002D1FC0(void) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D2000);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D19F8", func_002D2188);
+void func_002D2188(void) {
+    s32 i;
+    s32 j;
+
+    func_002D3C10();
+
+    for (i = 0; i < 3; i++) {
+        s32 threadId = func_002D1BA8(i);
+        TerminateThread(threadId);
+        DeleteThread(threadId);
+        DeleteSema(D_007886C0[i]);
+    }
+
+    DeleteSema(D_0078A780);
+
+    for (j = 0; j < 1; j++) {
+        DeleteSema(D_0078A758[j]);
+        TerminateThread(D_0078A750[j]);
+        DeleteThread(D_0078A750[j]);
+    }
+
+    func_002D3C40();
+    func_002D1D60(NULL);
+}
