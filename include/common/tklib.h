@@ -58,6 +58,10 @@ void func_002D3E80(void);
 s32 func_002D3E88(s32);
 void func_002D3EA0(void);
 
+// 2D5820.c
+
+/*?*/ void func_002D6068(/*?*/ s32); /* extern */
+
 // 2D8658.c
 void func_002D8E20(const char* ch, const char* str, u32 len);
 
