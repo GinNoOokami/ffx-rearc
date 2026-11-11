@@ -32,7 +32,7 @@ void func_002D9480(u32 mode) {
     printf(D_00576018, D_00567AB1);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D9430", func_002D94F8);
+s32 func_002D94F8(void) { return D_00567AB1; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D9430", func_002D9510);
 
