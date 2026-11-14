@@ -91,6 +91,6 @@ s32 func_002D93C0(void) { return D_00576029 && D_00565DF0; }
 
 s32 func_002D93E8(void) { return D_00576029; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D93F8);
+s32 func_002D93F8(void) { return D_00565DF0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D9408);
