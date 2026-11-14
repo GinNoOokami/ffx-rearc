@@ -2,6 +2,7 @@
 #include <stdio.h>
 
 #include "common.h"
+#include "common/tklib.h"
 
 void func_002D8E28(char* path, const char* format, s32 slot) {
     char buffer[0x400];
@@ -26,7 +27,14 @@ void func_002D8E98(char* path, const char* format) {
     path[len - 2] = '?';
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D8F00);
+// Parses the two-digit number at the end of a save name ("...FF090617" -> 17)
+s32 func_002D8F00(const char* path) {
+    const char* digits = path + strlen(path) - 2;
+    s32 tens = digits[0] - '0';
+    s32 ones = digits[1] - '0';
+
+    return ones + tens * 10;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D8F48);
 
