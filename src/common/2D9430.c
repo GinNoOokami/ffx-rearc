@@ -5,7 +5,7 @@
 
 extern volatile u8 D_00567AB0;
 extern volatile s8 D_00567AB1;
-extern volatile u8 D_00567AB3;
+extern volatile u8 D_00567AB3; // HDD off override?
 
 extern char D_00576018[]; // "TK:VideoMode:%d"
 

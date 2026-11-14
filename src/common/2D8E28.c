@@ -4,8 +4,8 @@
 #include "common.h"
 #include "common/tklib.h"
 
-extern s32 D_00565DE8;
-extern s32 D_00565DEC;
+extern s32 D_00565DE8; // loaded IOP modules: bit i = module table entry i (set by func_002D9028)
+extern s32 D_00565DEC; // HDD enabled (JP region only)
 
 void func_002D8E28(char* path, const char* format, s32 slot) {
     char buffer[0x400];
@@ -43,7 +43,21 @@ s32 func_002D8F48(void) { return D_00565DE8; }
 
 s32 func_002D8F58(void) { return D_00565DEC; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D8F68);
+// Sets the HDD-enable flag: JP region only, unless D_00567AB3 is set
+void func_002D8F68(void) {
+    s32 enabled = 1;
+
+    if (GetGameRegion() == GAME_REGION_JP) {
+        if (func_002D9510()) {
+            enabled = 0;
+        }
+    } else {
+        enabled = 0;
+    }
+
+    printf("HDD Enable:%d\n", enabled);
+    D_00565DEC = enabled;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D8FB8);
 
