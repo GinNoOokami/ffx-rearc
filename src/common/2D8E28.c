@@ -59,7 +59,28 @@ void func_002D8F68(void) {
     D_00565DEC = enabled;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D8FB8);
+// Copies a module argument string, turning each '\n' into '\0' (the NUL-separated list
+// sceSifLoadModule takes). Returns the list's size including the final '\0', 0 for no arguments
+s32 func_002D8FB8(char* dst, const char* src) {
+    s32 len;
+    u8 c;
+
+    if (src == NULL) {
+        *dst = '\0';
+        return 0;
+    }
+
+    len = strlen(src) + 1;
+    do {
+        u8 out;
+
+        c = *src++;
+        out = (c != '\n') ? c : '\0';
+        *dst++ = out;
+    } while (c != '\0');
+
+    return len;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D9028);
 
