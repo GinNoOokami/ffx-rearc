@@ -120,6 +120,8 @@ segments:
     - [0x475BF0, rodata, 575BF0]
     - [0x475C00, .rodata, common/2D5820]
     - [0x475D50, rodata, 575D50]
+    - [0x475F10, .rodata, common/2D8E28]
+    - [0x475F18, rodata, 575F18]
     - [0x478980, vutext, vutext]
     - [0x47C200, lit4, lit4]
 - name: zerofill

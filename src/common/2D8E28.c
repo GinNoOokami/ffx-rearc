@@ -1,6 +1,18 @@
+#include <string.h>
+#include <stdio.h>
+
 #include "common.h"
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D8E28);
+void func_002D8E28(s8* path, s8* name) {
+    char buffer[0x400];
+
+    sprintf(buffer, name);
+
+    strcpy(path, "/");
+    strcat(path, buffer);
+    strcat(path, "/");
+    strcat(path, buffer);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D8E98);
 
