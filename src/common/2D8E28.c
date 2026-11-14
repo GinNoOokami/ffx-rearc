@@ -4,6 +4,8 @@
 #include "common.h"
 #include "common/tklib.h"
 
+extern s32 D_00565DE8;
+
 void func_002D8E28(char* path, const char* format, s32 slot) {
     char buffer[0x400];
 
@@ -36,7 +38,7 @@ s32 func_002D8F00(const char* path) {
     return ones + tens * 10;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D8F48);
+s32 func_002D8F48(void) { return D_00565DE8; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D8F58);
 
