@@ -3,10 +3,10 @@
 
 #include "common.h"
 
-void func_002D8E28(s8* path, s8* name) {
+void func_002D8E28(char* path, const char* format, s32 slot) {
     char buffer[0x400];
 
-    sprintf(buffer, name);
+    sprintf(buffer, format, slot);
 
     strcpy(path, "/");
     strcat(path, buffer);
@@ -14,7 +14,17 @@ void func_002D8E28(s8* path, s8* name) {
     strcat(path, buffer);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D8E98);
+void func_002D8E98(char* path, const char* format) {
+    char buffer[0x400];
+    s32 len;
+
+    sprintf(buffer, format, 0);
+    strcpy(path, "/");
+    strcat(path, buffer);
+    len = strlen(path);
+    path[len - 1] = '?'; // sceMcGetDir wildcards over the slot digits
+    path[len - 2] = '?';
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D8F00);
 

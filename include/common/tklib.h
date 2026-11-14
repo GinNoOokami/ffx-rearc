@@ -66,7 +66,8 @@ void func_002D3EA0(void);
 void func_002D8E20(const char* ch, const char* str, u32 len);
 
 // 2D8E28.c
-
+void func_002D8E28(char* path, const char* format, s32 slot);
+void func_002D8E98(char* path, const char* format);
 s32 func_002D8F48(); // returns flags
 s32 func_002D93E8(void);
 s32 func_002D93F8(void); // isDevkit ?
