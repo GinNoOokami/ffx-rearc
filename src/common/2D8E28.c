@@ -6,7 +6,7 @@
 
 extern s32 D_00565DE8; // loaded IOP modules: bit i = module table entry i (set by func_002D9028)
 extern s32 D_00565DEC; // HDD enabled (JP region only)
-extern s8 D_00565DF0;       // debug mode (USB mouse, dev kit module); only settable in a dev build
+extern s8 D_00565DF0;  // debug mode (USB mouse, dev kit module); only settable in a dev build
 
 extern const s8 D_00576029; // dev build: load IOP modules from host0: instead of cdrom0:
 
@@ -89,7 +89,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D9028);
 
 s32 func_002D93C0(void) { return D_00576029 && D_00565DF0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D93E8);
+s32 func_002D93E8(void) { return D_00576029; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8E28", func_002D93F8);
 
