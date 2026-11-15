@@ -8,7 +8,7 @@ extern s32 D_0078B70C;
 
 void func_002D8658(s32 arg0) { D_0078B70C = arg0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8668);
+s32 func_002D8668(void) { return D_0078B70C; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8678);
 
