@@ -120,5 +120,6 @@ int sceDevctl(const char* devname, int cmd, void* arg, unsigned int arglen, void
 int sceSifLoadModule(const char* filename, int args, const char* argp); /* 0x2FF930, fno 0 */
 int sceSifRebootIop(const char* img);                                   /* 0x2FFE30 */
 int sceSifSyncIop(void);                                                /* 0x2FFDF8 */
+int sceFsReset(void);                                                   /* 0x2FC168 */
 
 #endif

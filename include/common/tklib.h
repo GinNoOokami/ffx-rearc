@@ -20,6 +20,8 @@ typedef struct {
 } Unk00588A00;
 
 // tklib.c
+
+s32 func_001244C0(void); // isFFXDemo?
 Unk00588A00* func_001244D0(void);
 void func_00125B40(void);
 

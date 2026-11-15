@@ -103,6 +103,15 @@ typedef struct {
 #define SCECdDVDV 0xFE        /* not PS/PS2: DVD video */
 #define SCECdIllgalMedia 0xFF /* not PS/PS2 (SDK spelling) */
 
+/* sceCdInit init_mode */
+#define SCECdINIT 0x00 /* disc check */
+#define SCECdINoD 0x01 /* no disc check */
+#define SCECdEXIT 0x05 /* shut CD/DVD down */
+
+/* sceCdMmode media */
+#define SCECdCD 1
+#define SCECdDVD 2
+
 int sceCdInit(int init_mode);                                     /* 0x2E10B0, 0x80000592 */
 int sceCdInitEeCB(int cb_prio, void* stack_addr, int stack_size); /* 0x2E0580 */
 int* sceCdCallback(void (*func)(int));                            /* 0x2E03C8 */
