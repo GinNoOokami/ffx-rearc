@@ -1,6 +1,12 @@
+#include <string.h>
+#include <stdio.h>
+#include <sdk/sifdev.h>
+
 #include "common.h"
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8658);
+extern s32 D_0078B70C;
+
+void func_002D8658(s32 arg0) { D_0078B70C = arg0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8668);
 
