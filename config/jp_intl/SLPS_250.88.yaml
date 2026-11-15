@@ -87,6 +87,7 @@ segments:
     - [0x1D8570, c, common/2D8570]
     - [0x1D8658, c, common/2D8658]
     - [0x1D8E28, c, common/2D8E28]
+    - [0x1D93C0, c, common/2D93C0]
     - [0x1D9430, c, common/2D9430]
     - [0x1D9538, asm, 2D9538]
     - [0x200180, data, data]
@@ -97,6 +98,9 @@ segments:
     - [0x226E20, data, 326E20]
     - [0x465B50, .data, common/2D8570]
     - [0x465C60, data, 565C60]
+    - [0x465CB0, .data, common/2D8E28]
+    - [0x465DF8, pad, 565DF8] # the library .data after it starts 16-aligned; subalign 8 can't express that
+    - [0x465E00, data, 565E00]
     - [0x4698E8, .rodata, main/mem2]
     - [0x469950, rodata, 569950]
     - [0x469C80, .rodata, common/tklib]
@@ -121,7 +125,7 @@ segments:
     - [0x475C00, .rodata, common/2D5820]
     - [0x475D50, rodata, 575D50]
     - [0x475F10, .rodata, common/2D8E28]
-    - [0x475F28, rodata, 575F28]
+    - [0x476018, rodata, 576018]
     - [0x478980, vutext, vutext]
     - [0x47C200, lit4, lit4]
 - name: zerofill

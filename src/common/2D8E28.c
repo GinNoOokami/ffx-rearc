@@ -6,7 +6,6 @@
 
 #include "common.h"
 #include "common/tklib.h"
-#include "lib/sasa.h"
 
 typedef struct {
     /* 0x00 */ s8 debugOnly;    // load only in debug mode (D_00565DF0)
@@ -20,23 +19,9 @@ typedef struct {
     /* 0x0C */ const char* args; // '\n'-separated, or NULL (see func_002D8FB8)
 } ModuleTableEntry;
 
-extern ModuleTableEntry D_00565CC8[12]; // module table (normal boot)
-extern ModuleTableEntry D_00565D88[6];  // module table (demo boot)
-extern s32 D_00565DE8;                  // loaded IOP modules: bit i = module table entry i (set by func_002D9028)
-extern s32 D_00565DEC;                  // HDD enabled (JP region only)
-extern s8 D_00565DF0;                   // debug mode (USB mouse, dev kit module); only settable in a dev build
-extern s8 D_00565DF1;                   // reboot the IOP with IOPRP234.IMG
-extern s8 D_00565DF2;
-extern s8 D_00565DF3;
-extern s8 D_00565DF5; // sceCdMmode media: 0 = DVD (2), else CD (1)
+extern s32 D_00565DE8;
+extern s32 D_00565DEC;
 
-extern char D_00575F98[];   // "cdrom0:\\FFXDEMO\\"
-extern char D_00575FB0[];   // "cdrom0:\\"
-extern char D_00575FC0[];   // "%s%s"
-extern char D_00575FC8[];   // "IOPRP234.IMG;1"
-extern char D_00575FD8[];   // "host0:%s.irx"
-extern char D_00575FE8[];   // "host0:/ffx/proj/prog/irx/%s.irx"
-extern char D_00576008[];   // "%s%s.irx;1"
 extern const s8 D_00576029; // dev build: load IOP modules from host0: instead of cdrom0:
 
 // 0x02031978: dev kit RAM (past the 32 MB of retail RAM)
@@ -119,6 +104,35 @@ s32 func_002D8FB8(char* dst, const char* src) {
     return len;
 }
 
+char D_00565CB0[] = "-o\n1";
+char D_00565CB8[] = "-m\n1\n-o\n1\n-n\n8";
+
+ModuleTableEntry D_00565CC8[12] = {
+    // module table (normal boot)
+    {1, 0, 0, 0, 0, -1, {}, "usbd", NULL},      {1, 0, 0, 0, 0, -1, {}, "sg_mouse", NULL},
+    {0, 0, 0, 0, 0, -1, {}, "sio2man", NULL},   {0, 0, 0, 0, 0, -1, {}, "padman", NULL},
+    {0, 0, 0, 0, 0, -1, {}, "mcman", NULL},     {0, 0, 0, 0, 0, -1, {}, "mcserv", NULL},
+    {0, 1, 1, 0, 1, 3, {}, "dev9", NULL},       {0, 1, 1, 0, 1, 3, {}, "atad", NULL},
+    {0, 1, 1, 0, 2, -1, {}, "hdd", D_00565CB0}, {0, 1, 1, 0, 2, -1, {}, "pfs", D_00565CB8},
+    {0, 0, 0, 0, 0, -1, {}, "libsd", NULL},     {0, 0, 1, 1, 0, -1, {}, "iopsound", NULL},
+};
+
+ModuleTableEntry D_00565D88[6] = {
+    // module table (demo boot)
+    {1, 0, 0, 0, 0, -1, {}, "usbd", NULL},    {1, 0, 0, 0, 0, -1, {}, "sg_mouse", NULL},
+    {0, 0, 0, 0, 0, -1, {}, "sio2man", NULL}, {0, 0, 0, 0, 0, -1, {}, "padman", NULL},
+    {0, 0, 0, 0, 0, -1, {}, "libsd", NULL},   {0, 0, 1, 1, 0, -1, {}, "iopsound", NULL},
+};
+
+s32 D_00565DE8 = 0; // loaded IOP modules: bit i = module table entry i (set by func_002D9028)
+s32 D_00565DEC = 0; // HDD enabled (JP region only)
+s8 D_00565DF0 = 0;  // debug mode (USB mouse, dev kit module); only settable in a dev build
+s8 D_00565DF1 = 1;  // reboot the IOP with IOPRP234.IMG
+s8 D_00565DF2 = 0;
+s8 D_00565DF3 = 0;
+s8 D_00565DF4 = 0;
+s8 D_00565DF5 = 0; // sceCdMmode media: 0 = DVD (2), else CD (1)
+
 // Boots the IOP side: optionally reboots it with the disc's IOPRP image, then loads the IOP modules
 // from the module table (disc, or host0: in a dev build) and records which ones loaded.
 void func_002D9028(void) {
@@ -138,9 +152,9 @@ void func_002D9028(void) {
 
     func_002D8F68();
     if (func_001244C0()) {
-        dir = D_00575F98;
+        dir = "cdrom0:\\FFXDEMO\\";
     } else {
-        dir = D_00575FB0;
+        dir = "cdrom0:\\";
     }
 
     if (func_002D8F58()) {
@@ -153,7 +167,7 @@ void func_002D9028(void) {
 
     sceSifInitRpc(0);
     sceCdInit(SCECdINIT);
-    sprintf(file, D_00575FC0, dir, D_00575FC8);
+    sprintf(file, "%s%s", dir, "IOPRP234.IMG;1");
 
     if (D_00576029 == 0) {
         if (D_00565DF1 != 0) {
@@ -190,15 +204,15 @@ void func_002D9028(void) {
         if ((D_00565DF0 != 0 || entry->debugOnly == 0) && (entry->hddLevel <= 0 || hddEnabled != 0)) {
             if ((entry->hostOverride != 0 && D_00565DF3 != 0) || D_00576029 != 0) {
                 if (entry->hostRoot != 0 && D_00565DF2 != 0) {
-                    sprintf(file, D_00575FD8, entry->name);
+                    sprintf(file, "host0:%s.irx", entry->name);
                 } else {
-                    sprintf(file, D_00575FE8, entry->name);
+                    sprintf(file, "host0:/ffx/proj/prog/irx/%s.irx", entry->name);
                 }
             } else {
                 char* p;
 
                 // Disc file names are upper case (ISO 9660); the table's are lower case.
-                sprintf(file, D_00576008, dir, entry->name);
+                sprintf(file, "%s%s.irx;1", dir, entry->name);
                 for (p = file + strlen(dir); *p != '\0'; p++) {
                     if ('a' <= *p && *p <= 'z') {
                         *p -= 'a' - 'A';
@@ -252,21 +266,5 @@ void func_002D9028(void) {
 
     if (D_00565DF0 != 0) {
         func_2031978();
-    }
-}
-
-s32 func_002D93C0(void) { return D_00576029 && D_00565DF0; }
-
-s32 func_002D93E8(void) { return D_00576029; }
-
-s32 func_002D93F8(void) { return D_00565DF0; }
-
-// Sets debug mode (non-zero → 1). Only takes effect in a dev build
-void func_002D9408(s32 enabled) {
-    if (D_00576029) {
-        if (enabled != 0) {
-            enabled = 1;
-        }
-        D_00565DF0 = enabled;
     }
 }
