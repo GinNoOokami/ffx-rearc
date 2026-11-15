@@ -5,12 +5,13 @@
 #include "common.h"
 
 extern s32 D_0078B70C;
+extern /*?*/ s32 D_0078B710[];
 
 void func_002D8658(s32 arg0) { D_0078B70C = arg0; }
 
 s32 func_002D8668(void) { return D_0078B70C; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8678);
+void func_002D8678(s32 index, s32 value) { D_0078B710[index] = value; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8690);
 
