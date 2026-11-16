@@ -3,8 +3,20 @@
 #include "common.h"
 #include "common/tklib.h"
 
+typedef struct {
+    u8 unk0[0x20];
+} Unk0078A7C8Entry;
+
+typedef struct {
+    /* 0x00 */ Unk0078A7C8Entry entries[4];
+    /* 0x80 */ u8 unk80[0x9C - 0x80];
+    /* 0x9C */ u8 index;
+    /* 0x9D */ u8 unk[0xC0 - 0x9D];
+} Unk0078A7C8;
+
 extern s8 D_00561B10[];
 
+extern Unk0078A7C8 D_0078A7C8[2][1];
 extern u8 D_0078ABC0[2][1][16];
 
 void TkSetControlerBindList(s32 port, s32 slot, s32 index, u8 button) { D_0078ABC0[port][slot][index] = button; }
@@ -62,7 +74,11 @@ s32 TkGetControlerBind(s32 port, s32 slot, u16 bindMask) {
     return buttonMask;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D23C0);
+Unk0078A7C8Entry* func_002D23C0(s32 port, s32 slot, s32 n) {
+    Unk0078A7C8* ptr = &D_0078A7C8[port][slot];
+    s32 index = (ptr->index + n) & 3;
+    return &ptr->entries[index];
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D23F8);
 
