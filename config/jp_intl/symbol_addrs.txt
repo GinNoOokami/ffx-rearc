@@ -218,6 +218,8 @@ ffx_langmode = 0x00567AB0; // size:0x1 original name, from the Switch port's exp
 ffx_videomode = 0x00567AB1; // size:0x1 original name, from the Switch port's exported symbol
 TkTGSFlag = 0x00567AB2; // size:0x1 original name, from the Switch port's exported symbol
 ffx_asiaflag = 0x00567AB3; // size:0x1 original name, from the Switch port's exported symbol
+// ee-gcc writes jump tables with .align 4 (16 bytes); splat would give .align 3
+jtbl_00575BD0 = 0x00575BD0; // type:jtbl align:0x10
 ffx_pcmode = 0x00576029; // size:0x1 original name, from the Switch port's exported symbol
 module_size_tbl = 0x0057C704; // size:0x4
 cur_save_area = 0x0057C718; // size:0x4
@@ -10762,7 +10764,7 @@ TkInitAllSyncVCallback = 0x002D2000; // type:func original name, from the Switch
 TkRemoveAllSyncVCallback = 0x002D2188; // type:func original name, from the Switch port's exported symbol
 TkSetControlerBindList = 0x002D2258; // type:func original name, from the Switch port's exported symbol
 func_002D2280 = 0x002D2280; // type:func
-func_002D22D0 = 0x002D22D0; // type:func
+TkGetControlerBindAnalogIndex = 0x002D22D0; // type:func original name, from the Switch port's exported symbol
 func_002D2358 = 0x002D2358; // type:func
 func_002D23C0 = 0x002D23C0; // type:func
 func_002D23F8 = 0x002D23F8; // type:func

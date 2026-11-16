@@ -40,6 +40,9 @@ s32 TkGetMainSemaphoreID(void);
 void TkInitAllSyncVCallback(void);
 void TkRemoveAllSyncVCallback(void);
 
+// 2D2258.c
+s32 TkGetControlerBindAnalogIndex(s32 port, s32 slot, s32 code);
+
 // 2D3A08.c
 void TkClearSoundSyncVFlag(void);
 void TkSetSoundSyncVFlag(void);

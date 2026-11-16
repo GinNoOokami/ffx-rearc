@@ -1,23 +1,52 @@
-#include "common.h"
+#include <stdio.h>
 
-extern u8 D_00561B10[16];
+#include "common.h"
+#include "common/tklib.h"
+
+extern s8 D_00561B10[];
 
 extern u8 D_0078ABC0[2][1][16];
 
 void TkSetControlerBindList(s32 port, s32 slot, s32 index, u8 button) { D_0078ABC0[port][slot][index] = button; }
 
-s32 func_002D2280(s32 port, s32 slot, s32 index) {
+static s32 func_002D2280(s32 port, s32 slot, s32 code) {
     s32 i;
+    u8 target = D_00561B10[code];
 
     for (i = 0; i < 16; i++) {
-        if (D_0078ABC0[port][slot][i] == D_00561B10[index]) {
+        if (D_0078ABC0[port][slot][i] == target) {
             return i;
         }
     }
     return -1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D22D0);
+s32 TkGetControlerBindAnalogIndex(s32 port, s32 slot, s32 code) {
+    s32 index;
+    s32 i;
+    s8* ptr;
+
+    if (code < 4) {
+        return code;
+    }
+
+    if (code >= 12) {
+        return code;
+    }
+
+    code -= 4;
+    index = func_002D2280(port, slot, code);
+    if (index < 0) {
+        printf("FFX pad:Illigal Contoroler Code(1):%d\n", code);
+        return 0;
+    }
+
+    for (i = 0, ptr = D_00561B10;; i++) {
+        if (index == *ptr++) {
+            return i + 4;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2358);
 
