@@ -66,7 +66,12 @@ s32 TkMcSetFileInfo(const char* name, const char* info, u32 valid) {
     return sceMcSetFileInfo(D_0078B704, 0, name, info, valid);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8848);
+s32 TkMcSeek(s32 fd, s32 offset, s32 mode) {
+    if (func_001244C0()) {
+        return 0;
+    }
+    return sceMcSeek(fd, offset, mode);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D88A0);
 
