@@ -11,7 +11,8 @@ typedef struct {
     /* 0x00 */ Unk0078A7C8Entry entries[4];
     /* 0x80 */ u8 unk80[0x9C - 0x80];
     /* 0x9C */ u8 index;
-    /* 0x9D */ u8 unk[0xC0 - 0x9D];
+    /* 0x9D */ u8 actuatorMode;
+    /* 0x9E */ u8 unk9E[0xC0 - 0x9E];
 } Unk0078A7C8;
 
 extern s8 D_00561B10[];
@@ -80,7 +81,10 @@ Unk0078A7C8Entry* func_002D23C0(s32 port, s32 slot, s32 n) {
     return &ptr->entries[index];
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D23F8);
+void TkSetControlerActuatorMode(s32 port, s32 slot, u8 mode) {
+    Unk0078A7C8* ptr = &D_0078A7C8[port][slot];
+    ptr->actuatorMode = mode;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2420);
 
