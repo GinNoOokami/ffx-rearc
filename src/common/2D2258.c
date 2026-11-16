@@ -5,15 +5,33 @@
 
 typedef struct {
     u8 unk0[0x20];
-} Unk0078A7C8Entry;
+} Unk0078A7C8Entry; // size:0x20
 
 typedef struct {
     /* 0x00 */ Unk0078A7C8Entry entries[4];
-    /* 0x80 */ u8 unk80[0x9C - 0x80];
+    /* 0x80 */ u8 unk80;
+    /* 0x81 */ u8 unk81;
+    /* 0x82 */ u8 unk82;
+    /* 0x83 */ s8 unk83;
+    /* 0x84 */ u8 unk84;
+    /* 0x85 */ u8 unk85[0x94 - 0x85];
+    /* 0x94 */ s16 unk94;
+    /* 0x96 */ s16 unk96;
+    /* 0x98 */ u16 unk98;
+    /* 0x9A */ u16 unk9A;
     /* 0x9C */ u8 index;
     /* 0x9D */ u8 actuatorMode;
-    /* 0x9E */ u8 unk9E[0xC0 - 0x9E];
-} Unk0078A7C8;
+    /* 0x9E */ u8 unk9E;
+    /* 0x9F */ u8 unk9F;
+    /* 0xA0 */ u8 unkA0[0xA6 - 0xA0];
+    /* 0xA6 */ s16 unkA6;
+    /* 0xA8 */ u8 unkA8[0xB6 - 0xA8];
+    /* 0xB6 */ u8 unkB6;
+    /* 0xB7 */ u8 unkB7;
+    /* 0xB8 */ u8 unkB8[0xBE - 0xB8];
+    /* 0xBE */ s8 unkBE;
+    /* 0xBF */ s8 unkBF;
+} Unk0078A7C8; // size:0xC0
 
 extern s8 D_00561B10[];
 
@@ -86,7 +104,20 @@ void TkSetControlerActuatorMode(s32 port, s32 slot, u8 mode) { GetUnk0078A7C8(po
 
 u8 TkGetControlerActuatorMode(s32 port, s32 slot) { return GetUnk0078A7C8(port, slot)->actuatorMode; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2448);
+s32 TkGetControlerActuatorNumber(s32 port, s32 slot) {
+    Unk0078A7C8* ptr = GetUnk0078A7C8(port, slot);
+    s32 count = 0;
+
+    if (ptr->unk9F == 5) {
+        if (ptr->unkB6 != 8) {
+            count++;
+        }
+        if (ptr->unkB7 != 8) {
+            count++;
+        }
+    }
+    return count;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2498);
 
