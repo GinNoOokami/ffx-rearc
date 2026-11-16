@@ -75,18 +75,16 @@ s32 TkGetControlerBind(s32 port, s32 slot, u16 bindMask) {
     return buttonMask;
 }
 
+static inline Unk0078A7C8* GetUnk0078A7C8(s32 port, s32 slot) { return &D_0078A7C8[port][slot]; }
+
 Unk0078A7C8Entry* func_002D23C0(s32 port, s32 slot, s32 n) {
-    Unk0078A7C8* ptr = &D_0078A7C8[port][slot];
-    s32 index = (ptr->index + n) & 3;
-    return &ptr->entries[index];
+    s32 index = (GetUnk0078A7C8(port, slot)->index + n) & 3;
+    return &GetUnk0078A7C8(port, slot)->entries[index];
 }
 
-void TkSetControlerActuatorMode(s32 port, s32 slot, u8 mode) {
-    Unk0078A7C8* ptr = &D_0078A7C8[port][slot];
-    ptr->actuatorMode = mode;
-}
+void TkSetControlerActuatorMode(s32 port, s32 slot, u8 mode) { GetUnk0078A7C8(port, slot)->actuatorMode = mode; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2420);
+u8 TkGetControlerActuatorMode(s32 port, s32 slot) { return GetUnk0078A7C8(port, slot)->actuatorMode; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2448);
 
