@@ -177,7 +177,23 @@ s32 TkMcGetInfo(s32 port, s32* type, s32* free, s32* format) {
     return sceMcGetInfo(port, 0, type, free, format);
 }
 
+extern s32 D_0078B700;
+
+// Not matching yet: with NON_MATCHING the C below is 19 words off. cse reuses the first load's
+// address register for &D_0078B700 and keeps it in s1 across the TkGetTGS call; the target
+// rebuilds the address with lui/addiu after the call. Passing a different symbol at the same
+// address as the second argument matches, so the original names this variable twice somehow.
+#ifndef NON_MATCHING
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8D50);
+#else
+void func_002D8D50(void) {
+    D_0078B708 = D_0078B700;
+    if (TkGetTGS()) {
+        return;
+    }
+    TkMcGetInfo(D_0078B700, &D_0078B700, NULL, NULL);
+}
+#endif
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8DA8);
 
