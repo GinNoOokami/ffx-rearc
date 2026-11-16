@@ -103,7 +103,13 @@ s32 TkMcOpen(const char* name, s32 mode) {
     return sceMcOpen(D_0078B704, 0, name, mode);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8A20);
+s32 TkMcMkdir(const char* name) {
+    D_0078B708 = D_0078B704;
+    if (TkGetTGS()) {
+        return 0;
+    }
+    return sceMcMkdir(D_0078B704, 0, name);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8A78);
 
