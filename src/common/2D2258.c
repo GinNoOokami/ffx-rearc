@@ -1,6 +1,8 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2258);
+extern u8 D_0078ABC0[2][1][16];
+
+void TkSetControlerBindList(s32 port, s32 slot, s32 index, u8 button) { D_0078ABC0[port][slot][index] = button; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2280);
 
