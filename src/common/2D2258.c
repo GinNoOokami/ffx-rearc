@@ -1,10 +1,21 @@
 #include "common.h"
 
+extern u8 D_00561B10[16];
+
 extern u8 D_0078ABC0[2][1][16];
 
 void TkSetControlerBindList(s32 port, s32 slot, s32 index, u8 button) { D_0078ABC0[port][slot][index] = button; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2280);
+s32 func_002D2280(s32 port, s32 slot, s32 index) {
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        if (D_0078ABC0[port][slot][i] == D_00561B10[index]) {
+            return i;
+        }
+    }
+    return -1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D22D0);
 
