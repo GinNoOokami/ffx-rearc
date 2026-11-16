@@ -6,6 +6,8 @@
 #include "common.h"
 #include "common/tklib.h"
 
+extern char D_00575F00[]; // "TkInitMc Done.\n"
+
 extern s32 D_0078B704; // gTkMcExecPort
 extern s32 D_0078B708; // port of the last issued command, no Switch name
 extern s32 D_0078B70C;
@@ -201,7 +203,14 @@ void func_002D8DA8(void) {
     TkMcSetDebugLock(0);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8DD0);
+void TkInitMc(void) {
+    if (TkGetTGS()) {
+        return;
+    }
+    sceMcInit();
+    func_002D8DA8();
+    printf(D_00575F00);
+}
 
 void func_002D8E18(void) {}
 
