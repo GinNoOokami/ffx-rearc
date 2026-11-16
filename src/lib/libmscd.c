@@ -117,7 +117,7 @@ extern char dbg_filter[];
 
 s32 ModuleSizeTblNoGet(void) {
     if (func_001BD228() == 0) {
-        switch (GetGameRegion()) {
+        switch (FFXGetLang()) {
         case GAME_REGION_DE:
             return ModuleSizeTblNoGetDe();
         case GAME_REGION_FR:
@@ -140,7 +140,7 @@ s32 ModuleSizeTblNoGet(void) {
 
 s32 SizeTblNoGet(void) {
     if (func_001BD228() == 0) {
-        switch (GetGameRegion()) {
+        switch (FFXGetLang()) {
         case GAME_REGION_DE:
             return SizeTblNoGetDe();
         case GAME_REGION_FR:
@@ -163,7 +163,7 @@ s32 SizeTblNoGet(void) {
 
 s32 func_00162778(void) {
     if (func_001BD228() == 0) {
-        switch (GetGameRegion()) {
+        switch (FFXGetLang()) {
         case GAME_REGION_DE:
             return func_00171E38();
         case GAME_REGION_FR:
@@ -186,7 +186,7 @@ s32 func_00162778(void) {
 
 s32 FileTblLsnGet(void) {
     if (func_001BD228() == 0) {
-        switch (GetGameRegion()) {
+        switch (FFXGetLang()) {
         case GAME_REGION_DE:
             return FileTblLsnGetDe();
         case GAME_REGION_FR:
@@ -209,7 +209,7 @@ s32 FileTblLsnGet(void) {
 
 s32 GroupTblLsnGet(void) {
     if (func_001BD228() == 0) {
-        switch (GetGameRegion()) {
+        switch (FFXGetLang()) {
         case GAME_REGION_DE:
             return GroupTblLsnGetDe();
         case GAME_REGION_FR:
@@ -232,7 +232,7 @@ s32 GroupTblLsnGet(void) {
 
 s32 FileTblSizeGet(void) {
     if (func_001BD228() == 0) {
-        switch (GetGameRegion()) {
+        switch (FFXGetLang()) {
         case GAME_REGION_DE:
             return FileTblSizeGetDe();
         case GAME_REGION_FR:
@@ -255,7 +255,7 @@ s32 FileTblSizeGet(void) {
 
 s32 func_00162A78(void) {
     if (func_001BD228() == 0) {
-        switch (GetGameRegion()) {
+        switch (FFXGetLang()) {
         case GAME_REGION_DE:
             return func_00171E58();
         case GAME_REGION_FR:
@@ -278,7 +278,7 @@ s32 func_00162A78(void) {
 
 s32 GroupTblSizeGet(void) {
     if (func_001BD228() == 0) {
-        switch (GetGameRegion()) {
+        switch (FFXGetLang()) {
         case GAME_REGION_DE:
             return GroupTblSizeGetDe();
         case GAME_REGION_FR:
@@ -301,7 +301,7 @@ s32 GroupTblSizeGet(void) {
 
 s32 func_00162BF8(void) {
     if (func_001BD228() == 0) {
-        switch (GetGameRegion()) {
+        switch (FFXGetLang()) {
         case GAME_REGION_DE:
             return func_00171E68();
         case GAME_REGION_FR:
@@ -351,7 +351,7 @@ void func_00162D58(void) {
     }
 }
 
-void func_00162DC0(void) { TkSetBGThreadCallback(func_00162D58); }
+void func_00162DC0(void) { TkRegistBGThreadFunc(func_00162D58); }
 
 SaFile* SaFileGet(void) { return &sa_file; }
 
@@ -582,14 +582,14 @@ s32 CdReadRetry(s32 lsn, s32 size, void* buffer, sceCdRMode* mode, s32 group) {
     sectors = size / 2048;
     found = func_00165F30(group);
 
-    if (D_00565DF4 != 0 && found != 0) {
+    if (ffx_hddmode != 0 && found != 0) {
         func_0015B330();
         func_00166650(lsn, buffer, sectors * 2048, group);
         if (func_00165EB8() == 0) {
             return 1;
         }
 
-        D_00565DF4 = 0;
+        ffx_hddmode = 0;
         func_00125B40();
     }
 
@@ -754,7 +754,7 @@ void ReadQEntryRead(SaFile* archive, ReadQEntry* entry, s32 index) {
         sprintf(D_00595AF0, D_0056B768, exFile->name);
         func_00166798(D_00595AF0, entry->buffer, exFile->size, exFile->offset);
         if (func_00165EB8() != 0) {
-            D_00565DF4 = 0;
+            ffx_hddmode = 0;
             func_00125B40();
             exFile = NULL;
         }
@@ -821,7 +821,7 @@ void ReadQEntryRead(SaFile* archive, ReadQEntry* entry, s32 index) {
                 }
                 D_0057C700 = entry;
                 D_0030DAB4 = 1;
-                TkSignalBGThread();
+                TkSignalSemaBGThread();
                 while (D_0030DAB4 != 0) {
                     task_wait(1);
                 }
@@ -851,7 +851,7 @@ void ReadQEntrySeek(SaFile* archive, ReadQEntry* entry, s32 index) {
     s32 retry;
     s32 i;
 
-    if (D_00565DF4 == 0) {
+    if (ffx_hddmode == 0) {
         archive->busy_index = index;
 
         count = 0;
@@ -1022,7 +1022,7 @@ s32 ReadQFileAdd(s32 id, void* buffer, void* callback, ReadQEntry* arg3) {
 
     switch (sa_file.mode) {
     case 0:
-        if (D_00565DF4 == 0) {
+        if (ffx_hddmode == 0) {
             entry->disc_size = entry->size = HostFileSizeGet(id);
         } else {
             entry->size = FileSizeGet(id);
@@ -1030,9 +1030,9 @@ s32 ReadQFileAdd(s32 id, void* buffer, void* callback, ReadQEntry* arg3) {
 
         entry->lsn = 0;
 
-        if (D_00565DF4 == 0) {
+        if (ffx_hddmode == 0) {
             str = HostFileNameGet(id);
-            TkWaitFrame(2);
+            TkSyncV(2);
         } else {
             entry->lsn = FileLsnGet(id);
             entry->disc_size = FileDiscSizeGet(id);
@@ -1112,17 +1112,17 @@ s32 ReadQFilePartAdd(s32 id, void* buffer, s32 arg2, u32 size, void* callback, R
 
     switch (sa_file.mode) {
     case 0:
-        if (D_00565DF4 == 0) {
+        if (ffx_hddmode == 0) {
             entry->size = size;
             entry->disc_size = size;
         } else {
             entry->size = size;
         }
 
-        if (D_00565DF4 == 0) {
+        if (ffx_hddmode == 0) {
             entry->lsn = arg2 / 2048;
             str = HostFileNameGet(id);
-            TkWaitFrame(2);
+            TkSyncV(2);
         } else {
             entry->lsn = FileLsnGet(id) + arg2 / 2048;
             entry->disc_size = size;
@@ -1229,7 +1229,7 @@ void ReadQWait(void) {
 
     // Waits until no queue entry is active: the task step and frame wait sit in the for's
     // increment, so they run only between searches (the target jumps straight to the first search)
-    for (;; read_task_buff->run(), TkWaitFrame(0)) {
+    for (;; read_task_buff->run(), TkSyncV(0)) {
         for (i = 0; i < READ_Q_CNT; i++) {
             if (read_q[i].active != 0) {
                 if (func_002D6478() != 0) {
@@ -1342,16 +1342,16 @@ void SaFileReadInit(s32 mode) {
     } else {
         if (D_0030DAC4 != 0) {
             while (sceCdSync(1) != 0) {
-                TkWaitFrame(0);
+                TkSyncV(0);
             }
 
             while (sceCdStandby() == 0) {
-                TkWaitFrame(0);
+                TkSyncV(0);
             }
         }
 
         while (sceCdSync(1) != 0) {
-            TkWaitFrame(0);
+            TkSyncV(0);
         }
 
         switch (sceCdGetDiskType()) {
@@ -1444,12 +1444,12 @@ void SaFileReadInit(s32 mode) {
 
             while (CdReadStart(lsn, size, sa_file.file_tbl, &read_mode) == 0) {
                 do {
-                    TkWaitFrame(0);
+                    TkSyncV(0);
                 } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
             }
 
             while (CdReadPoll() != 0) {
-                TkWaitFrame(0);
+                TkSyncV(0);
             }
 
             if (demo_desc.group_tbl_lsn == 0) {
@@ -1466,12 +1466,12 @@ void SaFileReadInit(s32 mode) {
 
             while (CdReadStart(lsn, size, sa_file.group_tbl, &read_mode) == 0) {
                 do {
-                    TkWaitFrame(0);
+                    TkSyncV(0);
                 } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
             }
 
             while (CdReadPoll() != 0) {
-                TkWaitFrame(0);
+                TkSyncV(0);
             }
 
             // Rebase so that group 1, file 0 lands on the LSN DemoDescSet found (if any).
@@ -1489,12 +1489,12 @@ void SaFileReadInit(s32 mode) {
 
             while (CdReadStart(TblLsnGet(SizeTblNoGet()), size, size_tbl, &read_mode) == 0) {
                 do {
-                    TkWaitFrame(0);
+                    TkSyncV(0);
                 } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
             }
 
             while (CdReadPoll() != 0) {
-                TkWaitFrame(0);
+                TkSyncV(0);
             }
 
             size = FileSizeGet(ModuleSizeTblNoGet());
@@ -1504,12 +1504,12 @@ void SaFileReadInit(s32 mode) {
 
             while (CdReadStart(TblLsnGet(ModuleSizeTblNoGet()), size, module_size_tbl, &read_mode) == 0) {
                 do {
-                    TkWaitFrame(0);
+                    TkSyncV(0);
                 } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
             }
 
             while (CdReadPoll() != 0) {
-                TkWaitFrame(0);
+                TkSyncV(0);
             }
             FlushCache(0);
             break;
@@ -1711,7 +1711,7 @@ void DebugVprintf(const char* fmt, va_list ap) {
     line[sizeof(dbg_line_buff[0]) - 1] = '\0';
     dbg_line_index = (dbg_line_index + 1) & (DBG_LINE_COUNT - 1);
 
-    if (func_002D93E8() == 1) {
+    if (FFXIsPC() == 1) {
         if (dbg_filter[0] == '\0') {
             func_001715A0(text);
         } else {
@@ -1757,7 +1757,7 @@ void DebugVprintf(const char* fmt, va_list ap) {
         }
         break;
     case DBG_OUT_STREAM_FILE:
-        if (func_002D93E8() == 1) {
+        if (FFXIsPC() == 1) {
             len = strlen(line);
             if (len != 0) {
                 DebugLogAppend(line, len);
@@ -1816,7 +1816,7 @@ void DebugLogFlush(void) {
     s32 len;
     s32 i;
 
-    if (func_002D93E8() != 1 || dbg_pending == 0) {
+    if (FFXIsPC() != 1 || dbg_pending == 0) {
         return;
     }
 
@@ -1916,18 +1916,18 @@ void DemoDescSet(const char** arg0) {
     sceCdlFILE fp;
     if (arg0 != NULL) {
         while (sceCdSearchFile(&fp, arg0[0]) == 0) {
-            TkWaitFrame(1);
+            TkSyncV(1);
         }
         lsn_base = fp.lsn;
 
         while (sceCdSearchFile(&fp, arg0[1]) == 0) {
-            TkWaitFrame(1);
+            TkSyncV(1);
         }
         demo_desc.file_tbl_lsn = fp.lsn;
         demo_desc.file_tbl_size = fp.size;
 
         while (sceCdSearchFile(&fp, arg0[2]) == 0) {
-            TkWaitFrame(1);
+            TkSyncV(1);
         }
         demo_desc.group_tbl_lsn = fp.lsn;
         demo_desc.group_tbl_size = fp.size;

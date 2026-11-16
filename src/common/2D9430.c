@@ -3,25 +3,25 @@
 #include "common.h"
 #include "common/tklib.h"
 
-extern volatile u8 D_00567AB0;
-extern volatile s8 D_00567AB1;
-extern volatile u8 D_00567AB3; // HDD off override?
+extern volatile u8 ffx_langmode;
+extern volatile s8 ffx_videomode;
+extern volatile u8 ffx_asiaflag;
 
 extern char D_00576018[]; // "TK:VideoMode:%d"
 
-void func_002D9430(GameRegion region) { D_00567AB0 = region; }
+void TkSetLang(GameRegion region) { ffx_langmode = region; }
 
-s8 func_002D9440(void) { return D_00567AB0; }
+s8 TkGetLang(void) { return ffx_langmode; }
 
-void func_002D9458(GameRegion region) { func_002D9430(region); }
+void FFXSetLang(GameRegion region) { TkSetLang(region); }
 
-GameRegion GetGameRegion(void) { return func_002D9440(); }
+GameRegion FFXGetLang(void) { return TkGetLang(); }
 
-void func_002D9480(u32 mode) {
+void FFXSetVideoMode(u32 mode) {
     s32 isValid = mode < 2;
     mode = isValid ? mode : 0;
 
-    D_00567AB1 = mode;
+    ffx_videomode = mode;
     switch (mode) {
     case 0:
         func_002D6068(0);
@@ -30,13 +30,15 @@ void func_002D9480(u32 mode) {
         func_002D6068(1);
         break;
     }
-    printf(D_00576018, D_00567AB1);
+    printf(D_00576018, ffx_videomode);
 }
 
-s32 func_002D94F8(void) { return D_00567AB1; }
+s32 FFXGetVideoMode(void) { return ffx_videomode; }
 
-s32 func_002D9510(void) { return D_00567AB3; }
+s32 FFXGetAsiaMode(void) { return ffx_asiaflag; }
 
-void func_002D9520(s32 arg0) { D_00567AB3 = arg0; }
+void FFXSetAsiaMode(s32 arg0) { ffx_asiaflag = arg0; }
 
+// Switch TkGetEventMode (8 bytes, also just `return 1`)? It sits elsewhere in the Switch
+// order (before TkIsDebug), and a constant return is a weak match.
 s32 func_002D9530(void) { return 1; }

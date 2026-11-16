@@ -283,7 +283,7 @@ void func_0015F7E0(MovieCtx* m, s32 width, s32 height, s32 arg3) {
         D_0030DA70->unk50730[i] = 0;
     }
 
-    if (func_002D94F8() == 0) {
+    if (FFXGetVideoMode() == 0) {
         D_0030DA70->unk50758 = 0x6400;
     } else {
         D_0030DA70->unk50758 = 0x7800;

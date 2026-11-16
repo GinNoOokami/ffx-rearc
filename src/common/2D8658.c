@@ -43,6 +43,7 @@ static inline char* McFuncName(s32 no) {
 
 // Zero-length, so it shares its address with gMcCheckPort: TkCheckMc's card type output overwrites
 // the port it reads. Probably meant to hold one entry per port (a count of 0 in the source).
+// The assembler warns ".space repeat count is zero, ignored" for it; expected.
 static s32 gMcCardTypes[0];
 static s32 gMcCheckPort;
 static s32 gMcExecPort;
@@ -89,7 +90,7 @@ s32 TkMcSync(s32 mode, s32* outCmd, s32* outResult) {
         s32 ret;
         do {
             ret = TkMcSyncOnce(1, outCmd, outResult);
-            TkBusyWait(1000000);
+            TkWaitFunc(1000000);
         } while (ret == sceMcExecRun);
         return ret;
     }
@@ -243,7 +244,7 @@ void TkRemoveMc(void) {}
 
 void TkMcDebugWrite(const char* name, const char* text, u32 len) {}
 
-void func_002D8E28(char* path, const char* format, s32 slot) {
+void TkMcCreateFilename(char* path, const char* format, s32 slot) {
     char buffer[0x400];
 
     sprintf(buffer, format, slot);
@@ -254,7 +255,7 @@ void func_002D8E28(char* path, const char* format, s32 slot) {
     strcat(path, buffer);
 }
 
-void func_002D8E98(char* path, const char* format) {
+void TkMcCreateDirnameMask(char* path, const char* format) {
     char buffer[0x400];
     s32 len;
 
@@ -267,7 +268,7 @@ void func_002D8E98(char* path, const char* format) {
 }
 
 // Parses the two-digit number at the end of a save name ("...FF090617" -> 17)
-s32 func_002D8F00(const char* path) {
+s32 TkMcGetFileNameIndex(const char* path) {
     const char* digits = path + strlen(path) - 2;
     s32 tens = digits[0] - '0';
     s32 ones = digits[1] - '0';

@@ -54,7 +54,7 @@ extern char
 extern char D_00569B70[]; // "file=%s:%d\ncaller=%s(%x)\ncaller2=%s(%x)\n%s\n"
 extern char D_00569BA0[]; // "SG:[ %s ]ASSERT(%s)"
 
-extern s8 D_00565DF0;
+extern s8 ffx_debugmode;
 
 extern sceGsStoreImage g_ScreenshotStoreImages[2];
 extern sceGsStoreImage g_DepthStoreImage;
@@ -103,7 +103,7 @@ s32 Sg_PcReadSizeGet(void) { return g_PcReadSize; }
 void* Sg_PcReadL(const char* path, void* buffer, s32 offset, s32 size) {
     char filename[0x80];
     s32 fd = 0;
-    s32 error = D_00565DF0 == 0;
+    s32 error = ffx_debugmode == 0;
 
     if (!error) {
         sprintf(filename, D_00569978, path);
@@ -190,7 +190,7 @@ void Sg_PcWrite(void* buffer, s32 size, const char* path) {
     char filename[0x100];
     s32 fd;
 
-    if (D_00565DF0 == 0) {
+    if (ffx_debugmode == 0) {
         return;
     }
 

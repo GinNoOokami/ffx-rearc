@@ -104,7 +104,7 @@ void func_2070000(s32);
 void func_20727C8(void);
 
 // data
-extern s8 D_00565DF4;
+extern s8 ffx_hddmode;
 
 // devkit only data
 extern s32 D_02004A28;

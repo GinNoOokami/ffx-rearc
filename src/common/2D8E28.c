@@ -8,10 +8,10 @@
 #include "common/tklib.h"
 
 typedef struct {
-    /* 0x00 */ s8 debugOnly;    // load only in debug mode (D_00565DF0)
-    /* 0x01 */ s8 unk1;         // set for dev9/atad/hdd/pfs; not read by func_002D9028
-    /* 0x02 */ s8 hostRoot;     // with D_00565DF2: "host0:%s.irx" instead of the project irx dir
-    /* 0x03 */ s8 hostOverride; // with D_00565DF3: load from host0: even in a disc build
+    /* 0x00 */ s8 debugOnly;    // load only in debug mode (ffx_debugmode)
+    /* 0x01 */ s8 unk1;         // set for dev9/atad/hdd/pfs; not read by TkSg_IOPInit
+    /* 0x02 */ s8 hostRoot;     // with ffx_loadlocalsoundirx: "host0:%s.irx" instead of the project irx dir
+    /* 0x03 */ s8 hostOverride; // with ffx_loadirxfrompc: load from host0: even in a disc build
     /* 0x04 */ s8 hddLevel;     // > 0: skipped when HDD is off; on failure 1 turns HDD off
     /* 0x05 */ s8 retries;      // load attempts; < 0 = retry forever with a busy-wait
     /* 0x06 */ u8 pad6[2];
@@ -19,26 +19,24 @@ typedef struct {
     /* 0x0C */ const char* args; // '\n'-separated, or NULL (see func_002D8FB8)
 } ModuleTableEntry;
 
-extern s32 D_00565DE8;
-extern s32 D_00565DEC;
+extern s32 siffilemask;
+extern s32 hddenableflag;
 
-extern const s8 D_00576029; // dev build: load IOP modules from host0: instead of cdrom0:
+extern const s8 ffx_pcmode; // dev build: load IOP modules from host0: instead of cdrom0:
 
 // 0x02031978: dev kit RAM (past the 32 MB of retail RAM)
 void func_2031978(void);
 
-// Returns loaded IOP modules
-s32 func_002D8F48(void) { return D_00565DE8; }
+s32 TkGetSifStatus(void) { return siffilemask; }
 
-// Returns whether HDD is enabled
-s32 func_002D8F58(void) { return D_00565DEC; }
+s32 FFXGetHddEnable(void) { return hddenableflag; }
 
-// Sets the HDD-enable flag: JP region only, unless D_00567AB3 is set
-void func_002D8F68(void) {
+// Sets the HDD-enable flag: JP region only, and not in Asia mode
+static void func_002D8F68(void) {
     s32 enabled = 1;
 
-    if (GetGameRegion() == GAME_REGION_JP) {
-        if (func_002D9510()) {
+    if (FFXGetLang() == GAME_REGION_JP) {
+        if (FFXGetAsiaMode()) {
             enabled = 0;
         }
     } else {
@@ -46,12 +44,12 @@ void func_002D8F68(void) {
     }
 
     printf("HDD Enable:%d\n", enabled);
-    D_00565DEC = enabled;
+    hddenableflag = enabled;
 }
 
 // Copies a module argument string, turning each '\n' into '\0' (the NUL-separated list
 // sceSifLoadModule takes). Returns the list's size including the final '\0', 0 for no arguments
-s32 func_002D8FB8(char* dst, const char* src) {
+static s32 func_002D8FB8(char* dst, const char* src) {
     s32 len;
     u8 c;
 
@@ -92,18 +90,18 @@ ModuleTableEntry D_00565D88[6] = {
     {0, 0, 0, 0, 0, -1, {}, "libsd", NULL},   {0, 0, 1, 1, 0, -1, {}, "iopsound", NULL},
 };
 
-s32 D_00565DE8 = 0; // loaded IOP modules: bit i = module table entry i (set by func_002D9028)
-s32 D_00565DEC = 0; // HDD enabled (JP region only)
-s8 D_00565DF0 = 0;  // debug mode (USB mouse, dev kit module); only settable in a dev build
-s8 D_00565DF1 = 1;  // reboot the IOP with IOPRP234.IMG
-s8 D_00565DF2 = 0;
-s8 D_00565DF3 = 0;
-s8 D_00565DF4 = 0;
-s8 D_00565DF5 = 0; // sceCdMmode media: 0 = DVD (2), else CD (1)
+s32 siffilemask = 0;      // loaded IOP modules: bit i = module table entry i (set by TkSg_IOPInit)
+s32 hddenableflag = 0;    // HDD enabled (JP region only)
+s8 ffx_debugmode = 0;     // debug mode (USB mouse, dev kit module); only settable in a dev build
+s8 ffx_replaceiopimg = 1; // reboot the IOP with IOPRP234.IMG
+s8 ffx_loadlocalsoundirx = 0;
+s8 ffx_loadirxfrompc = 0;
+s8 ffx_hddmode = 0;
+s8 ffx_cdmode = 0; // sceCdMmode media: 0 = DVD (2), else CD (1)
 
 // Boots the IOP side: optionally reboots it with the disc's IOPRP image, then loads the IOP modules
 // from the module table (disc, or host0: in a dev build) and records which ones loaded.
-void func_002D9028(void) {
+void TkSg_IOPInit(void) {
     char file[0x40];
     char argBuf[0x100];
     s32 argLen;
@@ -125,7 +123,7 @@ void func_002D9028(void) {
         dir = "cdrom0:\\";
     }
 
-    if (func_002D8F58()) {
+    if (FFXGetHddEnable()) {
         hddUsable = 1;
         hddEnabled = 1;
     } else {
@@ -137,8 +135,8 @@ void func_002D9028(void) {
     sceCdInit(SCECdINIT);
     sprintf(file, "%s%s", dir, "IOPRP234.IMG;1");
 
-    if (D_00576029 == 0) {
-        if (D_00565DF1 != 0) {
+    if (ffx_pcmode == 0) {
+        if (ffx_replaceiopimg != 0) {
             while (sceSifRebootIop(file) == 0) {
             }
             while (sceSifSyncIop() == 0) {
@@ -148,7 +146,7 @@ void func_002D9028(void) {
             sceCdInit(SCECdINIT);
         }
 
-        if (D_00565DF5 == 0) {
+        if (ffx_cdmode == 0) {
             sceCdMmode(SCECdDVD);
         } else {
             sceCdMmode(SCECdCD);
@@ -157,7 +155,7 @@ void func_002D9028(void) {
         sceFsReset();
     }
 
-    D_00565DE8 = 0;
+    siffilemask = 0;
     if (TkGetTGS() != 0) {
         count = 6;
         table = D_00565D88;
@@ -169,9 +167,9 @@ void func_002D9028(void) {
     for (i = 0; i < count; i++) {
         entry = &table[i];
         retries = entry->retries;
-        if ((D_00565DF0 != 0 || entry->debugOnly == 0) && (entry->hddLevel <= 0 || hddEnabled != 0)) {
-            if ((entry->hostOverride != 0 && D_00565DF3 != 0) || D_00576029 != 0) {
-                if (entry->hostRoot != 0 && D_00565DF2 != 0) {
+        if ((ffx_debugmode != 0 || entry->debugOnly == 0) && (entry->hddLevel <= 0 || hddEnabled != 0)) {
+            if ((entry->hostOverride != 0 && ffx_loadirxfrompc != 0) || ffx_pcmode != 0) {
+                if (entry->hostRoot != 0 && ffx_loadlocalsoundirx != 0) {
                     sprintf(file, "host0:%s.irx", entry->name);
                 } else {
                     sprintf(file, "host0:/ffx/proj/prog/irx/%s.irx", entry->name);
@@ -224,7 +222,7 @@ void func_002D9028(void) {
             }
 
             if (result >= 0) {
-                D_00565DE8 |= 1 << i;
+                siffilemask |= 1 << i;
             }
         }
     }
@@ -232,7 +230,7 @@ void func_002D9028(void) {
     func_00166098();
     func_00164A50(hddUsable); // no prototype: a void one changes this function's codegen
 
-    if (D_00565DF0 != 0) {
+    if (ffx_debugmode != 0) {
         func_2031978();
     }
 }

@@ -66,7 +66,7 @@ s32 func_0015B3F8(s32 arg0) {
         }
         func_001631C0(1);
         if (arg0 == 0) {
-            TkWaitFrame(0);
+            TkSyncV(0);
         } else {
             func_0015C7E8();
         }

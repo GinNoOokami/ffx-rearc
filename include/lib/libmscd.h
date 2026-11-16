@@ -106,7 +106,7 @@ void func_001631C0(s8 arg0);
 void DebugLogFlush(void);
 
 // Variant getters, defined in 171CC8.c (`jr ra; li v0, N`): nine values, seven variants each.
-// Each selector at the top of libmscd.c returns its getter for GetGameRegion()'s region
+// Each selector at the top of libmscd.c returns its getter for FFXGetLang()'s region
 s32 SizeTblNoGetFr(void);
 s32 func_00171CD0(void);
 s32 FileTblLsnGetFr(void);

@@ -22,7 +22,7 @@ extern char cdidx_sizetbl_path[];    // host:/ffx/proj/prog/cdidx/jp/sizetbl.bin
 extern char cdidx_modulesize_path[]; // host:/ffx/proj/prog/cdidx/jp/modulesize.bin
 extern s8 file_name_chg_init;
 // Debug-mode flag: the allocator init (0x11BE48) sets up the second (debug) heap only when it is set
-extern s8 D_00565DF0;
+extern s8 ffx_debugmode;
 extern const char* file_name_chg_from[FILE_NAME_CHG_TBL_CNT];
 extern const char* file_name_chg_to[FILE_NAME_CHG_TBL_CNT];
 extern char file_name_buff[0x200]; // name buffer, size inferred
@@ -150,7 +150,7 @@ const char* HostFileNameGet(s32 arg0) { return TblNameGet(SaFileGet()->id_base +
 // Name of file arg1 in group arg0 (TblNameGet).
 const char* GroupFileNameGet(s32 arg0, s32 arg1) { return TblNameGet(sa_file.group_tbl[arg0] + arg1); }
 
-// Host slot +0x14: the ex-file size if there is one; else FileSizeGet when D_00565DF4 is set,
+// Host slot +0x14: the ex-file size if there is one; else FileSizeGet when ffx_hddmode is set,
 // else the host file's size rounded up to 16 bytes.
 s32 HostFileSizeGet(s32 id) {
     SaFile* state = SaFileGet();
@@ -161,7 +161,7 @@ s32 HostFileSizeGet(s32 id) {
     if (size != 0) {
         return size;
     }
-    if (D_00565DF4 != 0) {
+    if (ffx_hddmode != 0) {
         size = FileSizeGet(id);
     } else {
         index = state->id_base + id;
@@ -231,7 +231,7 @@ void* func_00255020(const char* path, s32* arg1) {
     size = sceLseek(fd, 0, SCE_SEEK_END);
     sceLseek(fd, 0, SCE_SEEK_SET);
 
-    if ((func_002D93E8() == 1) && D_00565DF0 == 0) {
+    if ((FFXIsPC() == 1) && ffx_debugmode == 0) {
         block = Mem_Alloc((size + 3) / 4 * 4, 10, D_00573400, 0x188);
     } else {
         block = Mem_AllocDebug((size + 3) / 4 * 4, 10, D_00573400, 0x18A);
@@ -256,7 +256,7 @@ void* func_00255020(const char* path, s32* arg1) {
 //   above the secs == 0 read call (the target keeps it after); the call then ends its basic
 //   block, flow inserts a (use (const_int 0)) after it, and cross-jumping no longer merges
 //   the two identical tails.
-// - the empty `do {} while (0)` at the end of the D_00565DF4 != 0 branch: without it there
+// - the empty `do {} while (0)` at the end of the ffx_hddmode != 0 branch: without it there
 //   is an extra jump at the end of that branch.
 // - `one`: the ex-file waits pass a local set to 1. It makes `archive->busy = 1` use a0 and
 //   keeps the D_0030DAB4 = 1 / D_0057C700 = entry store order, as in the target.
@@ -317,7 +317,7 @@ void HostReadQServe(void) {
             }
             sceClose(fd);
             FlushCache(0);
-        } else if (D_00565DF4 != 0) {
+        } else if (ffx_hddmode != 0) {
             size = entry->disc_size;
             if (entry->compressed != 0 && entry->size < size) {
                 size = entry->size + 5;
@@ -360,7 +360,7 @@ void HostReadQServe(void) {
                         }
                         D_0030DAB4 = 1;
                         D_0057C700 = entry;
-                        TkSignalBGThread();
+                        TkSignalSemaBGThread();
                         while (D_0030DAB4 != 0) {
                             task_wait(1);
                         }
@@ -413,13 +413,13 @@ void HostPcFileTblSet(const char* path) {
 }
 
 // Loads the index tables from host paths with the region code patched in: cdrom.mdg/.fid/.fnd from
-// cddata, or with D_00565DF4 set cdrom.mdg/.fid from cdidx and no name table.
+// cddata, or with ffx_hddmode set cdrom.mdg/.fid from cdidx and no name table.
 void HostIndexLoad(void) {
     char region[2];
 
     func_001ACEE8(region);
 
-    if (D_00565DF4 == 0) {
+    if (ffx_hddmode == 0) {
         cddata_mdg_path[0x16] = region[0];
         cddata_mdg_path[0x17] = region[1];
         cddata_fid_path[0x16] = region[0];
@@ -494,7 +494,7 @@ s32 HostReadQLsnSeekAdd(s32 unused) { return -1; }
 //   +0x8C  HostReadQLsnSeekAdd    ReadQLsnSeekAdd    s32 (*)(s32)
 //
 // HostReadQLsnAdd just calls the release +0x78, and HostFileSizeGet calls the
-// release +0x14 when D_00565DF4 != 0. The +0x88/+0x8C stubs only return -1,
+// release +0x14 when ffx_hddmode != 0. The +0x88/+0x8C stubs only return -1,
 // so their parameters, if any, are not visible here.
 
 void HostModeSet(void) {

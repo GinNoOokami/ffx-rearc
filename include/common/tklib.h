@@ -8,7 +8,7 @@
 #define TK_SYNC() __asm__ volatile("sync" ::: "memory")
 #define TK_SYNCP() __asm__ volatile("sync; sync.p" ::: "memory")
 
-#define TK_VBLANK_THREAD_COUNT 3
+#define TK_SYNCV_CALLBACK_COUNT 3
 #define TK_BG_THREAD_COUNT 1
 
 typedef void (*TkCallback)(void);
@@ -28,34 +28,34 @@ Unk00588A00* func_001244D0(void);
 void func_00125B40(void);
 
 // 2D19F8.c
-void TkBusyWait(s32 iterations);
-s32 TkGetVBlankThreadId(s32 index);
-void TkSetVBlankCallback(s32 index, TkCallback callback);
-void TkSignalVBlankThread(s32 index);
-void TkSignalBGThread(void);
-TkCallback TkSetBGThreadCallback(TkCallback callback);
-void TkWaitBGThread(void);
-void TkSignalMainThreadIfWaiting(void);
-s32 TkGetMainThreadSema(void);
-void TkInitThreads(void);
-void TkShutdownThreads(void);
+void TkWaitFunc(s32 iterations);
+s32 TkGetSyncVCallbackHandle(s32 index);
+void TkSetSyncVCallbackPtr(s32 index, TkCallback callback);
+void TkiSignalSema(s32 index);
+void TkSignalSemaBGThread(void);
+TkCallback TkRegistBGThreadFunc(TkCallback callback);
+void TkWaitBGThreadFunc(void);
+void TkSignalMainSema(void);
+s32 TkGetMainSemaphoreID(void);
+void TkInitAllSyncVCallback(void);
+void TkRemoveAllSyncVCallback(void);
 
 // 2D3A08.c
-void func_002D3A08(void);
-void func_002D3A18(void);
-s32 func_002D3A28(void);
-void func_002D3A68(void);
-s32 func_002D3A88(void);
-s32 TkGetVBlankCount(void);
-s32 TkVBlankHandler(s32);
-void func_002D3BC0(s32, void (*callback)(void));
-s32 func_002D3C10(void);
-s32 func_002D3C40(void);
-s32 TkWaitFrame(s32);
-s32 TkGetFrameGsStatus(void);
-s32 TkGetFrameVBlankCount(void);
-s64 TkGetTotalVBlankCount(void);
-void func_002D3DD8(void);
+void TkClearSoundSyncVFlag(void);
+void TkSetSoundSyncVFlag(void);
+s32 TkGetSoundSyncVFlag(void);
+void TkClearSoundSyncVFlag3(void);
+s32 TkGetSoundSyncVFlag3(void);
+s32 TkGetSyncVCounter(void);
+s32 TkExecSyncVCallback(s32);
+void TkSetSyncVCallback(s32, void (*callback)(void));
+s32 TkSyncVDI(void);
+s32 TkSyncVEI(void);
+s32 TkSyncV(s32);
+s32 TkGetGsRegisterCSR(void);
+s32 TkGetLastSyncVCounter(void);
+s64 TkGetTotalSyncVCounter(void);
+void TkInitSyncV(void);
 void func_002D3E68(void);
 void func_002D3E78(void);
 void func_002D3E80(void);
@@ -85,13 +85,15 @@ s32 TkMcGetInfo(s32 port, s32* type, s32* free, s32* format);
 void TkInitMc(void);
 void TkRemoveMc(void);
 void TkMcDebugWrite(const char* name, const char* text, u32 len);
-void func_002D8E28(char* path, const char* format, s32 slot);
-void func_002D8E98(char* path, const char* format);
+void TkMcCreateFilename(char* path, const char* format, s32 slot);
+void TkMcCreateDirnameMask(char* path, const char* format);
 
 // 2D8E28.c
-s32 func_002D8F48(void); // returns flags
-s32 func_002D93E8(void);
-s32 func_002D93F8(void); // isDevkit ?
+s32 TkGetSifStatus(void);
+s32 FFXGetHddEnable(void);
+void TkSg_IOPInit(void);
+s32 FFXIsPC(void);
+s32 FFXIsDebug(void);
 
 // 2D9430.c
 // Release the game runs as (one .data byte, set by script command C05D). Codes from the US alpha's
@@ -106,8 +108,8 @@ typedef enum {
     GAME_REGION_UK,
 } GameRegion;
 
-GameRegion GetGameRegion(void);
-s32 func_002D94F8(void);
-s32 func_002D9510(void);
+GameRegion FFXGetLang(void);
+s32 FFXGetVideoMode(void);
+s32 FFXGetAsiaMode(void);
 
 #endif

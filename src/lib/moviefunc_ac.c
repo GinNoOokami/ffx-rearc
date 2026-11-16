@@ -109,14 +109,14 @@ void func_001577F8(s32 arg0) {
     sceCdInitEeCB(30, D_0058F9F0, sizeof(D_0058F9F0));
     func_0015B810(func_0015B7E8);
 
-    if (func_002D93E8() == 1) {
+    if (FFXIsPC() == 1) {
         if (arg0 == 0) {
             SaFileReadInit(0);
         } else {
             SaFileReadInit(1);
         }
 
-        if (func_002D93F8()) {
+        if (FFXIsDebug()) {
             func_001AD0E8();
         }
     } else {
@@ -137,8 +137,8 @@ void movie_init(void) {
     D_0030D094 = 0;
     ipicture_flg = 0;
 
-    if (func_002D93F8()) { // devkit only?
-        func_206DB30();    // above retail PS2's addressable range (32mb)
+    if (FFXIsDebug()) {
+        func_206DB30(); // above retail PS2's addressable range (32mb)
     }
 
     func_001608B0();
@@ -179,7 +179,7 @@ void func_00157948(void) {
         func_0010E338();
         sceGsSyncPath(0, 0);
 
-        if (func_002D93E8() == 1) {
+        if (FFXIsPC() == 1) {
             func_20727C8();
         }
 
@@ -475,7 +475,7 @@ u32 movie_status_resulti(void) {
 }
 
 s32 func_001588D8(void) {
-    if (!func_002D94F8()) {
+    if (!FFXGetVideoMode()) {
         return D_0030D08C;
     }
     return D_0030D08C * FPS_NTSC / FPS_PAL;
@@ -484,7 +484,7 @@ s32 func_001588D8(void) {
 s32 movie_frame_pal_resulti(void) { return D_0030D08C; }
 
 s32 func_00158938(void) {
-    if (!func_002D94F8()) {
+    if (!FFXGetVideoMode()) {
         return D_0030D08C;
     }
     return D_0030D08C * FPS_NTSC / FPS_PAL; // PAL mode: scale from 25 -> 30 frames a second
@@ -923,7 +923,7 @@ void func_001596A8(s32 id, s32 flags) {
     D_0058F9E8 = 0;
     D_0058F9EC = 0;
 
-    if (cd->mode == 0 && D_00565DF4 == 0) {
+    if (cd->mode == 0 && ffx_hddmode == 0) {
         name = (u8*)cd->file_name_get(fid);
         for (i = 0;; i++) {
             buffer[i] = name[i];

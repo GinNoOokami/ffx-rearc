@@ -1,21 +1,21 @@
 #include "common.h"
 #include "common/tklib.h"
 
-extern s8 D_00565DF0;       // debug mode
-extern const s8 D_00576029; // dev build
+extern s8 ffx_debugmode;
+extern const s8 ffx_pcmode; // dev build
 
-s32 func_002D93C0(void) { return D_00576029 && D_00565DF0; }
+s32 TkIsDebug(void) { return ffx_pcmode && ffx_debugmode; }
 
-s32 func_002D93E8(void) { return D_00576029; }
+s32 FFXIsPC(void) { return ffx_pcmode; }
 
-s32 func_002D93F8(void) { return D_00565DF0; }
+s32 FFXIsDebug(void) { return ffx_debugmode; }
 
 // Sets debug mode (non-zero → 1). Only takes effect in a dev build
-void func_002D9408(s32 enabled) {
-    if (D_00576029) {
+void FFXSetDebug(s32 enabled) {
+    if (ffx_pcmode) {
         if (enabled != 0) {
             enabled = 1;
         }
-        D_00565DF0 = enabled;
+        ffx_debugmode = enabled;
     }
 }
