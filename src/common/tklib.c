@@ -15,7 +15,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244A8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244B8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244C0);
+INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", TkGetTGS);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244D0);
 

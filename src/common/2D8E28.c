@@ -151,7 +151,7 @@ void func_002D9028(void) {
     s32 i;
 
     func_002D8F68();
-    if (func_001244C0()) {
+    if (TkGetTGS()) {
         dir = "cdrom0:\\FFXDEMO\\";
     } else {
         dir = "cdrom0:\\";
@@ -190,7 +190,7 @@ void func_002D9028(void) {
     }
 
     D_00565DE8 = 0;
-    if (func_001244C0() != 0) {
+    if (TkGetTGS() != 0) {
         count = 6;
         table = D_00565D88;
     } else {

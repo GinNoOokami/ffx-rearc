@@ -25,7 +25,7 @@ static s32 func_002D86A8(s32 mode, s32* outCmd, s32* outResult) {
     s32 ret;
     s32 cmdCopy;
 
-    if (func_001244C0()) {
+    if (TkGetTGS()) {
         return 1;
     }
 
@@ -59,7 +59,7 @@ s32 TkMcSync(s32 mode, s32* outCmd, s32* outResult) {
 
 s32 TkMcSetFileInfo(const char* name, const char* info, u32 valid) {
     D_0078B708 = D_0078B704;
-    if (func_001244C0()) {
+    if (TkGetTGS()) {
         return 0;
     }
 
@@ -67,7 +67,7 @@ s32 TkMcSetFileInfo(const char* name, const char* info, u32 valid) {
 }
 
 s32 TkMcSeek(s32 fd, s32 offset, s32 mode) {
-    if (func_001244C0()) {
+    if (TkGetTGS()) {
         return 0;
     }
     return sceMcSeek(fd, offset, mode);
@@ -75,7 +75,7 @@ s32 TkMcSeek(s32 fd, s32 offset, s32 mode) {
 
 s32 TkMcRename(const char* oldName, const char* newName) {
     D_0078B708 = D_0078B704;
-    if (func_001244C0()) {
+    if (TkGetTGS()) {
         return 0;
     }
     return sceMcRename(D_0078B704, 0, oldName, newName);
