@@ -157,7 +157,13 @@ s32 TkMcClose(s32 fd) {
     return sceMcClose(fd);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8C68);
+s32 TkMcChdir(const char* path) {
+    D_0078B708 = D_0078B704;
+    if (TkGetTGS()) {
+        return 0;
+    }
+    return sceMcChdir(D_0078B704, 0, path, NULL);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8CC0);
 
