@@ -89,6 +89,7 @@ void TkMcCreateFilename(char* path, const char* format, s32 slot);
 void TkMcCreateDirnameMask(char* path, const char* format);
 
 // 2D8E28.c
+extern s8 ffx_hddmode;
 s32 TkGetSifStatus(void);
 s32 FFXGetHddEnable(void);
 void TkSg_IOPInit(void);

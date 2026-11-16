@@ -5,7 +5,6 @@
 
 #include "common.h"
 #include "common/tklib.h"
-#include "extern.h"
 
 extern char D_00575B88[]; // "pfs:"
 extern char D_00575B90[]; // "hdd:"

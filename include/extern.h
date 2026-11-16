@@ -6,7 +6,6 @@
 
 #include "common.h"
 #include "lib/libmscd.h"
-#include "lib/sa_task.h"
 #include "lib/sasa.h"
 
 /* main program */
@@ -96,22 +95,5 @@ void func_002D5BE8(s32);
 s32 func_002D6170(s32);
 s32 func_002D6418(void);
 s32 func_002D6478(void);
-
-// 0x0206C538: outside the ELF image (past the 32 MB of retail RAM)
-s32 func_206C538(s32);
-void func_206DB30(void);
-void func_2070000(s32);
-void func_20727C8(void);
-
-// data
-extern s8 ffx_hddmode;
-
-// devkit only data
-extern s32 D_02004A28;
-extern s32 D_02004A24;
-extern s32 D_02004A2C;
-/*?*/ void func_202CEF8(const char*, const char*);
-extern s32 D_02004A1C;
-extern s32 D_02004A20;
 
 #endif

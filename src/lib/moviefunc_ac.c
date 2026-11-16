@@ -7,6 +7,7 @@
 #include "common.h"
 #include "extern.h"
 #include "lib/movie.h"
+#include "devkit.h"
 #include "lib/libmscd.h"
 #include "lib/sa_task.h"
 #include "lib/sasa.h"

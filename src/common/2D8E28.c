@@ -6,6 +6,7 @@
 
 #include "common.h"
 #include "common/tklib.h"
+#include "devkit.h"
 
 typedef struct {
     /* 0x00 */ s8 debugOnly;    // load only in debug mode (ffx_debugmode)
@@ -23,9 +24,6 @@ extern s32 siffilemask;
 extern s32 hddenableflag;
 
 extern const s8 ffx_pcmode; // dev build: load IOP modules from host0: instead of cdrom0:
-
-// 0x02031978: dev kit RAM (past the 32 MB of retail RAM)
-void func_2031978(void);
 
 s32 TkGetSifStatus(void) { return siffilemask; }
 

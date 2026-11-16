@@ -1,6 +1,5 @@
 #include "common.h"
 
-#include "extern.h"
 #include "lib/sa_task.h"
 #include "mem.h"
 #include "lib/sasa.h"

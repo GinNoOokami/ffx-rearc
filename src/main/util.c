@@ -7,6 +7,7 @@
 
 #include "common.h"
 #include "extern.h"
+#include "devkit.h"
 #include "mem.h"
 
 typedef enum { PC_READ_ALLOC_DEFAULT, PC_READ_ALLOC_DEBUG, PC_READ_ALLOC_FROM_END } PcReadAllocMode;

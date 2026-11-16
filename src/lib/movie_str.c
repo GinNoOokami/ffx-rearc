@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "lib/movie.h"
+#include "devkit.h"
 #include "extern.h"
 #include "common/tklib.h"
 
