@@ -127,7 +127,13 @@ s32 TkMcGetDir(const char* name, u32 mode, s32 maxent, sceMcTblGetDir* table) {
     return sceMcGetDir(D_0078B704, 0, name, mode, maxent, table);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8B58);
+s32 TkMcFormat(void) {
+    D_0078B708 = D_0078B704;
+    if (TkGetTGS()) {
+        return 0;
+    }
+    return sceMcFormat(D_0078B704, 0);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8BA0);
 
