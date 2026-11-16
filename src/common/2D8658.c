@@ -18,7 +18,7 @@ void func_002D8678(s32 index, s32 value) { D_0078B710[index] = value; }
 
 s32 func_002D8690(s32 index) { return D_0078B710[index]; }
 
-s32 func_002D86A8(s32 mode, s32* outCmd, s32* outResult) {
+static s32 func_002D86A8(s32 mode, s32* outCmd, s32* outResult) {
     s32 cmd;
     s32 result;
     s32 ret;
@@ -44,7 +44,17 @@ s32 func_002D86A8(s32 mode, s32* outCmd, s32* outResult) {
     return ret;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8758);
+s32 TkMcSync(s32 mode, s32* outCmd, s32* outResult) {
+    if (mode == 0) {
+        s32 ret;
+        do {
+            ret = func_002D86A8(1, outCmd, outResult);
+            TkBusyWait(1000000);
+        } while (ret == sceMcExecRun);
+        return ret;
+    }
+    return func_002D86A8(mode, outCmd, outResult);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D87D0);
 
