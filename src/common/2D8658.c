@@ -167,7 +167,7 @@ s32 TkMcChdir(const char* path) {
 
 void TkMcSetExecPort(s32 port) { D_0078B704 = port; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8CD0);
+s32 TkMcGetExecPort(void) { return D_0078B704; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8CE0);
 
