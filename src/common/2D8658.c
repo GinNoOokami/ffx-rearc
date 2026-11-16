@@ -73,7 +73,13 @@ s32 TkMcSeek(s32 fd, s32 offset, s32 mode) {
     return sceMcSeek(fd, offset, mode);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D88A0);
+s32 TkMcRename(const char* oldName, const char* newName) {
+    D_0078B708 = D_0078B704;
+    if (func_001244C0()) {
+        return 0;
+    }
+    return sceMcRename(D_0078B704, 0, oldName, newName);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8908);
 
