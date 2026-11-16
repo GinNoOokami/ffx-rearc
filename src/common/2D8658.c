@@ -142,7 +142,13 @@ s32 TkMcFlush(s32 fd) {
     return sceMcFlush(fd);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8BD8);
+s32 TkMcDelete(const char* name) {
+    D_0078B708 = D_0078B704;
+    if (TkGetTGS()) {
+        return 0;
+    }
+    return sceMcDelete(D_0078B704, 0, name);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8C30);
 
