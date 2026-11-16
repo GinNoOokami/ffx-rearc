@@ -5,8 +5,8 @@
 #include "common.h"
 #include "common/tklib.h"
 
-// Names of the sceMcFuncNo* command codes, by code (no code reference in this build)
-char* D_00565C60[] = {
+// Indexed by sceMcFuncNo* command code; no code reference in this build
+char* gMcFuncNames[] = {
     "None",
     "sceMcFuncNoCardInfo",
     "sceMcFuncNoOpen",
@@ -32,31 +32,31 @@ char* D_00565C60[] = {
 // Unused here; it only leaves its two strings in .rodata. Body and name are guesses: the bytes show
 // an unused inline using "unknown" then "no reg" right after the table's strings.
 static inline char* McFuncName(s32 no) {
-    if (no >= (s32)(sizeof(D_00565C60) / sizeof(D_00565C60[0]))) {
+    if (no >= (s32)(sizeof(gMcFuncNames) / sizeof(gMcFuncNames[0]))) {
         return "unknown";
     }
     if (no < 0) {
         return "no reg";
     }
-    return D_00565C60[no];
+    return gMcFuncNames[no];
 }
 
-// Zero-length, so it shares its address with D_0078B700: TkCheckMc's card type output overwrites
+// Zero-length, so it shares its address with gMcCheckPort: TkCheckMc's card type output overwrites
 // the port it reads. Probably meant to hold one entry per port (a count of 0 in the source).
 static s32 gMcCardTypes[0];
-static s32 D_0078B700;     // port TkCheckMc queries
-static s32 D_0078B704;     // gTkMcExecPort
-static s32 D_0078B708;     // port of the last issued command, no Switch name
-static s32 D_0078B70C;     // gTkMcDebugLock
-static s32 D_0078B710[12]; // gTkMcLoadFilePos, indexed by port; size unknown, fills to 0x78B740
+static s32 gMcCheckPort;
+static s32 gMcExecPort;
+static s32 gMcPendingPort; // port of the last issued command, read by TkMcSyncOnce; no Switch name
+static s32 gMcDebugLock;
+static s32 gMcLoadFilePos[12]; // indexed by port; size unknown, fills the .bss to 0x78B740
 
-void TkMcSetDebugLock(s32 lock) { D_0078B70C = lock; }
+void TkMcSetDebugLock(s32 lock) { gMcDebugLock = lock; }
 
-s32 TkMcGetDebugLock(void) { return D_0078B70C; }
+s32 TkMcGetDebugLock(void) { return gMcDebugLock; }
 
-void TkMcSetLoadFilePos(s32 port, s32 pos) { D_0078B710[port] = pos; }
+void TkMcSetLoadFilePos(s32 port, s32 pos) { gMcLoadFilePos[port] = pos; }
 
-s32 TkMcGetLoadFilePos(s32 port) { return D_0078B710[port]; }
+s32 TkMcGetLoadFilePos(s32 port) { return gMcLoadFilePos[port]; }
 
 static s32 TkMcSyncOnce(s32 mode, s32* outCmd, s32* outResult) {
     s32 cmd;
@@ -69,8 +69,8 @@ static s32 TkMcSyncOnce(s32 mode, s32* outCmd, s32* outResult) {
     }
 
     ret = sceMcSync(mode, &cmd, &result);
-    if (ret == sceMcExecFinish && cmd == sceMcFuncNoCardInfo && result < 0 && TkMcGetLoadFilePos(D_0078B708) >= 0) {
-        TkMcSetLoadFilePos(D_0078B708, -1);
+    if (ret == sceMcExecFinish && cmd == sceMcFuncNoCardInfo && result < 0 && TkMcGetLoadFilePos(gMcPendingPort) >= 0) {
+        TkMcSetLoadFilePos(gMcPendingPort, -1);
     }
 
     cmdCopy = cmd; // Fake match, or artifact of macro/inline/stripped code?
@@ -97,12 +97,12 @@ s32 TkMcSync(s32 mode, s32* outCmd, s32* outResult) {
 }
 
 s32 TkMcSetFileInfo(const char* name, const char* info, u32 valid) {
-    D_0078B708 = D_0078B704;
+    gMcPendingPort = gMcExecPort;
     if (TkGetTGS()) {
         return 0;
     }
 
-    return sceMcSetFileInfo(D_0078B704, 0, name, info, valid);
+    return sceMcSetFileInfo(gMcExecPort, 0, name, info, valid);
 }
 
 s32 TkMcSeek(s32 fd, s32 offset, s32 mode) {
@@ -113,11 +113,11 @@ s32 TkMcSeek(s32 fd, s32 offset, s32 mode) {
 }
 
 s32 TkMcRename(const char* oldName, const char* newName) {
-    D_0078B708 = D_0078B704;
+    gMcPendingPort = gMcExecPort;
     if (TkGetTGS()) {
         return 0;
     }
-    return sceMcRename(D_0078B704, 0, oldName, newName);
+    return sceMcRename(gMcExecPort, 0, oldName, newName);
 }
 
 s32 TkMcWrite(s32 fd, void* buff, s32 size) {
@@ -135,43 +135,43 @@ s32 TkMcRead(s32 fd, void* buff, s32 size) {
 }
 
 s32 TkMcOpen(const char* name, s32 mode) {
-    D_0078B708 = D_0078B704;
+    gMcPendingPort = gMcExecPort;
     if (TkGetTGS()) {
         return 0;
     }
-    return sceMcOpen(D_0078B704, 0, name, mode);
+    return sceMcOpen(gMcExecPort, 0, name, mode);
 }
 
 s32 TkMcMkdir(const char* name) {
-    D_0078B708 = D_0078B704;
+    gMcPendingPort = gMcExecPort;
     if (TkGetTGS()) {
         return 0;
     }
-    return sceMcMkdir(D_0078B704, 0, name);
+    return sceMcMkdir(gMcExecPort, 0, name);
 }
 
 s32 TkMcGetEntSpace(const char* path) {
-    D_0078B708 = D_0078B704;
+    gMcPendingPort = gMcExecPort;
     if (TkGetTGS()) {
         return 0;
     }
-    return sceMcGetEntSpace(D_0078B704, 0, path);
+    return sceMcGetEntSpace(gMcExecPort, 0, path);
 }
 
 s32 TkMcGetDir(const char* name, u32 mode, s32 maxent, sceMcTblGetDir* table) {
-    D_0078B708 = D_0078B704;
+    gMcPendingPort = gMcExecPort;
     if (TkGetTGS()) {
         return 0;
     }
-    return sceMcGetDir(D_0078B704, 0, name, mode, maxent, table);
+    return sceMcGetDir(gMcExecPort, 0, name, mode, maxent, table);
 }
 
 s32 TkMcFormat(void) {
-    D_0078B708 = D_0078B704;
+    gMcPendingPort = gMcExecPort;
     if (TkGetTGS()) {
         return 0;
     }
-    return sceMcFormat(D_0078B704, 0);
+    return sceMcFormat(gMcExecPort, 0);
 }
 
 s32 TkMcFlush(s32 fd) {
@@ -182,11 +182,11 @@ s32 TkMcFlush(s32 fd) {
 }
 
 s32 TkMcDelete(const char* name) {
-    D_0078B708 = D_0078B704;
+    gMcPendingPort = gMcExecPort;
     if (TkGetTGS()) {
         return 0;
     }
-    return sceMcDelete(D_0078B704, 0, name);
+    return sceMcDelete(gMcExecPort, 0, name);
 }
 
 s32 TkMcClose(s32 fd) {
@@ -197,19 +197,19 @@ s32 TkMcClose(s32 fd) {
 }
 
 s32 TkMcChdir(const char* path) {
-    D_0078B708 = D_0078B704;
+    gMcPendingPort = gMcExecPort;
     if (TkGetTGS()) {
         return 0;
     }
-    return sceMcChdir(D_0078B704, 0, path, NULL);
+    return sceMcChdir(gMcExecPort, 0, path, NULL);
 }
 
-void TkMcSetExecPort(s32 port) { D_0078B704 = port; }
+void TkMcSetExecPort(s32 port) { gMcExecPort = port; }
 
-s32 TkMcGetExecPort(void) { return D_0078B704; }
+s32 TkMcGetExecPort(void) { return gMcExecPort; }
 
 s32 TkMcGetInfo(s32 port, s32* type, s32* free, s32* format) {
-    D_0078B708 = port;
+    gMcPendingPort = port;
     if (TkGetTGS()) {
         return 0;
     }
@@ -217,16 +217,16 @@ s32 TkMcGetInfo(s32 port, s32* type, s32* free, s32* format) {
 }
 
 void TkCheckMc(void) {
-    D_0078B708 = D_0078B700;
+    gMcPendingPort = gMcCheckPort;
     if (TkGetTGS()) {
         return;
     }
-    TkMcGetInfo(D_0078B700, gMcCardTypes, NULL, NULL);
+    TkMcGetInfo(gMcCheckPort, gMcCardTypes, NULL, NULL);
 }
 
 static void TkMcResetState(void) {
     TkMcSetExecPort(0);
-    D_0078B700 = 0;
+    gMcCheckPort = 0;
     TkMcSetDebugLock(0);
 }
 
