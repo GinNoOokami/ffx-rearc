@@ -11,13 +11,13 @@ extern s32 D_0078B708; // port of the last issued command, no Switch name
 extern s32 D_0078B70C;
 extern /*?*/ s32 D_0078B710[];
 
-void func_002D8658(s32 arg0) { D_0078B70C = arg0; }
+void TkMcSetDebugLock(s32 lock) { D_0078B70C = lock; }
 
-s32 func_002D8668(void) { return D_0078B70C; }
+s32 TkMcGetDebugLock(void) { return D_0078B70C; }
 
-void func_002D8678(s32 index, s32 value) { D_0078B710[index] = value; }
+void TkMcSetLoadFilePos(s32 port, s32 pos) { D_0078B710[port] = pos; }
 
-s32 func_002D8690(s32 index) { return D_0078B710[index]; }
+s32 TkMcGetLoadFilePos(s32 port) { return D_0078B710[port]; }
 
 static s32 func_002D86A8(s32 mode, s32* outCmd, s32* outResult) {
     s32 cmd;
@@ -30,8 +30,8 @@ static s32 func_002D86A8(s32 mode, s32* outCmd, s32* outResult) {
     }
 
     ret = sceMcSync(mode, &cmd, &result);
-    if (ret == sceMcExecFinish && cmd == sceMcFuncNoCardInfo && result < 0 && func_002D8690(D_0078B708) >= 0) {
-        func_002D8678(D_0078B708, -1);
+    if (ret == sceMcExecFinish && cmd == sceMcFuncNoCardInfo && result < 0 && TkMcGetLoadFilePos(D_0078B708) >= 0) {
+        TkMcSetLoadFilePos(D_0078B708, -1);
     }
 
     cmdCopy = cmd; // Fake match, or artifact of macro/inline/stripped code?
