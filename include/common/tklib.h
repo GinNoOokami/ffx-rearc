@@ -92,6 +92,9 @@ void TkMcCreateDirnameMask(char* path, const char* format);
 s32 TkGetSifStatus(void);
 s32 FFXGetHddEnable(void);
 void TkSg_IOPInit(void);
+
+// 2D93C0.c
+s32 TkIsDebug(void);
 s32 FFXIsPC(void);
 s32 FFXIsDebug(void);
 
