@@ -41,11 +41,14 @@ static inline char* McFuncName(s32 no) {
     return D_00565C60[no];
 }
 
-extern s32 D_0078B700;         // card type output of func_002D8D50, which also passes it as the port
-extern s32 D_0078B704;         // gTkMcExecPort
-extern s32 D_0078B708;         // port of the last issued command, no Switch name
-extern s32 D_0078B70C;         // gTkMcDebugLock
-extern /*?*/ s32 D_0078B710[]; // gTkMcLoadFilePos, indexed by port
+// Zero-length, so it shares its address with D_0078B700: TkCheckMc's card type output overwrites
+// the port it reads. Probably meant to hold one entry per port (a count of 0 in the source).
+static s32 gMcCardTypes[0];
+static s32 D_0078B700;     // port TkCheckMc queries
+static s32 D_0078B704;     // gTkMcExecPort
+static s32 D_0078B708;     // port of the last issued command, no Switch name
+static s32 D_0078B70C;     // gTkMcDebugLock
+static s32 D_0078B710[12]; // gTkMcLoadFilePos, indexed by port; size unknown, fills to 0x78B740
 
 void TkMcSetDebugLock(s32 lock) { D_0078B70C = lock; }
 
@@ -213,21 +216,13 @@ s32 TkMcGetInfo(s32 port, s32* type, s32* free, s32* format) {
     return sceMcGetInfo(port, 0, type, free, format);
 }
 
-// Not matching yet: with NON_MATCHING the C below is 19 words off. cse reuses the first load's
-// address register for &D_0078B700 and keeps it in s1 across the TkGetTGS call; the target
-// rebuilds the address with lui/addiu after the call. Passing a different symbol at the same
-// address as the second argument matches, so the original names this variable twice somehow.
-#ifndef NON_MATCHING
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8D50);
-#else
-void func_002D8D50(void) {
+void TkCheckMc(void) {
     D_0078B708 = D_0078B700;
     if (TkGetTGS()) {
         return;
     }
-    TkMcGetInfo(D_0078B700, &D_0078B700, NULL, NULL);
+    TkMcGetInfo(D_0078B700, gMcCardTypes, NULL, NULL);
 }
-#endif
 
 static void TkMcResetState(void) {
     TkMcSetExecPort(0);

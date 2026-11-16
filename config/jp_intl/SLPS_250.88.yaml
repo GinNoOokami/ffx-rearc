@@ -138,4 +138,6 @@ segments:
     - { type: bss,  vram: 0x0057C780, name: bss }
     - { type: bss,  vram: 0x006A2C90, name: 6A2C90 }
     - { type: bss,  vram: 0x006A3010, name: 6A3010 }
+    - { type: .bss, vram: 0x0078B700, name: common/2D8658 }
+    - { type: bss,  vram: 0x0078B740, name: 78B740 }
 - [0x47C68C]
