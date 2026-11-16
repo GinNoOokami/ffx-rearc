@@ -6,7 +6,8 @@
 #include "common.h"
 #include "common/tklib.h"
 
-extern s32 D_0078B708;
+extern s32 D_0078B704; // gTkMcExecPort
+extern s32 D_0078B708; // port of the last issued command, no Switch name
 extern s32 D_0078B70C;
 extern /*?*/ s32 D_0078B710[];
 
@@ -56,7 +57,14 @@ s32 TkMcSync(s32 mode, s32* outCmd, s32* outResult) {
     return func_002D86A8(mode, outCmd, outResult);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D87D0);
+s32 TkMcSetFileInfo(const char* name, const char* info, u32 valid) {
+    D_0078B708 = D_0078B704;
+    if (func_001244C0()) {
+        return 0;
+    }
+
+    return sceMcSetFileInfo(D_0078B704, 0, name, info, valid);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8848);
 
