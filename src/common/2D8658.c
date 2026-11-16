@@ -1,9 +1,12 @@
 #include <string.h>
 #include <stdio.h>
 #include <sdk/sifdev.h>
+#include <sdk/libmc.h>
 
 #include "common.h"
+#include "common/tklib.h"
 
+extern s32 D_0078B708;
 extern s32 D_0078B70C;
 extern /*?*/ s32 D_0078B710[];
 
@@ -13,9 +16,33 @@ s32 func_002D8668(void) { return D_0078B70C; }
 
 void func_002D8678(s32 index, s32 value) { D_0078B710[index] = value; }
 
-s32 func_002D8690(s32 arg0) { return D_0078B710[arg0]; }
+s32 func_002D8690(s32 index) { return D_0078B710[index]; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D86A8);
+s32 func_002D86A8(s32 mode, s32* outCmd, s32* outResult) {
+    s32 cmd;
+    s32 result;
+    s32 ret;
+    s32 cmdCopy;
+
+    if (func_001244C0()) {
+        return 1;
+    }
+
+    ret = sceMcSync(mode, &cmd, &result);
+    if (ret == sceMcExecFinish && cmd == sceMcFuncNoCardInfo && result < 0 && func_002D8690(D_0078B708) >= 0) {
+        func_002D8678(D_0078B708, -1);
+    }
+
+    cmdCopy = cmd; // Fake match, or artifact of macro/inline/stripped code?
+    if (outCmd != NULL) {
+        *outCmd = cmdCopy;
+    }
+
+    if (outResult != NULL) {
+        *outResult = result;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8758);
 
@@ -61,4 +88,4 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8DD0);
 
 void func_002D8E18(void) {}
 
-void func_002D8E20(void) {}
+void func_002D8E20(const char* ch, const char* str, u32 len) {}

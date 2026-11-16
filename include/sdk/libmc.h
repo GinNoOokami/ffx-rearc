@@ -11,6 +11,11 @@
  * sceMcFuncNoMkdir. Prototypes follow the SDK 2.4.2 header.
  */
 
+/* sceMcSync return values */
+#define sceMcExecRun 0
+#define sceMcExecIdle -1
+#define sceMcExecFinish 1
+
 /* Command codes: stored by each function, reported by sceMcSync */
 #define sceMcFuncNoCardInfo 1
 #define sceMcFuncNoOpen 2
