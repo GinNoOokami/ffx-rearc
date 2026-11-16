@@ -81,7 +81,12 @@ s32 TkMcRename(const char* oldName, const char* newName) {
     return sceMcRename(D_0078B704, 0, oldName, newName);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8908);
+s32 TkMcWrite(s32 fd, void* buff, s32 size) {
+    if (TkGetTGS()) {
+        return 0;
+    }
+    return sceMcWrite(fd, buff, size);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8960);
 
