@@ -195,7 +195,11 @@ void func_002D8D50(void) {
 }
 #endif
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8DA8);
+void func_002D8DA8(void) {
+    TkMcSetExecPort(0);
+    D_0078B700 = 0;
+    TkMcSetDebugLock(0);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8DD0);
 
