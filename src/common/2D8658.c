@@ -169,7 +169,13 @@ void TkMcSetExecPort(s32 port) { D_0078B704 = port; }
 
 s32 TkMcGetExecPort(void) { return D_0078B704; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8CE0);
+s32 TkMcGetInfo(s32 port, s32* type, s32* free, s32* format) {
+    D_0078B708 = port;
+    if (TkGetTGS()) {
+        return 0;
+    }
+    return sceMcGetInfo(port, 0, type, free, format);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8D50);
 
