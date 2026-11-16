@@ -111,7 +111,13 @@ s32 TkMcMkdir(const char* name) {
     return sceMcMkdir(D_0078B704, 0, name);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8A78);
+s32 TkMcGetEntSpace(const char* path) {
+    D_0078B708 = D_0078B704;
+    if (TkGetTGS()) {
+        return 0;
+    }
+    return sceMcGetEntSpace(D_0078B704, 0, path);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8AD0);
 
