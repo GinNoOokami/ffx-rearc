@@ -48,7 +48,19 @@ s32 TkGetControlerBindAnalogIndex(s32 port, s32 slot, s32 code) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2358);
+s32 TkGetControlerBind(s32 port, s32 slot, u16 bindMask) {
+    u8* map = D_0078ABC0[port][slot];
+    u16 buttonMask = 0;
+    s32 i;
+
+    for (i = 0; i < 16; i++) {
+        if ((bindMask >> i) & 1) {
+            buttonMask |= (1 << map[i]);
+        }
+    }
+
+    return buttonMask;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D23C0);
 
