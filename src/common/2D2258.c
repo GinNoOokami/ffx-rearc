@@ -29,8 +29,8 @@ typedef struct {
     /* 0xB6 */ u8 unkB6;
     /* 0xB7 */ u8 unkB7;
     /* 0xB8 */ u8 unkB8[0xBE - 0xB8];
-    /* 0xBE */ s8 unkBE;
-    /* 0xBF */ s8 unkBF;
+    /* 0xBE */ u8 actuatorLow;
+    /* 0xBF */ u8 actuatorHigh;
 } Unk0078A7C8; // size:0xC0
 
 extern s8 D_00561B10[];
@@ -119,7 +119,7 @@ s32 TkGetControlerActuatorNumber(s32 port, s32 slot) {
     return count;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2498);
+void TkSetControlerActuatorLow(s32 port, s32 slot, u8 level) { GetUnk0078A7C8(port, slot)->actuatorLow = level; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D24C0);
 
