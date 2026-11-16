@@ -1753,7 +1753,7 @@ void DebugVprintf(const char* fmt, va_list ap) {
     case DBG_OUT_STREAM_FFXDEBUG:
         len = strlen(line);
         if (len != 0) {
-            func_002D8E20(D_0056B950, line, len);
+            TkMcDebugWrite(D_0056B950, line, len);
         }
         break;
     case DBG_OUT_STREAM_FILE:

@@ -27,38 +27,6 @@ extern const s8 D_00576029; // dev build: load IOP modules from host0: instead o
 // 0x02031978: dev kit RAM (past the 32 MB of retail RAM)
 void func_2031978(void);
 
-void func_002D8E28(char* path, const char* format, s32 slot) {
-    char buffer[0x400];
-
-    sprintf(buffer, format, slot);
-
-    strcpy(path, "/");
-    strcat(path, buffer);
-    strcat(path, "/");
-    strcat(path, buffer);
-}
-
-void func_002D8E98(char* path, const char* format) {
-    char buffer[0x400];
-    s32 len;
-
-    sprintf(buffer, format, 0);
-    strcpy(path, "/");
-    strcat(path, buffer);
-    len = strlen(path);
-    path[len - 1] = '?'; // sceMcGetDir wildcards over the slot digits
-    path[len - 2] = '?';
-}
-
-// Parses the two-digit number at the end of a save name ("...FF090617" -> 17)
-s32 func_002D8F00(const char* path) {
-    const char* digits = path + strlen(path) - 2;
-    s32 tens = digits[0] - '0';
-    s32 ones = digits[1] - '0';
-
-    return ones + tens * 10;
-}
-
 // Returns loaded IOP modules
 s32 func_002D8F48(void) { return D_00565DE8; }
 

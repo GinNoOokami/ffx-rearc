@@ -1,6 +1,8 @@
 #ifndef TKLIB_H
 #define TKLIB_H
 
+#include <sdk/libmc.h>
+
 #include "common.h"
 
 #define TK_SYNC() __asm__ volatile("sync" ::: "memory")
@@ -65,11 +67,28 @@ void func_002D3EA0(void);
 /*?*/ void func_002D6068(/*?*/ s32);
 
 // 2D8658.c
-void func_002D8E20(const char* ch, const char* str, u32 len);
-
-// 2D8E28.c
+void TkMcSetDebugLock(s32 lock);
+void TkMcSetLoadFilePos(s32 port, s32 pos);
+s32 TkMcGetLoadFilePos(s32 port);
+s32 TkMcSync(s32 mode, s32* outCmd, s32* outResult);
+s32 TkMcSeek(s32 fd, s32 offset, s32 mode);
+s32 TkMcWrite(s32 fd, void* buff, s32 size);
+s32 TkMcRead(s32 fd, void* buff, s32 size);
+s32 TkMcOpen(const char* name, s32 mode);
+s32 TkMcMkdir(const char* name);
+s32 TkMcGetDir(const char* name, u32 mode, s32 maxent, sceMcTblGetDir* table);
+s32 TkMcFormat(void);
+s32 TkMcClose(s32 fd);
+void TkMcSetExecPort(s32 port);
+s32 TkMcGetExecPort(void);
+s32 TkMcGetInfo(s32 port, s32* type, s32* free, s32* format);
+void TkInitMc(void);
+void TkRemoveMc(void);
+void TkMcDebugWrite(const char* name, const char* text, u32 len);
 void func_002D8E28(char* path, const char* format, s32 slot);
 void func_002D8E98(char* path, const char* format);
+
+// 2D8E28.c
 s32 func_002D8F48(void); // returns flags
 s32 func_002D93E8(void);
 s32 func_002D93F8(void); // isDevkit ?
