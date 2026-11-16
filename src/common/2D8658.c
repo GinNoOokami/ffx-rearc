@@ -88,7 +88,12 @@ s32 TkMcWrite(s32 fd, void* buff, s32 size) {
     return sceMcWrite(fd, buff, size);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D8960);
+s32 TkMcRead(s32 fd, void* buff, s32 size) {
+    if (TkGetTGS()) {
+        return 0;
+    }
+    return sceMcRead(fd, buff, size);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D8658", func_002D89B8);
 
