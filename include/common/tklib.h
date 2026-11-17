@@ -51,6 +51,7 @@ u16 TkGetControlerReptHist(s32 port, s32 slot, s32 n);
 u16 TkGetControlerRept2Hist(s32 port, s32 slot, s32 n);
 u16 TkGetControlerTrigHist(s32 port, s32 slot, s32 n);
 u16 TkGetControlerTrigRHist(s32 port, s32 slot, s32 n);
+u8 TkGetControlerAnalogHist(s32 port, s32 slot, s32 index, s32 n);
 
 // 2D3A08.c
 void TkClearSoundSyncVFlag(void);
