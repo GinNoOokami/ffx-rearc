@@ -235,7 +235,12 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2F48);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2F80);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2FC0);
+void func_002D2FC0(Unk0078A7C8* ptr, u8 lowActuator, u8 highActuator) {
+    ptr->unkB0[0] = lowActuator;
+    ptr->unkB0[1] = highActuator;
+    ptr->unkB8[0] = 0;
+    ptr->unkB8[1] = 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2FD8);
 
