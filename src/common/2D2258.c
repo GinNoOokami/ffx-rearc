@@ -44,6 +44,7 @@ typedef struct {
 } Unk0078A7C8; // size:0xC0
 
 extern s8 D_00561B10[];
+extern s32 D_0078A7C0[2]; // bit n set while this port's slot n is open?
 
 extern Unk0078A7C8 D_0078A7C8[2][1];
 extern u8 D_0078ABC0[2][1][16];
@@ -256,7 +257,13 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D3668);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D3738);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D3818);
+void func_002D3818(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        D_0078A7C0[i] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D3850);
 
