@@ -132,7 +132,7 @@ u8 TkGetControlerPress(s32 port, s32 slot) { return GetUnk0078A7C8(port, slot)->
 
 u8 TkGetControlerIdHist(s32 port, s32 slot, s32 n) { return func_002D23C0(port, slot, n)->id; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2558);
+u8 TkGetControlerPressHist(s32 port, s32 slot, s32 n) { return func_002D23C0(port, slot, n)->press; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2578);
 
