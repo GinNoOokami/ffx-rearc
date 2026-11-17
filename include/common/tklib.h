@@ -48,6 +48,7 @@ void TkSetControlerActuatorLow(s32 port, s32 slot, u8 level);
 void TkSetControlerActuatorHigh(s32 port, s32 slot, u8 level);
 u16 TkGetControlerHist(s32 port, s32 slot, s32 n);
 u16 TkGetControlerReptHist(s32 port, s32 slot, s32 n);
+u16 TkGetControlerRept2Hist(s32 port, s32 slot, s32 n);
 
 // 2D3A08.c
 void TkClearSoundSyncVFlag(void);
