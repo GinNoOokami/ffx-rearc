@@ -9,7 +9,7 @@ typedef struct {
 
 typedef struct {
     /* 0x00 */ Unk0078A7C8Entry entries[4];
-    /* 0x80 */ u8 unk80;
+    /* 0x80 */ u8 id; // the controller type ID libpad reports?
     /* 0x81 */ u8 unk81;
     /* 0x82 */ u8 unk82;
     /* 0x83 */ s8 unk83;
@@ -123,7 +123,7 @@ void TkSetControlerActuatorLow(s32 port, s32 slot, u8 level) { GetUnk0078A7C8(po
 
 void TkSetControlerActuatorHigh(s32 port, s32 slot, u8 level) { GetUnk0078A7C8(port, slot)->actuatorHigh = level; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D24E8);
+u8 TkGetControlerId(s32 port, s32 slot) { return GetUnk0078A7C8(port, slot)->id; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2510);
 
