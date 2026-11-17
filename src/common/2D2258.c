@@ -121,7 +121,7 @@ s32 TkGetControlerActuatorNumber(s32 port, s32 slot) {
 
 void TkSetControlerActuatorLow(s32 port, s32 slot, u8 level) { GetUnk0078A7C8(port, slot)->actuatorLow = level; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D24C0);
+void TkSetControlerActuatorHigh(s32 port, s32 slot, u8 level) { GetUnk0078A7C8(port, slot)->actuatorHigh = level; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D24E8);
 
