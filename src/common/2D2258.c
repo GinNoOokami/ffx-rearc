@@ -7,7 +7,9 @@
 typedef struct {
     /* 0x00 */ u8 id;
     /* 0x01 */ u8 press;
-    /* 0x02 */ u8 unk2[0x20 - 0x02];
+    /* 0x02 */ u8 unk2[0x04 - 0x02];
+    /* 0x04 */ u16 buttons; // buttons held this frame?
+    /* 0x06 */ u8 unk6[0x20 - 0x06];
 } Unk0078A7C8Entry; // size:0x20
 
 typedef struct {
@@ -134,7 +136,7 @@ u8 TkGetControlerIdHist(s32 port, s32 slot, s32 n) { return func_002D23C0(port, 
 
 u8 TkGetControlerPressHist(s32 port, s32 slot, s32 n) { return func_002D23C0(port, slot, n)->press; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2578);
+u16 TkGetControlerHist(s32 port, s32 slot, s32 n) { return func_002D23C0(port, slot, n)->buttons; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2598);
 

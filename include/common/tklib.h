@@ -46,6 +46,7 @@ s32 TkGetControlerBind(s32 port, s32 slot, u16 bindMask);
 s32 TkGetControlerActuatorNumber(s32 port, s32 slot);
 void TkSetControlerActuatorLow(s32 port, s32 slot, u8 level);
 void TkSetControlerActuatorHigh(s32 port, s32 slot, u8 level);
+u16 TkGetControlerHist(s32 port, s32 slot, s32 n);
 
 // 2D3A08.c
 void TkClearSoundSyncVFlag(void);
