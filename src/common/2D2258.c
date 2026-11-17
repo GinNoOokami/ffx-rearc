@@ -34,10 +34,11 @@ typedef struct {
     /* 0x9F */ u8 unk9F;
     /* 0xA0 */ u8 unkA0[0xA6 - 0xA0];
     /* 0xA6 */ s16 unkA6;
-    /* 0xA8 */ u8 unkA8[0xB6 - 0xA8];
+    /* 0xA8 */ u8 unkA8[0xB0 - 0xA8];
+    /* 0xB0 */ u8 unkB0[6];
     /* 0xB6 */ u8 unkB6;
     /* 0xB7 */ u8 unkB7;
-    /* 0xB8 */ u8 unkB8[0xBE - 0xB8];
+    /* 0xB8 */ u8 unkB8[6];
     /* 0xBE */ u8 actuatorLow;
     /* 0xBF */ u8 actuatorHigh;
 } Unk0078A7C8; // size:0xC0
@@ -196,7 +197,19 @@ void func_002D27E8(Unk0078A7C8* ptr) {
     ptr->unkB7 = 8;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D27F8);
+void func_002D27F8(Unk0078A7C8* ptr) {
+    s32 i;
+
+    ptr->actuatorLow = 0;
+    ptr->actuatorHigh = 0;
+    ptr->unkB6 = 8;
+    ptr->unkB7 = 8;
+
+    for (i = 0; i < 6; i++) {
+        ptr->unkB0[i] = 0xFF;
+        ptr->unkB8[i] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2848);
 
