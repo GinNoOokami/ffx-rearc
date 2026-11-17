@@ -3,8 +3,11 @@
 #include "common.h"
 #include "common/tklib.h"
 
+// one frame of controller input?
 typedef struct {
-    u8 unk0[0x20];
+    /* 0x00 */ u8 id;
+    /* 0x01 */ u8 press;
+    /* 0x02 */ u8 unk2[0x20 - 0x02];
 } Unk0078A7C8Entry; // size:0x20
 
 typedef struct {
@@ -127,7 +130,7 @@ u8 TkGetControlerId(s32 port, s32 slot) { return GetUnk0078A7C8(port, slot)->id;
 
 u8 TkGetControlerPress(s32 port, s32 slot) { return GetUnk0078A7C8(port, slot)->press; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2538);
+u8 TkGetControlerIdHist(s32 port, s32 slot, s32 n) { return func_002D23C0(port, slot, n)->id; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2558);
 
