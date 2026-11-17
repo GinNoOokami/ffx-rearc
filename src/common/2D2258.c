@@ -182,7 +182,19 @@ void func_002D26A0(Unk0078A7C8Entry* entry) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2730);
+void func_002D2730(Unk0078A7C8* ptr) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        ptr->analog[i] = 0x80;
+    }
+    for (i = 4; i < 12; i++) {
+        ptr->analog[i] = 0;
+    }
+    for (; i < 16; i++) {
+        ptr->analog[i] = 0x80;
+    }
+}
 
 void func_002D27C0(Unk0078A7C8Entry* entry) {
     entry->id = 0xFF;
