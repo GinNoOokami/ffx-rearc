@@ -23,8 +23,7 @@ typedef struct {
     /* 0x81 */ u8 unk81;
     /* 0x82 */ u8 press; // pressure-sensitive buttons on (DualShock 2)?
     /* 0x83 */ s8 unk83;
-    /* 0x84 */ u8 unk84;
-    /* 0x85 */ u8 unk85[0x94 - 0x85];
+    /* 0x84 */ u8 analog[0x10]; // stick axes and button pressures (current)?
     /* 0x94 */ s16 unk94;
     /* 0x96 */ s16 unk96;
     /* 0x98 */ u16 unk98;
@@ -164,7 +163,7 @@ u8 TkGetControlerAnalogHist(s32 port, s32 slot, s32 index, s32 n) {
     return func_002D23C0(port, slot, n)->analog[index];
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2678);
+u8 TkGetControlerAnalog(s32 port, s32 slot, s32 index) { return GetUnk0078A7C8(port, slot)->analog[index]; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D26A0);
 
