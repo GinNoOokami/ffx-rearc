@@ -9,9 +9,9 @@ typedef struct {
     /* 0x01 */ u8 press;
     /* 0x02 */ u8 unk2[0x04 - 0x02];
     /* 0x04 */ u16 buttons; // buttons held this frame?
-    /* 0x06 */ u16 trig; // buttons newly pressed this frame?
-    /* 0x08 */ u8 unk8[0x0A - 0x08];
-    /* 0x0A */ u16 rept; // buttons with auto-repeat (re-fire while held)?
+    /* 0x06 */ u16 trig;    // buttons newly pressed this frame?
+    /* 0x08 */ u16 trigR;   // buttons released this frame?
+    /* 0x0A */ u16 rept;    // buttons with auto-repeat (re-fire while held)?
     /* 0x0C */ u8 unkC[0x1C - 0x0C];
     /* 0x1C */ u16 rept2; // a second auto-repeat set (another rate)?
     /* 0x1E */ u8 unk1E[0x20 - 0x1E];
@@ -158,7 +158,7 @@ u16 TkGetControlerRept2Hist(s32 port, s32 slot, s32 n) { return func_002D23C0(po
 
 u16 TkGetControlerTrigHist(s32 port, s32 slot, s32 n) { return func_002D23C0(port, slot, n)->trig; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2628);
+u16 TkGetControlerTrigRHist(s32 port, s32 slot, s32 n) { return func_002D23C0(port, slot, n)->trigR; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2648);
 
