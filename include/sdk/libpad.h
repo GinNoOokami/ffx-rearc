@@ -18,6 +18,13 @@
 #define scePadStateStable (6)
 #define scePadStateClosed (99) /* port not open (SDK 2.1+) */
 
+/* scePadInfoAct terms */
+#define InfoActFunc (1)
+#define InfoActSub (2)
+#define InfoActSize (3)
+#define InfoActCurr (4)
+#define InfoActSign (5)
+
 int scePadInit(int mode);                                              /* 0x2DD908 */
 int scePadEnd(void);                                                   /* 0x2DDAE8, cmd 0x0F */
 int scePadPortOpen(int port, int slot, u_long128* addr);               /* 0x2DDB68, cmd 0x01 */

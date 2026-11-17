@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <sdk/libpad.h>
 
 #include "common.h"
 #include "common/tklib.h"
@@ -250,7 +251,13 @@ void func_002D2F48(Unk0078A7C8* ptr) {
     ptr->unkB8[1] = high;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2F80);
+// bits in the motor's level: 0 none, 1 on/off (small), 8 variable (large)?
+s32 func_002D2F80(s32 port, s32 slot, s32 actno) {
+    if (actno == 0xFF) {
+        return 0;
+    }
+    return scePadInfoAct(port, slot, actno, InfoActSize) == 0 ? 1 : 8;
+}
 
 void func_002D2FC0(Unk0078A7C8* ptr, u8 lowActuator, u8 highActuator) {
     ptr->unkB0[0] = lowActuator;
