@@ -191,7 +191,10 @@ void func_002D27C0(Unk0078A7C8Entry* entry) {
     func_002D26A0(entry);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D27E8);
+void func_002D27E8(Unk0078A7C8* ptr) {
+    ptr->unkB6 = 8;
+    ptr->unkB7 = 8;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D27F8);
 
