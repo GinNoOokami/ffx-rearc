@@ -165,7 +165,19 @@ u8 TkGetControlerAnalogHist(s32 port, s32 slot, s32 index, s32 n) {
 
 u8 TkGetControlerAnalog(s32 port, s32 slot, s32 index) { return GetUnk0078A7C8(port, slot)->analog[index]; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D26A0);
+void func_002D26A0(Unk0078A7C8Entry* entry) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        entry->analog[i] = 0x80;
+    }
+    for (i = 4; i < 12; i++) {
+        entry->analog[i] = 0;
+    }
+    for (; i < 16; i++) {
+        entry->analog[i] = 0x80;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2730);
 
