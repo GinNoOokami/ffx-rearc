@@ -11,7 +11,7 @@ typedef struct {
     /* 0x04 */ u16 buttons; // buttons held this frame?
     /* 0x06 */ s16 unk6;
     /* 0x08 */ u8 unk8[0x0A - 0x08];
-    /* 0x0A */ s16 unkA;
+    /* 0x0A */ u16 rept; // buttons with auto-repeat (re-fire while held)?
     /* 0x0C */ u8 unkC[0x1C - 0x0C];
     /* 0x1C */ s16 unk1C;
     /* 0x1E */ u8 unk1E[0x20 - 0x1E];
@@ -148,11 +148,11 @@ void TkClearControlerHist(s32 port, s32 slot, s32 n) {
 
     entry->buttons = 0;
     entry->unk6 = 0;
-    entry->unkA = 0;
+    entry->rept = 0;
     entry->unk1C = 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D25C8);
+u16 TkGetControlerReptHist(s32 port, s32 slot, s32 n) { return func_002D23C0(port, slot, n)->rept; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D25E8);
 
