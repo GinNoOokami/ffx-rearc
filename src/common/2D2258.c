@@ -292,7 +292,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D3668);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D3738);
 
-void func_002D3818(void) {
+void TkInitControlerWork(void) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
