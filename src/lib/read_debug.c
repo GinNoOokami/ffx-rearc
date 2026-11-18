@@ -370,7 +370,7 @@ void HostReadQServe(void) {
                     }
                 }
             }
-            
+
             size = entry->disc_size;
         } else {
             if (entry->lsn != 0) {
