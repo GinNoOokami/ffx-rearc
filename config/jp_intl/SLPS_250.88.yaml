@@ -119,6 +119,7 @@ segments:
     - [0x46DDE0, rodata, 56DDE0]
     - [0x4733C8, .rodata, lib/decode]
     - [0x4733E0, .rodata, lib/read_debug]
+    - [0x473424, pad, 573424] # the .rodata after it starts 16-aligned; subalign 8 can't express that
     - [0x473430, rodata, 573430]
     - [0x475BA0, .rodata, common/2D2258]
     - [0x475BF0, rodata, 575BF0]

@@ -30,11 +30,6 @@ extern const char* file_name_chg_to[FILE_NAME_CHG_TBL_CNT];
 extern char file_name_buff[0x200]; // name buffer, size inferred
 extern char D_006A2F10[];
 
-// rodata string literals
-extern char D_00573400[]; // "read_debug.c", emitted by INCLUDE_RODATA
-
-void HostReadQServe(void);
-
 // Clears the file-name change table, the first time only (file_name_chg_init).
 void FileNameChgInit(void) {
     s32 i;
@@ -62,7 +57,7 @@ s32 FileNameChgAdd(const char* arg0, const char* arg1) {
     }
 
     if (i == FILE_NAME_CHG_TBL_CNT) {
-        movie_err("i!=FILE_NAME_CHG_TBL_CNT", D_00573400, 0x50);
+        movie_err("i!=FILE_NAME_CHG_TBL_CNT", "read_debug.c", 0x50);
     }
 
     file_name_chg_from[i] = arg0;
@@ -186,12 +181,10 @@ s32 HostFileSizeGet(s32 id) {
 // Host slot +0x04: the same lookup as FileLsnGet.
 s32 HostFileLsnGet(s32 arg0) { return TblLsnGet(sa_file.id_base + arg0); }
 
-INCLUDE_RODATA("asm/jp_intl/nonmatchings/lib/read_debug", D_00573400);
-
 // Assert an invalid fd
 void FdCheck(s32 fd, const char* path) {
     if (fd < 0) {
-        movie_err("fd >= 0", D_00573400, 0x14D);
+        movie_err("fd >= 0", "read_debug.c", 0x14D);
     }
 }
 
@@ -207,7 +200,7 @@ void* HostPcLoad(const char* path, s32* arg1) {
     size = sceLseek(fd, 0, SCE_SEEK_END);
     sceLseek(fd, 0, SCE_SEEK_SET);
 
-    block = Mem_Alloc((size + 3) / 4 * 4, 10, D_00573400, 0x165);
+    block = Mem_Alloc((size + 3) / 4 * 4, 10, "read_debug.c", 0x165);
 
     FlushCache(0);
 
@@ -234,9 +227,9 @@ void* func_00255020(const char* path, s32* arg1) {
     sceLseek(fd, 0, SCE_SEEK_SET);
 
     if ((FFXIsPC() == 1) && ffx_debugmode == 0) {
-        block = Mem_Alloc((size + 3) / 4 * 4, 10, D_00573400, 0x188);
+        block = Mem_Alloc((size + 3) / 4 * 4, 10, "read_debug.c", 0x188);
     } else {
-        block = Mem_AllocDebug((size + 3) / 4 * 4, 10, D_00573400, 0x18A);
+        block = Mem_AllocDebug((size + 3) / 4 * 4, 10, "read_debug.c", 0x18A);
     }
     FlushCache(0);
 
@@ -251,28 +244,28 @@ void* func_00255020(const char* path, s32* arg1) {
     return block;
 }
 
-// Not matching yet. With NON_MATCHING the C below is one instruction off, but only because of
-// three changes that steer the compiler and are unlikely to be in the original:
+// Matches, but not in its original shape: three changes below steer the compiler and are
+// unlikely to be in the original source. Each stands in for something not yet identified.
 // - `goto copy`: the target shares one FlushCache/memcpy tail between the two reads of the
-//   disc_size block. Written as plain if/else, the first scheduler moves `rest = size & 0x7FF`
-//   above the secs == 0 read call (the target keeps it after); the call then ends its basic
-//   block, flow inserts a (use (const_int 0)) after it, and cross-jumping no longer merges
-//   the two identical tails.
-// - the empty `do {} while (0)` at the end of the ffx_hddmode != 0 branch: without it there
-//   is an extra jump at the end of that branch.
-// - `one`: the ex-file waits pass a local set to 1. It makes `archive->busy = 1` use a0 and
-//   keeps the D_0030DAB4 = 1 / D_0057C700 = entry store order, as in the target.
-// Still different: in the secs == 0 read, `rest` lands in the call's delay slot; the target
-// sets a3 = sp there and computes rest after the call. The same C without the three changes
-// is 23 instructions off. The release counterpart ReadQEntryRead has the same read logic.
-#ifndef NON_MATCHING
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/read_debug", HostReadQServe);
-#else
+//   disc_size block. Written as plain if/else the tails stay separate: the one-sector copy
+//   falls into the join, so flow puts a (use (const_int 0)) after its memcpy call, and
+//   cross-jumping stops at that insn. The original likely has duplicated code of some other
+//   shape that still merges.
+// - `size = entry->disc_size;` after the unpack block: a dead store. Any dead assignment to a
+//   used local works, but only at the end of this path; it keeps a block there until gcse,
+//   so gcse's split edge for `i + 1` doesn't add a jump at the end of the host-read branch.
+// - `one`: the ex-file waits pass a local set to 1. Any local set to 1 inside the loop and
+//   read somewhere works: it adds a third constant 1 next to the ones for `archive->busy = 1`
+//   and `D_0030DAB4 = 1`, so the loop pass hoists them (a0 for busy, the target's store order
+//   around TkSignalSemaBGThread).
+// Not a stand-in: TkSignalSemaBGThread has no prototype in this file (its 2D19F8.h isn't
+// included); a void prototype puts the D_0030DAB4 re-test in v0 instead of v1.
+// The release counterpart ReadQEntryRead has the same read logic.
 void HostReadQServe(void) {
     sceCdRMode mode;
     s32 stat;
-    SaFile* archive;
-    char* buf;
+    SaFile* archive = SaFileGet();
+    char* buf = ScratchBuffGet();
     ReadQEntry* entry;
     ExFile* exFile;
     s32 fd;
@@ -282,14 +275,12 @@ void HostReadQServe(void) {
     s32 i;
     s32 one;
 
-    archive = SaFileGet();
-    buf = ScratchBuffGet();
-
     for (i = 0; i < 64; i++) {
         entry = &read_q[i];
         if (entry->active == 0) {
             continue;
         }
+
         if (entry->cancel != 0) {
             ReadQEntryClear(i);
             continue;
@@ -305,18 +296,22 @@ void HostReadQServe(void) {
             if (fd < 0) {
                 dbgBreak();
             }
+
             while (sceIoctl(fd, SCE_FS_EXECUTING, &stat), stat != 0) {
                 task_wait(one);
             }
+
             sceLseek(fd, exFile->offset, SCE_SEEK_SET);
             while (sceIoctl(fd, SCE_FS_EXECUTING, &stat), stat != 0) {
                 task_wait(one);
             }
             FlushCache(0);
+
             sceRead(fd, entry->buffer, exFile->size);
             while (sceIoctl(fd, SCE_FS_EXECUTING, &stat), stat != 0) {
                 task_wait(one);
             }
+
             sceClose(fd);
             FlushCache(0);
         } else if (ffx_hddmode != 0) {
@@ -324,13 +319,16 @@ void HostReadQServe(void) {
             if (entry->compressed != 0 && entry->size < size) {
                 size = entry->size + 5;
                 secs = size / 2048;
+
                 if (secs != 0 && size > 0) {
                     rest = secs * 2048;
                     CdReadRetry(entry->lsn, size, entry->buffer, &mode, entry->group);
                     FlushCache(0);
+
                     memcpy(entry->buffer, (char*)entry->buffer + 5, rest);
                     CdReadRetry(entry->lsn + secs, 0x800, buf, &mode, entry->group);
                     FlushCache(0);
+
                     size -= rest;
                     memcpy((char*)entry->buffer + rest, buf, size - 5);
                 } else {
@@ -342,16 +340,15 @@ void HostReadQServe(void) {
                 secs = size / 2048;
                 if (secs != 0) {
                     CdReadRetry(entry->lsn, entry->disc_size, entry->buffer, &mode, entry->group);
-                    rest = size & 0x7FF;
-                    if (rest != 0) {
+                    if ((size & 0x7FF) != 0) {
                         CdReadRetry(entry->lsn + secs, 0x800, buf, &mode, entry->group);
                         goto copy;
                     }
                     FlushCache(0);
                 } else {
                     CdReadRetry(entry->lsn, 0x800, buf, &mode, entry->group);
-                    rest = size & 0x7FF;
                 copy:
+                    rest = size & 0x7FF;
                     FlushCache(0);
                     memcpy((char*)entry->buffer + size - rest, buf, rest);
                 }
@@ -360,9 +357,11 @@ void HostReadQServe(void) {
                         while (D_0030DAB4 != 0) {
                             task_wait(1);
                         }
+
                         D_0030DAB4 = 1;
                         D_0057C700 = entry;
                         TkSignalSemaBGThread(); // no prototype: a void one changes this function's codegen
+
                         while (D_0030DAB4 != 0) {
                             task_wait(1);
                         }
@@ -371,14 +370,15 @@ void HostReadQServe(void) {
                     }
                 }
             }
-            do {
-            } while (0);
+            
+            size = entry->disc_size;
         } else {
             if (entry->lsn != 0) {
                 archive->host_fd = sceOpen(read_q_path[i], SCE_RDONLY);
                 FdCheck(archive->host_fd, read_q_path[i]);
                 sceLseek(archive->host_fd, entry->lsn << 11, SCE_SEEK_SET);
                 FlushCache(0);
+
                 sceRead(archive->host_fd, entry->buffer, entry->size);
                 sceClose(archive->host_fd);
                 FlushCache(0);
@@ -386,6 +386,7 @@ void HostReadQServe(void) {
                 archive->host_fd = sceOpen(read_q_path[i], SCE_RDONLY | SCE_NOWAIT);
                 FdCheck(archive->host_fd, read_q_path[i]);
                 FlushCache(0);
+
                 sceRead(archive->host_fd, entry->buffer, entry->size);
                 while (sceIoctl(archive->host_fd, SCE_FS_EXECUTING, &stat), stat != 0) {
                     task_wait(1);
@@ -398,13 +399,13 @@ void HostReadQServe(void) {
         if (entry->callback != NULL) {
             ReadQCallbackCall(entry);
         }
+
         archive->busy = 0;
         archive->busy_index = -1;
         archive->host_fd = -1;
         entry->active = 0;
     }
 }
-#endif
 
 // Debug PcFileTblSet
 void HostPcFileTblSet(const char* path) {
