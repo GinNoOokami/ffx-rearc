@@ -1,7 +1,8 @@
 #include <stdio.h>
 
 #include "common.h"
-#include "common/tklib.h"
+#include "common/2D5820.h"
+#include "common/2D9430.h"
 
 extern volatile u8 ffx_langmode;
 extern volatile s8 ffx_videomode;

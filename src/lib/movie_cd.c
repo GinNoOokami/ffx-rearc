@@ -7,7 +7,7 @@
 #include "lib/movie.h"
 #include "lib/libmscd.h"
 #include "lib/sasa.h"
-#include "common/tklib.h"
+#include "common/2D3A08.h"
 
 // Movie disc reads: from the CD (sceCdRead, retries, one-sector cache) or, when m->unk5075D is set,
 // from the HDD install (hddcopy.c). Also owns the sceCdCallback handler and the completion state

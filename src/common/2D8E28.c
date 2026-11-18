@@ -6,6 +6,8 @@
 
 #include "common.h"
 #include "common/tklib.h"
+#include "common/2D8E28.h"
+#include "common/2D9430.h"
 #include "devkit.h"
 
 typedef struct {

@@ -2,7 +2,7 @@
 #include <sdk/libpad.h>
 
 #include "common.h"
-#include "common/tklib.h"
+#include "common/2D2258.h"
 
 // one frame of controller input?
 typedef struct {

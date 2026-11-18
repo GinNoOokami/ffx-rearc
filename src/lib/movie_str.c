@@ -5,7 +5,7 @@
 #include "lib/movie.h"
 #include "devkit.h"
 #include "extern.h"
-#include "common/tklib.h"
+#include "common/2D9430.h"
 
 /*?*/ void func_0015CAE0(); /* static */
 void func_0015F7E0(MovieCtx* m, s32 width, s32 height, s32 arg3);

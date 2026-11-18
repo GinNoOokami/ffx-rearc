@@ -1,7 +1,7 @@
 #include <string.h>
 
 #include "common.h"
-#include "common/tklib.h"
+#include "common/2D93C0.h"
 #include "devkit.h"
 
 // Message to the host PC over the dev kit's DECI2 link. func_002D8608 fills the header through

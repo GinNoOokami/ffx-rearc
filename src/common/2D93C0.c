@@ -1,5 +1,5 @@
 #include "common.h"
-#include "common/tklib.h"
+#include "common/2D93C0.h"
 
 extern s8 ffx_debugmode;
 extern const s8 ffx_pcmode; // dev build

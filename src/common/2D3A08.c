@@ -2,7 +2,8 @@
 #include <sdk/eeregs.h>
 
 #include "common.h"
-#include "common/tklib.h"
+#include "common/2D19F8.h"
+#include "common/2D3A08.h"
 #include "extern.h"
 
 void func_002D3E70(void);

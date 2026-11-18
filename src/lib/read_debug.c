@@ -9,6 +9,8 @@
 #include "mem.h"
 #include "lib/read_debug.h"
 #include "common/tklib.h"
+#include "common/2D8E28.h"
+#include "common/2D93C0.h"
 #include "lib/sasa.h"
 
 #define FILE_NAME_CHG_TBL_CNT 16
@@ -360,7 +362,7 @@ void HostReadQServe(void) {
                         }
                         D_0030DAB4 = 1;
                         D_0057C700 = entry;
-                        TkSignalSemaBGThread();
+                        TkSignalSemaBGThread(); // no prototype: a void one changes this function's codegen
                         while (D_0030DAB4 != 0) {
                             task_wait(1);
                         }

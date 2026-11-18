@@ -4,6 +4,8 @@
 
 #include "common.h"
 #include "common/tklib.h"
+#include "common/2D19F8.h"
+#include "common/2D8658.h"
 
 // Indexed by sceMcFuncNo* command code; no code reference in this build
 char* gMcFuncNames[] = {
