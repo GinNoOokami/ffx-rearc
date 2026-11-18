@@ -239,7 +239,17 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2928);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2BB0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2D70);
+s32 func_002D2D70(s32 port, s32 slot, s32 state, Unk0078A7C8Entry* entry) {
+    Unk0078A7C8* ptr = GetUnk0078A7C8(port, slot);
+    if (scePadInfoPressMode(port, slot) == 1) {
+        if ((entry->press & 0xF) != 9 && scePadEnterPressMode(port, slot)) {
+            state = 7;
+        }
+    } else {
+        ptr->press = 0;
+    }
+    return state;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2E10);
 
