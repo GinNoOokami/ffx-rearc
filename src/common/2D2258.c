@@ -381,7 +381,16 @@ void func_002D38C0(s32 port, s32 slot) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D3990);
+void TkResetControlerWork(void) {
+    s32 port;
+    s32 slot;
+
+    for (port = 0; port < 2; port++) {
+        for (slot = 0; slot < 1; slot++) {
+            func_002D38C0(port, slot);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D39F8);
 
