@@ -220,7 +220,14 @@ void TkCdRead(s32 group, s32 fid, void* buf) {
     FlushCache(0);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001252F8);
+void TkCdReadNB(s32 group, s32 fid, void* buf) {
+    CdRead* archive = GetCD();
+
+    archive->group_set(group);
+    FlushCache(0);
+
+    archive->read_q_file_add(fid, buf, NULL, NULL);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125370);
 
