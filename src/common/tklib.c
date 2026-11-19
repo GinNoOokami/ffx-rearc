@@ -1,6 +1,8 @@
 #include "common.h"
 #include "common/tklib.h"
 
+extern u8 TkTGSFlag;
+
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124440);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124468);
@@ -15,7 +17,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244A8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244B8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", TkGetTGS);
+s32 TkGetTGS(void) { return TkTGSFlag; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244D0);
 
