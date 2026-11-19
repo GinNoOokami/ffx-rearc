@@ -231,7 +231,26 @@ void TkCdReadNB(s32 group, s32 fid, void* buf) {
 
 s32 TkCdReadSync(s32 mode) { return GetCD()->read_q_sync(mode); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001253A0);
+void* TkCdReadWithMalloc2(s32 group, s32 fid, s32 minSize) {
+    CdRead* archive = GetCD();
+    s32 size;
+    u8* buf;
+
+    archive->group_set(group);
+    size = archive->file_size_get(fid);
+    buf = func_001246B0(size >= minSize ? size : minSize);
+    buf[0] = 0;
+    buf[1] = 0;
+    buf[2] = 0;
+    buf[3] = 0;
+    FlushCache(0);
+
+    archive->read_q_file_add(fid, buf, NULL, NULL);
+    archive->read_q_sync(0);
+    FlushCache(0);
+
+    return buf;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125460);
 
