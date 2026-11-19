@@ -293,7 +293,42 @@ s32 func_002D2D70(s32 port, s32 slot, s32 state, Unk0078A7C8Entry* entry) {
     return state;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2E10);
+s32 func_002D2E10(s32 port, s32 slot) {
+    s32 actCount = scePadInfoAct(port, slot, -1, 0);
+    s32 combCount;
+    s32 combSize;
+    s32 act;
+    s32 sub;
+    s32 act1 = 0xFF;
+    s32 act2 = 0xFF;
+    s32 i;
+    s32 j;
+
+    if (actCount != 0) {
+        combCount = scePadInfoComb(port, slot, -1, 0);
+
+        for (i = 0; i < combCount; i++) {
+            act1 = 0xFF;
+            act2 = 0xFF;
+            combSize = scePadInfoComb(port, slot, i, -1);
+            for (j = 0; j < combSize; j++) {
+                act = scePadInfoComb(port, slot, i, j);
+                sub = scePadInfoAct(port, slot, act, InfoActSub);
+                if (sub == 1) {
+                    act1 = act;
+                }
+                if (sub == 2) {
+                    act2 = act;
+                }
+            }
+            if ((act1 | act2) != 0xFF) {
+                break;
+            }
+        }
+    }
+
+    return act1 | (act2 << 8);
+}
 
 void func_002D2F48(Unk0078A7C8* ptr) {
     s32 low;
