@@ -229,7 +229,7 @@ void TkCdReadNB(s32 group, s32 fid, void* buf) {
     archive->read_q_file_add(fid, buf, NULL, NULL);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125370);
+s32 TkCdReadSync(s32 mode) { return GetCD()->read_q_sync(mode); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001253A0);
 
