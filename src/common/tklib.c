@@ -208,7 +208,17 @@ void* TkCdReadWithMallocWithMessage(s32 group, s32 fid) {
     return buf;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125268);
+void TkCdRead(s32 group, s32 fid, void* buf) {
+    CdRead* archive = GetCD();
+
+    archive->group_set(group);
+    archive->file_size_get(fid);
+    FlushCache(0);
+
+    archive->read_q_file_add(fid, buf, NULL, NULL);
+    archive->read_q_sync(0);
+    FlushCache(0);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001252F8);
 
