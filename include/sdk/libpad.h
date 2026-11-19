@@ -25,6 +25,9 @@
 #define InfoActCurr (4)
 #define InfoActSign (5)
 
+/* scePadPortOpen DMA buffer size, in u_long128 units */
+#define scePadDmaBufferMax (16)
+
 int scePadInit(int mode);                                              /* 0x2DD908 */
 int scePadEnd(void);                                                   /* 0x2DDAE8, cmd 0x0F */
 int scePadPortOpen(int port, int slot, u_long128* addr);               /* 0x2DDB68, cmd 0x01 */

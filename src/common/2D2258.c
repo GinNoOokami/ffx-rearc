@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "common/2D2258.h"
+#include "common/2D3A08.h"
 
 // one frame of controller input?
 typedef struct {
@@ -47,6 +48,7 @@ extern u16 D_00561B20[4];
 extern s32 D_0078A7C0[2]; // bit n set while this port's slot n is open?
 
 extern Unk0078A7C8 D_0078A7C8[2][1];
+extern u_long128 D_0078A9C0[2][1][scePadDmaBufferMax]; // [port][slot]
 extern u8 D_0078ABC0[2][1][16];
 
 void TkSetControlerBindList(s32 port, s32 slot, s32 index, s32 button) { D_0078ABC0[port][slot][index] = button; }
@@ -336,7 +338,15 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D34F8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D35B0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D3668);
+void TkOpenControler(s32 port, s32 slot) {
+    if (!(D_0078A7C0[port] & (1 << slot))) {
+        while (scePadPortOpen(port, slot, D_0078A9C0[port][slot]) != 1) {
+            TkSyncV(0);
+        }
+
+        D_0078A7C0[port] |= 1 << slot;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D3738);
 
