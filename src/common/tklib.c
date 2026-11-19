@@ -1,5 +1,6 @@
 #include "common.h"
 #include "common/tklib.h"
+#include "mem.h"
 
 extern u8 TkTGSFlag;
 
@@ -59,7 +60,12 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124690);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001246A0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001246B0);
+void* func_001246B0(s32 size) {
+    size = ROUND_UP(size, CD_SECTOR_SIZE);
+
+    Mem_SetAlignment(64);
+    return Mem_Alloc(size, 4, NULL, -1);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124708);
 

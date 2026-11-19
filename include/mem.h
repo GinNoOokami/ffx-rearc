@@ -35,8 +35,7 @@ u32 Mem_GetLargestFree(s32 mode);
 
 // main/mem2
 
-/* Allocator: (size, 10 at every call so far, file name, line). */
-void* Mem_Alloc(s32, s32, const char*, s32);
+void* Mem_Alloc(s32 size, s32 owner, const char* file, s32 line);
 void* Mem_AllocDebug(s32, s32, const char*, s32);
 void* Mem_AllocFromEnd(s32 size, s32 owner, const char* file, s32 line);
 void Mem_Free(void*, s32);

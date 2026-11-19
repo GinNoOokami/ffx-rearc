@@ -10,6 +10,10 @@
 #define ALIGN_32(x) (ALIGN(x, 32))
 #define ALIGN_64(x) (ALIGN(x, 64))
 
+#define ROUND_UP(val, x) (((val) + ((x) - 1)) / (x) * (x))
+
+#define CD_SECTOR_SIZE 2048
+
 /* Signed integers */
 typedef signed char s8;
 typedef short s16;
