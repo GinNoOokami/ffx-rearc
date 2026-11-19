@@ -348,7 +348,24 @@ void TkOpenControler(s32 port, s32 slot) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D3738);
+void TkCloseControler(s32 port, s32 slot) {
+    s32 i;
+    s32 j;
+
+    if (port < 0) {
+        for (i = 0; i < 2; i++) {
+            for (j = 0; j < 1; j++) {
+                TkCloseControler(i, j);
+            }
+        }
+    }
+
+    // bug: a negative port falls through to here and reads D_0078A7C0[-1] (gTkWaitFuncCount)
+    if (D_0078A7C0[port] & (1 << slot)) {
+        scePadPortClose(port, slot);
+        D_0078A7C0[port] &= ~(1 << slot);
+    }
+}
 
 void TkInitControlerWork(void) {
     s32 i;
