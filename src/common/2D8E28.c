@@ -228,7 +228,7 @@ void TkSg_IOPInit(void) {
     }
 
     func_00166098();
-    func_00164A50(hddUsable); // no prototype: a void one changes this function's codegen
+    hdd_module_load_set(hddUsable); // no prototype: a void one changes this function's codegen
 
     if (ffx_debugmode != 0) {
         func_2031978();

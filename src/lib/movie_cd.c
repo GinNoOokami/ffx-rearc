@@ -47,7 +47,7 @@ s32 func_0015B348(MovieCtx* m) {
         if (sceCdDiskReady(DiskReadyNoWait) == SCECdComplete && sceCdStatus() != SCECdStatShellOpen) {
             break;
         }
-        func_001631C0(1);
+        read_err_disp_set(1);
         func_0015C7E8();
         func_0015DD98();
     } while (1);
@@ -64,7 +64,7 @@ s32 func_0015B3F8(s32 arg0) {
         if (sceCdDiskReady(DiskReadyNoWait) == SCECdComplete && sceCdStatus() != SCECdStatShellOpen) {
             break;
         }
-        func_001631C0(1);
+        read_err_disp_set(1);
         if (arg0 == 0) {
             TkSyncV(0);
         } else {
@@ -121,7 +121,7 @@ s32 func_0015B490(u32 lsn, u32 sectors, void* buff, sceCdRMode* mode, MovieCtx* 
         return func_00166970(lsn, buff, sectors * 2048, m->unk50764, m->fd);
     }
 
-    func_001631C0(0);
+    read_err_disp_set(0);
 
     while (1) {
         for (retries = 0; retries < 60; retries++) {
@@ -136,7 +136,7 @@ s32 func_0015B490(u32 lsn, u32 sectors, void* buff, sceCdRMode* mode, MovieCtx* 
                         return; // Bare return, bug in original code (harmless; return value is never read)
                     }
                 }
-                func_001631C0(2);
+                read_err_disp_set(2);
             }
 
             func_0015B348(m);

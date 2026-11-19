@@ -49,8 +49,8 @@ typedef struct {
 extern SaTask* read_task_buff;
 
 s32 CdReadPoll(void);
-void ReadQEntryRead(SaFile*, ReadQEntry*, s32);
-void ReadQEntrySeek(SaFile*, ReadQEntry*, s32);
+void ReadQEntryRead(CdRead*, ReadQEntry*, s32);
+void ReadQEntrySeek(CdRead*, ReadQEntry*, s32);
 s32 ReadQFilePartAdd(s32 id, void* buffer, s32 arg2, u32 size, void* callback, ReadQEntry* arg5);
 void ReadSpinSet(s32);
 s32 ReadQSeekAdd(s32 lsn, s32 group, s32 no);
@@ -121,214 +121,214 @@ extern char D_00595AF0[];
 extern char dbg_line_buff[DBG_LINE_COUNT][DBG_LINE_SIZE]; // ring buffer
 extern char dbg_filter[];
 
-s32 ModuleSizeTblNoGet(void) {
+s32 dvd_system_module_sizetbl(void) {
     if (func_001BD228() == 0) {
         switch (FFXGetLang()) {
         case GAME_REGION_DE:
-            return ModuleSizeTblNoGetDe();
+            return de_system_module_sizetbl();
         case GAME_REGION_FR:
-            return ModuleSizeTblNoGetFr();
+            return fr_system_module_sizetbl();
         case GAME_REGION_IT:
-            return ModuleSizeTblNoGetIt();
+            return it_system_module_sizetbl();
         case GAME_REGION_ES:
-            return ModuleSizeTblNoGetEs();
+            return es_system_module_sizetbl();
         case GAME_REGION_UK:
-            return ModuleSizeTblNoGetUk();
+            return uk_system_module_sizetbl();
         default:
         case GAME_REGION_JP:
-            return ModuleSizeTblNoGetJp();
+            return jp_system_module_sizetbl();
         case GAME_REGION_US:
-            return ModuleSizeTblNoGetUs();
+            return us_system_module_sizetbl();
         }
     }
-    return ModuleSizeTblNoGetUs();
+    return us_system_module_sizetbl();
 }
 
-s32 SizeTblNoGet(void) {
+s32 dvd_system_file_sizetbl(void) {
     if (func_001BD228() == 0) {
         switch (FFXGetLang()) {
         case GAME_REGION_DE:
-            return SizeTblNoGetDe();
+            return de_system_file_sizetbl();
         case GAME_REGION_FR:
-            return SizeTblNoGetFr();
+            return fr_system_file_sizetbl();
         case GAME_REGION_IT:
-            return SizeTblNoGetIt();
+            return it_system_file_sizetbl();
         case GAME_REGION_ES:
-            return SizeTblNoGetEs();
+            return es_system_file_sizetbl();
         case GAME_REGION_UK:
-            return SizeTblNoGetUk();
+            return uk_system_file_sizetbl();
         default:
         case GAME_REGION_JP:
-            return SizeTblNoGetJp();
+            return jp_system_file_sizetbl();
         case GAME_REGION_US:
-            return SizeTblNoGetUs();
+            return us_system_file_sizetbl();
         }
     }
-    return SizeTblNoGetUs();
+    return us_system_file_sizetbl();
 }
 
-s32 func_00162778(void) {
+s32 dvd_cd_id_sector(void) {
     if (func_001BD228() == 0) {
         switch (FFXGetLang()) {
         case GAME_REGION_DE:
-            return func_00171E38();
+            return de_cd_id_sector();
         case GAME_REGION_FR:
-            return func_00171CD0();
+            return fr_cd_id_sector();
         case GAME_REGION_IT:
-            return func_00171D18();
+            return it_cd_id_sector();
         case GAME_REGION_ES:
-            return func_00171E80();
+            return es_cd_id_sector();
         case GAME_REGION_UK:
-            return func_00171DA8();
+            return uk_cd_id_sector();
         default:
         case GAME_REGION_JP:
-            return func_00171D60();
+            return jp_cd_id_sector();
         case GAME_REGION_US:
-            return func_00171DF0();
+            return us_cd_id_sector();
         }
     }
-    return func_00171DF0();
+    return us_cd_id_sector();
 }
 
-s32 FileTblLsnGet(void) {
+s32 dvd_cd_fat_sector(void) {
     if (func_001BD228() == 0) {
         switch (FFXGetLang()) {
         case GAME_REGION_DE:
-            return FileTblLsnGetDe();
+            return de_cd_fat_sector();
         case GAME_REGION_FR:
-            return FileTblLsnGetFr();
+            return fr_cd_fat_sector();
         case GAME_REGION_IT:
-            return FileTblLsnGetIt();
+            return it_cd_fat_sector();
         case GAME_REGION_ES:
-            return FileTblLsnGetEs();
+            return es_cd_fat_sector();
         case GAME_REGION_UK:
-            return FileTblLsnGetUk();
+            return uk_cd_fat_sector();
         default:
         case GAME_REGION_JP:
-            return FileTblLsnGetJp();
+            return jp_cd_fat_sector();
         case GAME_REGION_US:
-            return FileTblLsnGetUs();
+            return us_cd_fat_sector();
         }
     }
-    return FileTblLsnGetUs();
+    return us_cd_fat_sector();
 }
 
-s32 GroupTblLsnGet(void) {
+s32 dvd_cd_fid_sector(void) {
     if (func_001BD228() == 0) {
         switch (FFXGetLang()) {
         case GAME_REGION_DE:
-            return GroupTblLsnGetDe();
+            return de_cd_fid_sector();
         case GAME_REGION_FR:
-            return GroupTblLsnGetFr();
+            return fr_cd_fid_sector();
         case GAME_REGION_IT:
-            return GroupTblLsnGetIt();
+            return it_cd_fid_sector();
         case GAME_REGION_ES:
-            return GroupTblLsnGetEs();
+            return es_cd_fid_sector();
         case GAME_REGION_UK:
-            return GroupTblLsnGetUk();
+            return uk_cd_fid_sector();
         default:
         case GAME_REGION_JP:
-            return GroupTblLsnGetJp();
+            return jp_cd_fid_sector();
         case GAME_REGION_US:
-            return GroupTblLsnGetUs();
+            return us_cd_fid_sector();
         }
     }
-    return GroupTblLsnGetUs();
+    return us_cd_fid_sector();
 }
 
-s32 FileTblSizeGet(void) {
+s32 dvd_cd_fat_size(void) {
     if (func_001BD228() == 0) {
         switch (FFXGetLang()) {
         case GAME_REGION_DE:
-            return FileTblSizeGetDe();
+            return de_cd_fat_size();
         case GAME_REGION_FR:
-            return FileTblSizeGetFr();
+            return fr_cd_fat_size();
         case GAME_REGION_IT:
-            return FileTblSizeGetIt();
+            return it_cd_fat_size();
         case GAME_REGION_ES:
-            return FileTblSizeGetEs();
+            return es_cd_fat_size();
         case GAME_REGION_UK:
-            return FileTblSizeGetUk();
+            return uk_cd_fat_size();
         default:
         case GAME_REGION_JP:
-            return FileTblSizeGetJp();
+            return jp_cd_fat_size();
         case GAME_REGION_US:
-            return FileTblSizeGetUs();
+            return us_cd_fat_size();
         }
     }
-    return FileTblSizeGetUs();
+    return us_cd_fat_size();
 }
 
-s32 func_00162A78(void) {
+s32 dvd_cd_id_size(void) {
     if (func_001BD228() == 0) {
         switch (FFXGetLang()) {
         case GAME_REGION_DE:
-            return func_00171E58();
+            return de_cd_id_size();
         case GAME_REGION_FR:
-            return func_00171CF0();
+            return fr_cd_id_size();
         case GAME_REGION_IT:
-            return func_00171D38();
+            return it_cd_id_size();
         case GAME_REGION_ES:
-            return func_00171EA0();
+            return es_cd_id_size();
         case GAME_REGION_UK:
-            return func_00171DC8();
+            return uk_cd_id_size();
         default:
         case GAME_REGION_JP:
-            return func_00171D80();
+            return jp_cd_id_size();
         case GAME_REGION_US:
-            return func_00171E10();
+            return us_cd_id_size();
         }
     }
-    return func_00171E10();
+    return us_cd_id_size();
 }
 
-s32 GroupTblSizeGet(void) {
+s32 dvd_cd_fid_size(void) {
     if (func_001BD228() == 0) {
         switch (FFXGetLang()) {
         case GAME_REGION_DE:
-            return GroupTblSizeGetDe();
+            return de_cd_fid_size();
         case GAME_REGION_FR:
-            return GroupTblSizeGetFr();
+            return fr_cd_fid_size();
         case GAME_REGION_IT:
-            return GroupTblSizeGetIt();
+            return it_cd_fid_size();
         case GAME_REGION_ES:
-            return GroupTblSizeGetEs();
+            return es_cd_fid_size();
         case GAME_REGION_UK:
-            return GroupTblSizeGetUk();
+            return uk_cd_fid_size();
         default:
         case GAME_REGION_JP:
-            return GroupTblSizeGetJp();
+            return jp_cd_fid_size();
         case GAME_REGION_US:
-            return GroupTblSizeGetUs();
+            return us_cd_fid_size();
         }
     }
-    return GroupTblSizeGetUs();
+    return us_cd_fid_size();
 }
 
-s32 func_00162BF8(void) {
+s32 dvd_cd_fat_data_size(void) {
     if (func_001BD228() == 0) {
         switch (FFXGetLang()) {
         case GAME_REGION_DE:
-            return func_00171E68();
+            return de_cd_fat_data_size();
         case GAME_REGION_FR:
-            return func_00171D00();
+            return fr_cd_fat_data_size();
         case GAME_REGION_IT:
-            return func_00171D48();
+            return it_cd_fat_data_size();
         case GAME_REGION_ES:
-            return func_00171EB0();
+            return es_cd_fat_data_size();
         case GAME_REGION_UK:
-            return func_00171DD8();
+            return uk_cd_fat_data_size();
         default:
         case GAME_REGION_JP:
-            return func_00171D90();
+            return jp_cd_fat_data_size();
         case GAME_REGION_US:
-            return func_00171E20();
+            return us_cd_fat_data_size();
         }
     }
-    return func_00171E20();
+    return us_cd_fat_data_size();
 }
 
-void DiscCheckSet(s8 arg0) { disc_check = arg0; }
+void disk_open_check_set(s8 arg0) { disc_check = arg0; }
 
 // Allocates the ex-file table (512 entries), zeroes it and resets ex_file_cnt.
 void ExFileTblInit(void) {
@@ -342,12 +342,12 @@ void PcFileTblSet(const char* path) { movie_err(D_0056B730, D_0056B720, 524); }
 void* PCload(const char* path, s32* unused) { movie_err(D_0056B750, D_0056B720, 529); }
 
 // Returns scratch_buff, the 0x1800-byte buffer used for partial sectors and for unpacking.
-char* ScratchBuffGet(void) { return scratch_buff; }
+char* get_read_buffer(void) { return scratch_buff; }
 
 void func_00162D58(void) {
     switch ((s8)D_0030DAB4) {
     case 1:
-        ReadQEntryUnpack(D_0057C700);
+        cd_decode_data(D_0057C700);
         D_0030DAB4 = 0;
         break;
     case 3:
@@ -357,13 +357,13 @@ void func_00162D58(void) {
     }
 }
 
-void func_00162DC0(void) { TkRegistBGThreadFunc(func_00162D58); }
+void read_thread_init(void) { TkRegistBGThreadFunc(func_00162D58); }
 
-SaFile* SaFileGet(void) { return &sa_file; }
+CdRead* GetCD(void) { return &cd_read; }
 
 // Resets read queue slot index to an empty read request (and its path, in host mode).
-void ReadQEntryClear(s32 arg0) {
-    if (sa_file.mode == 0) {
+void cd_read_q_clear(s32 arg0) {
+    if (cd_read.mode == 0) {
         *read_q_path[arg0] = 0;
     }
 
@@ -377,12 +377,12 @@ void ReadQEntryClear(s32 arg0) {
     read_q[arg0].compressed = 0;
 }
 
-// Clears every read queue slot and the state of the read in progress (sa_file slot unk64).
+// Clears every read queue slot and the state of the read in progress (cd_read slot unk64).
 void ReadQInit(void) {
     s32 i;
 
     for (i = 0; i < 64; i++) {
-        ReadQEntryClear(i);
+        cd_read_q_clear(i);
     }
 
     D_0030DA7C = 0;
@@ -396,15 +396,15 @@ void ReadQInit(void) {
     func_0015B330();
 }
 
-s32 FileSizeGet(s32 id) {
-    s32 index = sa_file.id_base + id;
+s32 CDfileSize_CD(s32 id) {
+    s32 index = cd_read.id_base + id;
     s32 offset = index * 3;
     s32 size;
     u8* data;
 
-    size = ExFileSizeGet(sa_file.group, id);
+    size = check_ex_file_size(cd_read.group, id);
     if (size == 0) {
-        u32 entry = sa_file.file_tbl[index];
+        u32 entry = cd_read.file_tbl[index];
         if (!(entry & TBL_ENTRY_EMPTY_FLAG)) {
             if (entry & TBL_ENTRY_COMPRESSED_FLAG) {
                 data = size_tbl + offset;
@@ -414,7 +414,7 @@ s32 FileSizeGet(s32 id) {
                 size *= 8;
             } else {
                 u32 curr = entry & TBL_ENTRY_SIZE_MASK;
-                u32 next = sa_file.file_tbl[index + 1] & TBL_ENTRY_SIZE_MASK;
+                u32 next = cd_read.file_tbl[index + 1] & TBL_ENTRY_SIZE_MASK;
                 size = ((next - curr) * 2048) - ((entry >> 24) * 8);
             }
         }
@@ -423,15 +423,15 @@ s32 FileSizeGet(s32 id) {
     // No return when the override hook returns nonzero: its result is still in v0
 }
 
-s32 GroupFileSizeGet(s32 arg0, s32 id) {
-    s32 index = sa_file.group_tbl[arg0] + id;
+s32 CDfileSize2_CD(s32 arg0, s32 id) {
+    s32 index = cd_read.group_tbl[arg0] + id;
     s32 offset = index * 3;
     s32 size;
     u8* data;
 
-    size = ExFileSizeGet(arg0, id);
+    size = check_ex_file_size(arg0, id);
     if (size == 0) {
-        u32 entry = sa_file.file_tbl[index];
+        u32 entry = cd_read.file_tbl[index];
         if (!(entry & TBL_ENTRY_EMPTY_FLAG)) {
             if (entry & TBL_ENTRY_COMPRESSED_FLAG) {
                 data = size_tbl + offset;
@@ -441,7 +441,7 @@ s32 GroupFileSizeGet(s32 arg0, s32 id) {
                 size *= 8;
             } else {
                 u32 curr = entry & TBL_ENTRY_SIZE_MASK;
-                u32 next = sa_file.file_tbl[index + 1] & TBL_ENTRY_SIZE_MASK;
+                u32 next = cd_read.file_tbl[index + 1] & TBL_ENTRY_SIZE_MASK;
                 size = ((next - curr) * 2048) - ((entry >> 24) * 8);
             }
         }
@@ -451,20 +451,20 @@ s32 GroupFileSizeGet(s32 arg0, s32 id) {
 }
 
 s32 FileDiscSizeGet(s32 id) {
-    s32 index = sa_file.id_base + id;
-    u32 entry = sa_file.file_tbl[index];
+    s32 index = cd_read.id_base + id;
+    u32 entry = cd_read.file_tbl[index];
     s32 size = 0;
 
     if (!(entry & TBL_ENTRY_EMPTY_FLAG)) {
         u32 curr = entry & TBL_ENTRY_SIZE_MASK;
-        u32 next = sa_file.file_tbl[index + 1] & TBL_ENTRY_SIZE_MASK;
+        u32 next = cd_read.file_tbl[index + 1] & TBL_ENTRY_SIZE_MASK;
         size = ((next - curr) * 2048) - ((entry >> 24) * 8);
     }
     return size;
 }
 
 s32 FileCompressedGet(s32 id) {
-    u32 entry = sa_file.file_tbl[sa_file.id_base + id];
+    u32 entry = cd_read.file_tbl[cd_read.id_base + id];
     if (!(entry & TBL_ENTRY_EMPTY_FLAG)) {
         if (entry & TBL_ENTRY_COMPRESSED_FLAG) {
             return 1;
@@ -473,13 +473,13 @@ s32 FileCompressedGet(s32 id) {
     return 0;
 }
 
-s32 TblLsnGet(s32 arg0) { return (sa_file.file_tbl[arg0] & TBL_ENTRY_SIZE_MASK) + lsn_base; }
+s32 cd_file_sector(s32 arg0) { return (cd_read.file_tbl[arg0] & TBL_ENTRY_SIZE_MASK) + lsn_base; }
 
-u32 GroupFileLsnGet(s32 arg0, s32 arg1) { return TblLsnGet(sa_file.group_tbl[arg0] + arg1); }
+u32 CDfileSector2(s32 arg0, s32 arg1) { return cd_file_sector(cd_read.group_tbl[arg0] + arg1); }
 
-s32 FileLsnGet(s32 id) { return TblLsnGet(sa_file.id_base + id); }
+s32 FileLsnGet(s32 id) { return cd_file_sector(cd_read.id_base + id); }
 
-void func_001631C0(s8 arg0) { D_0030DAA4 = arg0; }
+void read_err_disp_set(s8 arg0) { D_0030DAA4 = arg0; }
 
 // Records the read in cd_read_* and starts sceCdRead of size bytes at lsn (no wait).
 // Returns sceCdRead's result.
@@ -500,7 +500,7 @@ s32 CdReadStart(s32 lsn, s32 size, void* buffer, sceCdRMode* mode) {
     return sceCdRead(lsn, sectors, buffer, mode);
 }
 
-s32 func_00163290(void) {
+s32 read_err_disp_main(void) {
     if (D_0030DAA4 != 0) {
         return func_0020D378();
     }
@@ -530,7 +530,7 @@ s32 DiscCheck(void) {
                 task_wait(1);
                 func_0015B330();
 
-                lsn = GroupFileLsnGet(1, 1);
+                lsn = CDfileSector2(1, 1);
                 FlushCache(0);
                 if (sceCdRead(lsn, 1, scratch_buff, &read_mode) == 0) {
                     goto restart;
@@ -569,7 +569,7 @@ s32 DiscCheck(void) {
 
 // Blocking read: uses the HDD copy if there is one, else reads the disc with retries, switching to
 // retry_mode after repeated failures. Returns 1.
-s32 CdReadRetry(s32 lsn, s32 size, void* buffer, sceCdRMode* mode, s32 group) {
+s32 Sa_CdRead_task(s32 lsn, s32 size, void* buffer, sceCdRMode* mode, s32 group) {
     s32 sectors;
     s32 found;
     s32 retry;
@@ -680,7 +680,7 @@ s32 CdReadPoll(void) {
 
 // Unpacks a compressed entry in place: byte 0 = method (1/2), bytes 1-4 = unpacked size (LE).
 // Input over 0x1800 bytes keeps its tail in scratch_buff and moves the rest to the end of the output.
-void ReadQEntryUnpack(ReadQEntry* entry) {
+void cd_decode_data(ReadQEntry* entry) {
     u8* buff = entry->buffer;
     u32 packedSize = entry->disc_size;
     s32 unpackedSize = DECODE_SIZE(buff);
@@ -714,7 +714,7 @@ void ReadQEntryUnpack(ReadQEntry* entry) {
     }
 }
 
-void ReadQCallbackCall(ReadQEntry* arg0) { SPAD_CALL(D_00591AD0, 0x4000, arg0->callback, arg0); }
+void sa_read_callback(ReadQEntry* arg0) { SPAD_CALL(D_00591AD0, 0x4000, arg0->callback, arg0); }
 
 // Not matching yet. The C below has the target's behaviour without gotos; it compiles to 257 words
 // (target 244).
@@ -737,7 +737,7 @@ void ReadQCallbackCall(ReadQEntry* arg0) { SPAD_CALL(D_00591AD0, 0x4000, arg0->c
 #ifndef NON_MATCHING
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/libmscd", ReadQEntryRead);
 #else
-void ReadQEntryRead(SaFile* archive, ReadQEntry* entry, s32 index) {
+void ReadQEntryRead(CdRead* archive, ReadQEntry* entry, s32 index) {
     ExFile* exFile;
     s32 start;
     s32 size;
@@ -755,7 +755,7 @@ void ReadQEntryRead(SaFile* archive, ReadQEntry* entry, s32 index) {
     start = cur_task->ticks;
     size = entry->disc_size;
 
-    exFile = ExFileFind(entry->group, entry->no);
+    exFile = check_ex_file(entry->group, entry->no);
     if (exFile != NULL) {
         sprintf(D_00595AF0, D_0056B768, exFile->name);
         func_00166798(D_00595AF0, entry->buffer, exFile->size, exFile->offset);
@@ -772,19 +772,19 @@ void ReadQEntryRead(SaFile* archive, ReadQEntry* entry, s32 index) {
             size = entry->size + 5;
             secs = size / 2048;
             if (secs != 0 && size > 0) {
-                CdReadRetry(entry->lsn, size, entry->buffer, &read_mode, entry->group);
+                Sa_CdRead_task(entry->lsn, size, entry->buffer, &read_mode, entry->group);
                 FlushCache(0);
                 if (*(char*)entry->buffer == 0) {
                     memcpy(entry->buffer, (char*)entry->buffer + 5, secs * 2048);
                     size -= secs * 2048;
-                    CdReadRetry(entry->lsn + secs, 0x800, scratch_buff, &read_mode, entry->group);
+                    Sa_CdRead_task(entry->lsn + secs, 0x800, scratch_buff, &read_mode, entry->group);
                     FlushCache(0);
                     memcpy((char*)entry->buffer + secs * 2048, scratch_buff, size - 5);
                     stored = 1;
                 } else {
                     rest = size & 0x7FF;
                     if (rest != 0) {
-                        CdReadRetry(entry->lsn + size / 2048, 0x800, scratch_buff, &read_mode, entry->group);
+                        Sa_CdRead_task(entry->lsn + size / 2048, 0x800, scratch_buff, &read_mode, entry->group);
                         FlushCache(0);
                         memcpy((char*)entry->buffer + size - rest, scratch_buff, rest);
                     } else {
@@ -792,7 +792,7 @@ void ReadQEntryRead(SaFile* archive, ReadQEntry* entry, s32 index) {
                     }
                 }
             } else {
-                CdReadRetry(entry->lsn, 0x800, scratch_buff, &read_mode, entry->group);
+                Sa_CdRead_task(entry->lsn, 0x800, scratch_buff, &read_mode, entry->group);
                 FlushCache(0);
                 if (*scratch_buff == 0) {
                     memcpy(entry->buffer, scratch_buff + 5, size - 5);
@@ -804,17 +804,17 @@ void ReadQEntryRead(SaFile* archive, ReadQEntry* entry, s32 index) {
                 }
             }
         } else if (size / 2048 != 0) {
-            CdReadRetry(entry->lsn, entry->disc_size, entry->buffer, &read_mode, entry->group);
+            Sa_CdRead_task(entry->lsn, entry->disc_size, entry->buffer, &read_mode, entry->group);
             rest = size & 0x7FF;
             if (rest != 0) {
-                CdReadRetry(entry->lsn + size / 2048, 0x800, scratch_buff, &read_mode, entry->group);
+                Sa_CdRead_task(entry->lsn + size / 2048, 0x800, scratch_buff, &read_mode, entry->group);
                 FlushCache(0);
                 memcpy((char*)entry->buffer + size - rest, scratch_buff, rest);
             } else {
                 FlushCache(0);
             }
         } else {
-            CdReadRetry(entry->lsn, 0x800, scratch_buff, &read_mode, entry->group);
+            Sa_CdRead_task(entry->lsn, 0x800, scratch_buff, &read_mode, entry->group);
             rest = size & 0x7FF;
             FlushCache(0);
             memcpy((char*)entry->buffer + size - rest, scratch_buff, rest);
@@ -832,7 +832,7 @@ void ReadQEntryRead(SaFile* archive, ReadQEntry* entry, s32 index) {
                     task_wait(1);
                 }
             } else {
-                ReadQEntryUnpack(entry);
+                cd_decode_data(entry);
             }
         }
     }
@@ -840,7 +840,7 @@ void ReadQEntryRead(SaFile* archive, ReadQEntry* entry, s32 index) {
     last_read_size = cd_read_size;
     last_read_ticks = cur_task->ticks - start;
     if (entry->callback != NULL) {
-        ReadQCallbackCall(entry);
+        sa_read_callback(entry);
     }
     archive->busy = 0;
     archive->host_fd = -1;
@@ -852,7 +852,7 @@ void ReadQEntryRead(SaFile* archive, ReadQEntry* entry, s32 index) {
 
 // Seek request: if it is the only active entry, seeks to its LSN (up to 16 tries) and waits,
 // breaking off when another request arrives. Then frees the entry.
-void ReadQEntrySeek(SaFile* archive, ReadQEntry* entry, s32 index) {
+void ReadQEntrySeek(CdRead* archive, ReadQEntry* entry, s32 index) {
     s32 count;
     s32 retry;
     s32 i;
@@ -907,10 +907,10 @@ void ReadQEntrySeek(SaFile* archive, ReadQEntry* entry, s32 index) {
     entry->req_no = 0;
 }
 
-// Release read loop (sa_file.read_q_serve): serves the read queue forever, passing each active entry to ReadQEntryRead
+// Release read loop (cd_read.read_q_serve): serves the read queue forever, passing each active entry to ReadQEntryRead
 // (READ_Q_TYPE_READ: read, or cancel if flagged) or ReadQEntrySeek (READ_Q_TYPE_SEEK), then waiting a frame.
 void ReadQServe(void) {
-    SaFile* archive = SaFileGet();
+    CdRead* archive = GetCD();
     ReadQEntry* entry;
     s32 i;
     s32 j;
@@ -931,7 +931,7 @@ void ReadQServe(void) {
                     }
 
                     entry->cancel = 0;
-                    ReadQEntryClear(archive->busy_index);
+                    cd_read_q_clear(archive->busy_index);
 
                     for (j = 0; j < READ_Q_CNT; j++) {
                         if (read_q[j].active != 0) {
@@ -969,11 +969,11 @@ s16 GroupSet(s32 arg0) {
         movie_err(D_0056B778, D_0056B720, 1332);
     }
 
-    fid = sa_file.group_tbl[arg0];
-    sa_file.group = arg0;
-    sa_file.id_base = fid;
+    fid = cd_read.group_tbl[arg0];
+    cd_read.group = arg0;
+    cd_read.id_base = fid;
     if (fid < 0) {
-        sa_file.id_base = 0;
+        cd_read.id_base = 0;
         fid = -1;
     }
     return fid;
@@ -1003,7 +1003,7 @@ s32 ReadQFileAdd(s32 id, void* buffer, void* callback, ReadQEntry* arg3) {
     entry->active = 1;
     entry->buffer = buffer;
     entry->no = id;
-    entry->group = sa_file.group;
+    entry->group = cd_read.group;
 
     if (arg3 == NULL) {
         entry->unkC = 0;
@@ -1026,12 +1026,12 @@ s32 ReadQFileAdd(s32 id, void* buffer, void* callback, ReadQEntry* arg3) {
 
     entry->req_no = read_q_req_no;
 
-    switch (sa_file.mode) {
+    switch (cd_read.mode) {
     case 0:
         if (ffx_hddmode == 0) {
             entry->disc_size = entry->size = HostFileSizeGet(id);
         } else {
-            entry->size = FileSizeGet(id);
+            entry->size = CDfileSize_CD(id);
         }
 
         entry->lsn = 0;
@@ -1053,7 +1053,7 @@ s32 ReadQFileAdd(s32 id, void* buffer, void* callback, ReadQEntry* arg3) {
         }
         break;
     case 1:
-        entry->size = FileSizeGet(id);
+        entry->size = CDfileSize_CD(id);
         entry->lsn = FileLsnGet(id);
         entry->disc_size = FileDiscSizeGet(id);
         str = D_0056B7B8;
@@ -1061,7 +1061,7 @@ s32 ReadQFileAdd(s32 id, void* buffer, void* callback, ReadQEntry* arg3) {
     }
 
     if (func_0015A530() != 0) {
-        func_00179058(1, D_0056B7C8, D_0056B7E0, str, sa_file.group, id);
+        func_00179058(1, D_0056B7C8, D_0056B7E0, str, cd_read.group, id);
     }
 
     entry->compressed = FileCompressedGet(id);
@@ -1092,7 +1092,7 @@ s32 ReadQFilePartAdd(s32 id, void* buffer, s32 arg2, u32 size, void* callback, R
     entry = &read_q[q_cnt];
     entry->active = 1;
     entry->buffer = buffer;
-    entry->group = sa_file.group;
+    entry->group = cd_read.group;
     entry->no = id;
 
     if (arg5 == NULL) {
@@ -1116,7 +1116,7 @@ s32 ReadQFilePartAdd(s32 id, void* buffer, s32 arg2, u32 size, void* callback, R
 
     entry->req_no = read_q_req_no;
 
-    switch (sa_file.mode) {
+    switch (cd_read.mode) {
     case 0:
         if (ffx_hddmode == 0) {
             entry->size = size;
@@ -1151,7 +1151,7 @@ s32 ReadQFilePartAdd(s32 id, void* buffer, s32 arg2, u32 size, void* callback, R
     }
 
     if (func_0015A530() != 0) {
-        func_00179058(1, D_0056B7C8, D_0056B7E0, str, sa_file.group, id);
+        func_00179058(1, D_0056B7C8, D_0056B7E0, str, cd_read.group, id);
     }
 
     entry->compressed = FileCompressedGet(id);
@@ -1164,7 +1164,7 @@ s32 ReadQFilePartAdd(s32 id, void* buffer, s32 arg2, u32 size, void* callback, R
 // The entry's unkC..unk18 are copied from arg4, or zeroed if NULL. In mode 0 its path reads
 // "DVD FILE", as it has no file name. Returns the request number.
 // arg4 isn't a ReadQEntry (see ReadQFileAdd).
-s32 ReadQLsnAdd(s32 lsn, void* buffer, u32 size, void* callback, ReadQEntry* arg4) {
+s32 CDfileReadSector_CD(s32 lsn, void* buffer, u32 size, void* callback, ReadQEntry* arg4) {
     ReadQEntry* entry;
     char* src;
     s32 q_cnt;
@@ -1211,7 +1211,7 @@ s32 ReadQLsnAdd(s32 lsn, void* buffer, u32 size, void* callback, ReadQEntry* arg
 
     src = D_0056B7B8;
 
-    if (sa_file.mode == 0) { // developer mode only
+    if (cd_read.mode == 0) { // developer mode only
         for (i = 0; i < READ_Q_PATH_SIZE; i++) {
             if ((read_q_path[q_cnt][i] = src[i]) == '\0') {
                 break;
@@ -1256,7 +1256,7 @@ s32 ReadQFileStatGet(s32 arg0, s32 arg1) {
 
     for (i = 0; i < READ_Q_CNT; i++) {
         if (read_q[i].active != 0 && read_q[i].group == arg0 && read_q[i].no == arg1) {
-            if (sa_file.busy != 0 && sa_file.busy_index == i) {
+            if (cd_read.busy != 0 && cd_read.busy_index == i) {
                 return 2;
             }
             return 1;
@@ -1294,18 +1294,18 @@ const char* FileNameGet(s32 unused) { return D_0030DAB8; }
 
 void ReadTask(void) {
     while (1) {
-        sa_file.read_q_serve();
+        cd_read.read_q_serve();
         task_wait(1);
     }
 }
 
-void func_00164A50(s8 arg0) { D_0030DAC1 = arg0; }
+void hdd_module_load_set(s8 arg0) { D_0030DAC1 = arg0; }
 
-void func_00164A60(s32 arg0) { D_0030DAC4 = arg0; }
+void CdStandbySet(s32 arg0) { D_0030DAC4 = arg0; }
 
-// Archive init: fills sa_file, then loads the index tables (cdrom.mdg, cdrom.fid, sizetbl.bin,
+// Archive init: fills cd_read, then loads the index tables (cdrom.mdg, cdrom.fid, sizetbl.bin,
 // modulesize.bin) from the host (mode 0), the HDD (PS2 CD disk types) or the disc, and starts ReadTask.
-void SaFileReadInit(s32 mode) {
+void CdEnvInit(s32 mode) {
     s32 fd;
     s32 lastLsnBase;
     s32 offset;
@@ -1321,14 +1321,14 @@ void SaFileReadInit(s32 mode) {
     read_task_buff = TaskBuffAlloc(1);
     SaFileModeSet(mode);
 
-    sa_file.unk50 = 0;
-    sa_file.unk34 = func_00162778();
-    sa_file.file_tbl_lsn = FileTblLsnGet();
-    sa_file.group_tbl_lsn = GroupTblLsnGet();
-    sa_file.unk40 = func_00162A78();
-    sa_file.file_tbl_size = FileTblSizeGet();
-    sa_file.group_tbl_size = GroupTblSizeGet();
-    sa_file.unk4C = func_00162BF8();
+    cd_read.unk50 = 0;
+    cd_read.id_lsn = dvd_cd_id_sector();
+    cd_read.file_tbl_lsn = dvd_cd_fat_sector();
+    cd_read.group_tbl_lsn = dvd_cd_fid_sector();
+    cd_read.id_size = dvd_cd_id_size();
+    cd_read.file_tbl_size = dvd_cd_fat_size();
+    cd_read.group_tbl_size = dvd_cd_fid_size();
+    cd_read.file_tbl_data_size = dvd_cd_fat_data_size();
 
     ReadSpinSet(0);
     Mem_SetAlignment(0x40);
@@ -1373,9 +1373,9 @@ void SaFileReadInit(s32 mode) {
                 }
                 size = sceLseek(fd, 0, SCE_SEEK_END);
                 Mem_SetAlignment(0x40);
-                sa_file.file_tbl = Mem_Alloc(size, 10, D_0056B720, 1794);
+                cd_read.file_tbl = Mem_Alloc(size, 10, D_0056B720, 1794);
                 sceLseek(fd, 0, SCE_SEEK_SET);
-                if (sceRead(fd, sa_file.file_tbl, size) != size) {
+                if (sceRead(fd, cd_read.file_tbl, size) != size) {
                     dbgBreak();
                 }
                 sceClose(fd);
@@ -1387,9 +1387,9 @@ void SaFileReadInit(s32 mode) {
                 }
                 size = sceLseek(fd, 0, SCE_SEEK_END);
                 Mem_SetAlignment(0x40);
-                sa_file.group_tbl = Mem_Alloc(size, 10, D_0056B720, 1810);
+                cd_read.group_tbl = Mem_Alloc(size, 10, D_0056B720, 1810);
                 sceLseek(fd, 0, SCE_SEEK_SET);
-                if (sceRead(fd, sa_file.group_tbl, size) != size) {
+                if (sceRead(fd, cd_read.group_tbl, size) != size) {
                     dbgBreak();
                 }
                 sceClose(fd);
@@ -1435,8 +1435,8 @@ void SaFileReadInit(s32 mode) {
             lastLsnBase = lsn_base;
             lsn_base = 0;
             if (demo_desc.file_tbl_lsn == 0) {
-                size = FileTblSizeGet();
-                lsn = FileTblLsnGet();
+                size = dvd_cd_fat_size();
+                lsn = dvd_cd_fat_sector();
             } else {
                 size = demo_desc.file_tbl_size;
                 lsn = demo_desc.file_tbl_lsn;
@@ -1446,9 +1446,9 @@ void SaFileReadInit(s32 mode) {
             // size makes CdReadStart's size / 2048 round up too.
             size += 0x7FF;
             Mem_SetAlignment(0x40);
-            sa_file.file_tbl = Mem_Alloc(size & ~0x7FF, 10, D_0056B720, 1883);
+            cd_read.file_tbl = Mem_Alloc(size & ~0x7FF, 10, D_0056B720, 1883);
 
-            while (CdReadStart(lsn, size, sa_file.file_tbl, &read_mode) == 0) {
+            while (CdReadStart(lsn, size, cd_read.file_tbl, &read_mode) == 0) {
                 do {
                     TkSyncV(0);
                 } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
@@ -1459,8 +1459,8 @@ void SaFileReadInit(s32 mode) {
             }
 
             if (demo_desc.group_tbl_lsn == 0) {
-                size = GroupTblSizeGet();
-                lsn = GroupTblLsnGet();
+                size = dvd_cd_fid_size();
+                lsn = dvd_cd_fid_sector();
             } else {
                 size = demo_desc.group_tbl_size;
                 lsn = demo_desc.group_tbl_lsn;
@@ -1468,9 +1468,9 @@ void SaFileReadInit(s32 mode) {
 
             size += 0x7FF;
             Mem_SetAlignment(0x40);
-            sa_file.group_tbl = Mem_Alloc(size & ~0x7FF, 10, D_0056B720, 1906);
+            cd_read.group_tbl = Mem_Alloc(size & ~0x7FF, 10, D_0056B720, 1906);
 
-            while (CdReadStart(lsn, size, sa_file.group_tbl, &read_mode) == 0) {
+            while (CdReadStart(lsn, size, cd_read.group_tbl, &read_mode) == 0) {
                 do {
                     TkSyncV(0);
                 } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
@@ -1480,20 +1480,20 @@ void SaFileReadInit(s32 mode) {
                 TkSyncV(0);
             }
 
-            // Rebase so that group 1, file 0 lands on the LSN DemoDescSet found (if any).
-            offset = GroupFileLsnGet(1, 0);
+            // Rebase so that group 1, file 0 lands on the LSN file_offset_get found (if any).
+            offset = CDfileSector2(1, 0);
             lsn_base = lastLsnBase;
             if (lastLsnBase != 0) {
                 lsn_base = lastLsnBase - offset;
             }
             GroupSet(1);
 
-            size = FileSizeGet(SizeTblNoGet());
+            size = CDfileSize_CD(dvd_system_file_sizetbl());
             Mem_SetAlignment(0x40);
             size += 0x7FF;
             size_tbl = Mem_Alloc(size & ~0x7FF, 10, D_0056B720, 1933);
 
-            while (CdReadStart(TblLsnGet(SizeTblNoGet()), size, size_tbl, &read_mode) == 0) {
+            while (CdReadStart(cd_file_sector(dvd_system_file_sizetbl()), size, size_tbl, &read_mode) == 0) {
                 do {
                     TkSyncV(0);
                 } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
@@ -1503,12 +1503,12 @@ void SaFileReadInit(s32 mode) {
                 TkSyncV(0);
             }
 
-            size = FileSizeGet(ModuleSizeTblNoGet());
+            size = CDfileSize_CD(dvd_system_module_sizetbl());
             Mem_SetAlignment(0x40);
             size += 0x7FF;
             module_size_tbl = Mem_Alloc(size & ~0x7FF, 10, D_0056B720, 1948);
 
-            while (CdReadStart(TblLsnGet(ModuleSizeTblNoGet()), size, module_size_tbl, &read_mode) == 0) {
+            while (CdReadStart(cd_file_sector(dvd_system_module_sizetbl()), size, module_size_tbl, &read_mode) == 0) {
                 do {
                     TkSyncV(0);
                 } while (sceCdDiskReady(DiskReadyNoWait) != SCECdComplete);
@@ -1528,10 +1528,10 @@ void SaFileReadInit(s32 mode) {
     ex_file_cnt = func_00167F58(ex_file_tbl);
     func_00167C58(0);
 
-    sa_file.host_fd = -1;
-    sa_file.busy_index = -1;
-    sa_file.busy = 0;
-    sa_file.read_q_init();
+    cd_read.host_fd = -1;
+    cd_read.busy_index = -1;
+    cd_read.busy = 0;
+    cd_read.read_q_init();
 
     read_task_buff->create(ReadTask, 1, 0);
     func_00166370();
@@ -1625,41 +1625,41 @@ s32 ReadQSeekAdd(s32 lsn, s32 group, s32 no) {
 s32 ReadQLsnSeekAdd(s32 arg0) { return ReadQSeekAdd(arg0, 0, 0); }
 
 // Queues a seek to file no of group. Returns the request number.
-s32 ReadQFileSeekAdd(s32 arg0, s32 arg1) { return ReadQSeekAdd(GroupFileLsnGet(arg0, arg1), arg0, arg1); }
+s32 ReadQFileSeekAdd(s32 arg0, s32 arg1) { return ReadQSeekAdd(CDfileSector2(arg0, arg1), arg0, arg1); }
 
-// Stores the archive mode and fills sa_file's function slots: mode 0 (host) takes most of them
+// Stores the archive mode and fills cd_read's function slots: mode 0 (host) takes most of them
 // from read_debug.c, any other mode the release versions here.
 void SaFileModeSet(s32 mode) {
-    sa_file.mode = mode;
+    cd_read.mode = mode;
 
     if (mode == 0) {
         HostModeSet();
     } else {
-        sa_file.file_size_get = FileSizeGet;
-        sa_file.file_name_get = FileNameGet;
-        sa_file.read_q_serve = ReadQServe;
-        sa_file.pc_load = PCload;
-        sa_file.pc_file_tbl_set = PcFileTblSet;
-        sa_file.file_lsn_get = FileLsnGet;
-        sa_file.read_q_lsn_add = ReadQLsnAdd;
-        sa_file.read_q_file_seek_add = ReadQFileSeekAdd;
-        sa_file.read_q_lsn_seek_add = ReadQLsnSeekAdd;
+        cd_read.file_size_get = CDfileSize_CD;
+        cd_read.file_name_get = FileNameGet;
+        cd_read.read_q_serve = ReadQServe;
+        cd_read.pc_load = PCload;
+        cd_read.pc_file_tbl_set = PcFileTblSet;
+        cd_read.file_lsn_get = FileLsnGet;
+        cd_read.read_q_lsn_add = CDfileReadSector_CD;
+        cd_read.read_q_file_seek_add = ReadQFileSeekAdd;
+        cd_read.read_q_lsn_seek_add = ReadQLsnSeekAdd;
     }
 
-    sa_file.read_q_sync = ReadQSync;
-    sa_file.read_q_cancel = ReadQCancel;
-    sa_file.read_q_file_add = ReadQFileAdd;
-    sa_file.read_q_file_part_add = ReadQFilePartAdd;
-    sa_file.read_q_init = ReadQInit;
-    sa_file.mode_set = SaFileModeSet;
-    sa_file.group_set = GroupSet;
-    sa_file.read_spin_set = ReadSpinSet;
-    sa_file.movie_spin_set = MovieSpinSet;
-    sa_file.read_q_file_stat_get = ReadQFileStatGet;
-    sa_file.group_file_lsn_get = GroupFileLsnGet;
+    cd_read.read_q_sync = ReadQSync;
+    cd_read.read_q_cancel = ReadQCancel;
+    cd_read.read_q_file_add = ReadQFileAdd;
+    cd_read.read_q_file_part_add = ReadQFilePartAdd;
+    cd_read.read_q_init = ReadQInit;
+    cd_read.mode_set = SaFileModeSet;
+    cd_read.group_set = GroupSet;
+    cd_read.read_spin_set = ReadSpinSet;
+    cd_read.movie_spin_set = MovieSpinSet;
+    cd_read.read_q_file_stat_get = ReadQFileStatGet;
+    cd_read.group_file_lsn_get = CDfileSector2;
 }
 
-void ReadTaskRun(void) { read_task_buff->run(); }
+void FileReadMain(void) { read_task_buff->run(); }
 
 // Used by DebugVprintf, creates a new file the first call and appends thereafter
 void DebugLogAppend(const char* str, u32 len) {
@@ -1685,7 +1685,7 @@ void DebugLogAppend(const char* str, u32 len) {
 
 // Sets the prefix filter for captured printf lines (NULL clears it) and whether matching lines are
 // the ones echoed (filter_mode 1) or the ones dropped (0).
-void DebugFilterSet(const char* str, s8 filter_mode) {
+void printf_mask_set(const char* str, s8 filter_mode) {
     s32 i;
 
     dbg_filter_mode = filter_mode;
@@ -1774,16 +1774,16 @@ void DebugVprintf(const char* fmt, va_list ap) {
     dbg_pending = 1;
 }
 
-// Varargs entry that DebugOutModeSet installs over printf.
-void DebugPrintf(const char* fmt, ...) {
+// Varargs entry that printf_init_over installs over printf.
+void printf2(const char* fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
     DebugVprintf(fmt, ap);
 }
 
 // Sets dbg_out_mode; the first mode other than DBG_OUT_NONE clears the ring buffer and redirects
-// printf to DebugPrintf.
-void DebugOutModeSet(s32 mode) {
+// printf to printf2.
+void printf_init_over(s32 mode) {
     if (mode != DBG_OUT_NONE) {
         if (dbg_printf_hooked == 0) {
             memset(dbg_line_buff, 0, DBG_LINE_SIZE * DBG_LINE_COUNT);
@@ -1792,7 +1792,7 @@ void DebugOutModeSet(s32 mode) {
             dbg_filter_mode = 0;
             dbg_printf_hooked = 1;
 
-            sa_printf_set(DebugPrintf);
+            sa_printf_set(printf2);
             FlushCache(0);
             FlushCache(2);
         }
@@ -1800,12 +1800,12 @@ void DebugOutModeSet(s32 mode) {
     dbg_out_mode = mode;
 }
 
-// Empty printf replacement used by PrintfMute.
+// Empty printf replacement used by printf_cut.
 void DebugPrintNull(void) {}
 
 // Silences printf: redirects it to the empty DebugPrintNull, then writes back the data cache (0)
 // and invalidates the instruction cache (2) so the patched code is fetched.
-void PrintfMute(void) {
+void printf_cut(void) {
     sa_printf_set(DebugPrintNull);
     FlushCache(0);
     FlushCache(2);
@@ -1813,7 +1813,7 @@ void PrintfMute(void) {
 
 // Writes the ring buffer out (DBG_OUT_LOG_FILE: to host:printf.log; DBG_OUT_LOG_MEMORY: to a heap
 // block that is freed straight away), then resets it. The assert handler calls it before breaking.
-void DebugLogFlush(void) {
+void printf_write(void) {
     char* buffer;
     char* cursor;
     char* line;
@@ -1882,7 +1882,7 @@ void DebugLogFlush(void) {
     dbg_line_index = 0;
 }
 
-ExFile* ExFileFind(s32 arg0, s32 arg1) {
+ExFile* check_ex_file(s32 arg0, s32 arg1) {
     ExFile* entry;
     s32 i;
 
@@ -1900,7 +1900,7 @@ ExFile* ExFileFind(s32 arg0, s32 arg1) {
     return NULL;
 }
 
-s32 ExFileSizeGet(s32 arg0, s32 arg1) {
+s32 check_ex_file_size(s32 arg0, s32 arg1) {
     ExFile* entry;
     s32 i;
 
@@ -1918,7 +1918,7 @@ s32 ExFileSizeGet(s32 arg0, s32 arg1) {
     return 0;
 }
 
-void DemoDescSet(const char** arg0) {
+void file_offset_get(const char** arg0) {
     sceCdlFILE fp;
     if (arg0 != NULL) {
         while (sceCdSearchFile(&fp, arg0[0]) == 0) {

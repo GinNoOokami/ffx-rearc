@@ -45,8 +45,8 @@ void func_00160958(void);
 
 // libmscd.c
 
-s32 func_00163290(void);
-void ReadTaskRun(void);
+s32 read_err_disp_main(void);
+void FileReadMain(void);
 
 // sa_task.c
 

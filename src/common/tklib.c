@@ -163,7 +163,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125068);
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125088);
 
 void* TkCdReadWithMalloc(s32 group, s32 fid) {
-    SaFile* archive = SaFileGet();
+    CdRead* archive = GetCD();
     u8* buf;
 
     archive->group_set(group);
@@ -183,7 +183,7 @@ void* TkCdReadWithMalloc(s32 group, s32 fid) {
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/common/tklib", D_00569C80);
 
 void* TkCdReadWithMallocWithMessage(s32 group, s32 fid) {
-    SaFile* archive = SaFileGet();
+    CdRead* archive = GetCD();
     u8* buf;
     s32 size;
 

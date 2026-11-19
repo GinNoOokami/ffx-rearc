@@ -95,7 +95,7 @@ const char* movie_ver_get(void) { return "Nov 28 2001  18:32:44"; }
 
 void movie_err(const char* expr, const char* file, s32 line) {
     movie_ver_get();
-    DebugLogFlush();
+    printf_write();
     dbgBreak();
 }
 
@@ -114,16 +114,16 @@ void func_001577F8(s32 arg0) {
 
     if (FFXIsPC() == 1) {
         if (arg0 == 0) {
-            SaFileReadInit(0);
+            CdEnvInit(0);
         } else {
-            SaFileReadInit(1);
+            CdEnvInit(1);
         }
 
         if (FFXIsDebug()) {
             func_001AD0E8();
         }
     } else {
-        SaFileReadInit(1);
+        CdEnvInit(1);
     }
 }
 
@@ -163,7 +163,7 @@ void func_00157948(void) {
     s32 unk;
 
     D_0030D086 = 0;
-    func_00163290();
+    read_err_disp_main();
     if (D_0030D094 == 3) {
         func_2070000(3);
     }
@@ -363,7 +363,7 @@ void func_001583F0(void) {
         sceDmaSend(ch, buffer);
         sceGsSyncPath(0, 0);
     }
-    ReadTaskRun();
+    FileReadMain();
 }
 
 void func_001584E0(void) {}
@@ -732,7 +732,7 @@ void func_00159128(u8* arg0, u8* arg1, s32 flags) {
         movie_err(D_0056B378, D_0056B1C0, 1380);
     }
 
-    if (sa_file.mode != 0) {
+    if (cd_read.mode != 0) {
         movie_err("cd_read.m_mode==READ_MODE_PC", D_0056B1C0, 1381);
     }
 
@@ -752,7 +752,7 @@ void func_00159128(u8* arg0, u8* arg1, s32 flags) {
     D_0058F9E8 = 0;
     D_0058F9EC = 0;
 
-    sa_file.group_set(21);
+    cd_read.group_set(21);
     D_0058F9D4->unk50764 = 21;
 
     func_0015C598(arg1, arg0, D_0058F9D4, D_0030D080);
@@ -782,7 +782,7 @@ typedef struct {
 s32 movie_start_debug_resulti(s32 unused, s32* arg1) {
     u8 sz[0x40];
     u8 dat[0x40];
-    SaFile* cd;
+    CdRead* cd;
     u8* ptr;
     s32 flags;
     s32 size;
@@ -790,7 +790,7 @@ s32 movie_start_debug_resulti(s32 unused, s32* arg1) {
     s32 j;
     s32* args = arg1;
 
-    cd = SaFileGet();
+    cd = GetCD();
     if (movie_buff_org != NULL) {
         movie_err(D_0056B378, D_0056B1C0, 1440);
     }
@@ -895,7 +895,7 @@ void func_00159E60(s32 id, s32* group, s32* fid);
 void func_001596A8(s32 id, s32 flags) {
     u8 buffer[0x40];
     u8 dat[0x40];
-    SaFile* cd;
+    CdRead* cd;
     u8* name;
     s32 size;
     s32 group;
@@ -919,7 +919,7 @@ void func_001596A8(s32 id, s32 flags) {
     D_0030D098 = TaskBuffInit(1, OVERLAY_MEM_ADDR, 0);
     D_0058F9D4 = movie_buff_org = OVERLAY_MEM_ADDR + size;
 
-    cd = SaFileGet();
+    cd = GetCD();
     func_00159E60(id, &group, &fid);
     cd->group_set(group);
 
@@ -1094,7 +1094,7 @@ void func_00159E60(s32 id, s32* group, s32* fid) {
 }
 
 s32 func_00159EA8(s32 arg0, s32 arg1, s32 arg2) {
-    SaFile* archive;
+    CdRead* archive;
     s32 group;
     s32 fid;
     s32 size;
@@ -1109,7 +1109,7 @@ s32 func_00159EA8(s32 arg0, s32 arg1, s32 arg2) {
     }
 
     ipicture_flg = 1;
-    archive = SaFileGet();
+    archive = GetCD();
     func_00159E60(id, &group, &fid);
     archive->group_set(group);
     size = archive->file_size_get(fid);

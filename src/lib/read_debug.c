@@ -71,8 +71,8 @@ void FileNameChgDel(s32 arg0) {
     file_name_chg_to[arg0] = NULL;
 }
 
-// Returns the cdrom.fnd name table (sa_file.name_tbl), NULL if none is loaded.
-void* NameTblGet(void) { return SaFileGet()->name_tbl; }
+// Returns the cdrom.fnd name table (cd_read.name_tbl), NULL if none is loaded.
+void* NameTblGet(void) { return GetCD()->name_tbl; }
 
 // Returns file `index`'s name from the cdrom.fnd table, expanded into a static buffer:
 // "$USER$" becomes func_0011A480()'s string, and a prefix found in the name-change table
@@ -142,16 +142,16 @@ const char* TblNameGet(s32 index) {
 }
 
 // Name of file id in the current group (TblNameGet).
-const char* HostFileNameGet(s32 arg0) { return TblNameGet(SaFileGet()->id_base + arg0); }
+const char* HostFileNameGet(s32 arg0) { return TblNameGet(GetCD()->id_base + arg0); }
 
 // Name of file arg1 in group arg0 (TblNameGet).
-const char* GroupFileNameGet(s32 arg0, s32 arg1) { return TblNameGet(sa_file.group_tbl[arg0] + arg1); }
+const char* GroupFileNameGet(s32 arg0, s32 arg1) { return TblNameGet(cd_read.group_tbl[arg0] + arg1); }
 
-// Host slot +0x14: the ex-file size if there is one; else FileSizeGet when ffx_hddmode is set,
+// Host slot +0x14: the ex-file size if there is one; else CDfileSize_CD when ffx_hddmode is set,
 // else the host file's size rounded up to 16 bytes.
 s32 HostFileSizeGet(s32 id) {
-    SaFile* state = SaFileGet();
-    s32 size = ExFileSizeGet(sa_file.group, id);
+    CdRead* state = GetCD();
+    s32 size = check_ex_file_size(cd_read.group, id);
     s32 index;
     s32 fd;
 
@@ -159,7 +159,7 @@ s32 HostFileSizeGet(s32 id) {
         return size;
     }
     if (ffx_hddmode != 0) {
-        size = FileSizeGet(id);
+        size = CDfileSize_CD(id);
     } else {
         index = state->id_base + id;
         if (NameTblGet() != NULL) {
@@ -179,7 +179,7 @@ s32 HostFileSizeGet(s32 id) {
 }
 
 // Host slot +0x04: the same lookup as FileLsnGet.
-s32 HostFileLsnGet(s32 arg0) { return TblLsnGet(sa_file.id_base + arg0); }
+s32 HostFileLsnGet(s32 arg0) { return cd_file_sector(cd_read.id_base + arg0); }
 
 // Assert an invalid fd
 void FdCheck(s32 fd, const char* path) {
@@ -264,8 +264,8 @@ void* func_00255020(const char* path, s32* arg1) {
 void HostReadQServe(void) {
     sceCdRMode mode;
     s32 stat;
-    SaFile* archive = SaFileGet();
-    char* buf = ScratchBuffGet();
+    CdRead* archive = GetCD();
+    char* buf = get_read_buffer();
     ReadQEntry* entry;
     ExFile* exFile;
     s32 fd;
@@ -282,13 +282,13 @@ void HostReadQServe(void) {
         }
 
         if (entry->cancel != 0) {
-            ReadQEntryClear(i);
+            cd_read_q_clear(i);
             continue;
         }
 
         archive->busy_index = i;
         archive->busy = 1;
-        exFile = ExFileFind(entry->group, entry->no);
+        exFile = check_ex_file(entry->group, entry->no);
         if (exFile != NULL) {
             sprintf(D_006A2F10, "pfs0:/ex/%s", exFile->name);
             one = 1;
@@ -322,31 +322,31 @@ void HostReadQServe(void) {
 
                 if (secs != 0 && size > 0) {
                     rest = secs * 2048;
-                    CdReadRetry(entry->lsn, size, entry->buffer, &mode, entry->group);
+                    Sa_CdRead_task(entry->lsn, size, entry->buffer, &mode, entry->group);
                     FlushCache(0);
 
                     memcpy(entry->buffer, (char*)entry->buffer + 5, rest);
-                    CdReadRetry(entry->lsn + secs, 0x800, buf, &mode, entry->group);
+                    Sa_CdRead_task(entry->lsn + secs, 0x800, buf, &mode, entry->group);
                     FlushCache(0);
 
                     size -= rest;
                     memcpy((char*)entry->buffer + rest, buf, size - 5);
                 } else {
-                    CdReadRetry(entry->lsn, 0x800, buf, &mode, entry->group);
+                    Sa_CdRead_task(entry->lsn, 0x800, buf, &mode, entry->group);
                     FlushCache(0);
                     memcpy(entry->buffer, buf + 5, size - 5);
                 }
             } else {
                 secs = size / 2048;
                 if (secs != 0) {
-                    CdReadRetry(entry->lsn, entry->disc_size, entry->buffer, &mode, entry->group);
+                    Sa_CdRead_task(entry->lsn, entry->disc_size, entry->buffer, &mode, entry->group);
                     if ((size & 0x7FF) != 0) {
-                        CdReadRetry(entry->lsn + secs, 0x800, buf, &mode, entry->group);
+                        Sa_CdRead_task(entry->lsn + secs, 0x800, buf, &mode, entry->group);
                         goto copy;
                     }
                     FlushCache(0);
                 } else {
-                    CdReadRetry(entry->lsn, 0x800, buf, &mode, entry->group);
+                    Sa_CdRead_task(entry->lsn, 0x800, buf, &mode, entry->group);
                 copy:
                     rest = size & 0x7FF;
                     FlushCache(0);
@@ -366,7 +366,7 @@ void HostReadQServe(void) {
                             task_wait(1);
                         }
                     } else {
-                        ReadQEntryUnpack(entry);
+                        cd_decode_data(entry);
                     }
                 }
             }
@@ -397,7 +397,7 @@ void HostReadQServe(void) {
         }
 
         if (entry->callback != NULL) {
-            ReadQCallbackCall(entry);
+            sa_read_callback(entry);
         }
 
         archive->busy = 0;
@@ -409,10 +409,10 @@ void HostReadQServe(void) {
 
 // Debug PcFileTblSet
 void HostPcFileTblSet(const char* path) {
-    if (sa_file.name_tbl != NULL) {
-        Mem_Free(sa_file.name_tbl, 10);
+    if (cd_read.name_tbl != NULL) {
+        Mem_Free(cd_read.name_tbl, 10);
     }
-    sa_file.name_tbl = func_00255020(path, NULL);
+    cd_read.name_tbl = func_00255020(path, NULL);
 }
 
 // Loads the index tables from host paths with the region code patched in: cdrom.mdg/.fid/.fnd from
@@ -430,18 +430,18 @@ void HostIndexLoad(void) {
         cddata_fnd_path[0x16] = region[0];
         cddata_fnd_path[0x17] = region[1];
 
-        sa_file.file_tbl = HostPcLoad(cddata_mdg_path, NULL);
-        sa_file.group_tbl = HostPcLoad(cddata_fid_path, NULL);
-        sa_file.name_tbl = func_00255020(cddata_fnd_path, NULL);
+        cd_read.file_tbl = HostPcLoad(cddata_mdg_path, NULL);
+        cd_read.group_tbl = HostPcLoad(cddata_fid_path, NULL);
+        cd_read.name_tbl = func_00255020(cddata_fnd_path, NULL);
     } else {
         cdidx_mdg_path[0x1A] = region[0];
         cdidx_mdg_path[0x1B] = region[1];
         cdidx_fid_path[0x1A] = region[0];
         cdidx_fid_path[0x1B] = region[1];
 
-        sa_file.file_tbl = HostPcLoad(cdidx_mdg_path, NULL);
-        sa_file.group_tbl = HostPcLoad(cdidx_fid_path, NULL);
-        sa_file.name_tbl = NULL;
+        cd_read.file_tbl = HostPcLoad(cdidx_mdg_path, NULL);
+        cd_read.group_tbl = HostPcLoad(cdidx_fid_path, NULL);
+        cd_read.name_tbl = NULL;
     }
 }
 
@@ -469,10 +469,10 @@ void* HostModuleSizeTblLoad(void) {
     return HostPcLoad(cdidx_modulesize_path, NULL);
 }
 
-// Host slot +0x78: passes straight to ReadQLsnAdd.
+// Host slot +0x78: passes straight to CDfileReadSector_CD.
 // arg4 isn't a ReadQEntry (see ReadQFileAdd in libmscd.c).
 s32 HostReadQLsnAdd(s32 lsn, void* buffer, u32 size, void* callback, ReadQEntry* arg4) {
-    return ReadQLsnAdd(lsn, buffer, size, callback, arg4);
+    return CDfileReadSector_CD(lsn, buffer, size, callback, arg4);
 }
 
 // Host slot +0x88: a stub that returns -1.
@@ -481,33 +481,33 @@ s32 HostReadQFileSeekAdd(s32 unused0, s32 unused1) { return -1; }
 // Host slot +0x8C: a stub that returns -1.
 s32 HostReadQLsnSeekAdd(s32 unused) { return -1; }
 
-// Installs this file's loader functions into the archive state (sa_file).
+// Installs this file's loader functions into the archive state (cd_read).
 // SaFileModeSet(arg) stores arg at +0x18; with arg == 0 it calls this function,
 // otherwise it stores the release versions into the same nine slots:
 //
-//   slot   host (here)            release            type
-//   +0x04  HostFileLsnGet         FileLsnGet         s32 (*)(s32)
-//   +0x14  HostFileSizeGet        FileSizeGet        s32 (*)(s32)
-//   +0x54  HostPcLoad             PCload             void* (*)(const char*, s32*)
-//   +0x58  HostFileNameGet        FileNameGet        const char* (*)(s32)
-//   +0x60  HostPcFileTblSet       PcFileTblSet       void (*)(const char*)
-//   +0x68  HostReadQServe         ReadQServe         void (*)(void)
-//   +0x78  HostReadQLsnAdd        ReadQLsnAdd        s32 (*)(s32, void*, u32, void*, ReadQEntry*)
-//   +0x88  HostReadQFileSeekAdd   ReadQFileSeekAdd   s32 (*)(s32, s32)
-//   +0x8C  HostReadQLsnSeekAdd    ReadQLsnSeekAdd    s32 (*)(s32)
+//   slot   host (here)            release               type
+//   +0x04  HostFileLsnGet         FileLsnGet            s32 (*)(s32)
+//   +0x14  HostFileSizeGet        CDfileSize_CD         s32 (*)(s32)
+//   +0x54  HostPcLoad             PCload                void* (*)(const char*, s32*)
+//   +0x58  HostFileNameGet        FileNameGet           const char* (*)(s32)
+//   +0x60  HostPcFileTblSet       PcFileTblSet          void (*)(const char*)
+//   +0x68  HostReadQServe         ReadQServe            void (*)(void)
+//   +0x78  HostReadQLsnAdd        CDfileReadSector_CD   s32 (*)(s32, void*, u32, void*, ReadQEntry*)
+//   +0x88  HostReadQFileSeekAdd   ReadQFileSeekAdd      s32 (*)(s32, s32)
+//   +0x8C  HostReadQLsnSeekAdd    ReadQLsnSeekAdd       s32 (*)(s32)
 //
 // HostReadQLsnAdd just calls the release +0x78, and HostFileSizeGet calls the
 // release +0x14 when ffx_hddmode != 0. The +0x88/+0x8C stubs only return -1,
 // so their parameters, if any, are not visible here.
 
 void HostModeSet(void) {
-    sa_file.file_size_get = HostFileSizeGet;
-    sa_file.file_name_get = HostFileNameGet;
-    sa_file.pc_load = HostPcLoad;
-    sa_file.read_q_serve = HostReadQServe;
-    sa_file.pc_file_tbl_set = HostPcFileTblSet;
-    sa_file.read_q_lsn_add = HostReadQLsnAdd;
-    sa_file.read_q_file_seek_add = HostReadQFileSeekAdd;
-    sa_file.read_q_lsn_seek_add = HostReadQLsnSeekAdd;
-    sa_file.file_lsn_get = HostFileLsnGet;
+    cd_read.file_size_get = HostFileSizeGet;
+    cd_read.file_name_get = HostFileNameGet;
+    cd_read.pc_load = HostPcLoad;
+    cd_read.read_q_serve = HostReadQServe;
+    cd_read.pc_file_tbl_set = HostPcFileTblSet;
+    cd_read.read_q_lsn_add = HostReadQLsnAdd;
+    cd_read.read_q_file_seek_add = HostReadQFileSeekAdd;
+    cd_read.read_q_lsn_seek_add = HostReadQLsnSeekAdd;
+    cd_read.file_lsn_get = HostFileLsnGet;
 }
