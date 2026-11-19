@@ -182,7 +182,31 @@ void* TkCdReadWithMalloc(s32 group, s32 fid) {
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/common/tklib", D_00569C80);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125188);
+void* TkCdReadWithMallocWithMessage(s32 group, s32 fid) {
+    SaFile* archive = SaFileGet();
+    u8* buf;
+    s32 size;
+
+    archive->group_set(group);
+    size = archive->file_size_get(fid);
+    func_0014D790("EVENT MALLOC");
+    buf = func_001246B0(size);
+    func_0014D790("EVENT MALLOC DONE");
+    buf[0] = 0;
+    buf[1] = 0;
+    buf[2] = 0;
+    buf[3] = 0;
+    FlushCache(0);
+
+    func_0014D790("EVENT READ");
+    archive->read_q_file_add(fid, buf, NULL, NULL);
+
+    func_0014D790("EVENT READ SYNC");
+    archive->read_q_sync(0);
+    FlushCache(0);
+
+    return buf;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125268);
 
