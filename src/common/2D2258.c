@@ -25,15 +25,15 @@ typedef struct {
     /* 0x82 */ u8 press; // pressure-sensitive buttons on (DualShock 2)?
     /* 0x83 */ s8 unk83;
     /* 0x84 */ u8 analog[0x10]; // stick axes and button pressures (current)?
-    /* 0x94 */ s16 unk94;
-    /* 0x96 */ s16 unk96;
+    /* 0x94 */ s16 unk94;       // first-repeat delay?
+    /* 0x96 */ s16 unk96;       // repeat interval?
     /* 0x98 */ u16 unk98;
     /* 0x9A */ u16 unk9A;
     /* 0x9C */ u8 index;
     /* 0x9D */ u8 actuatorMode;
     /* 0x9E */ u8 unk9E;
     /* 0x9F */ u8 unk9F;
-    /* 0xA0 */ s16 unkA0[2][4];
+    /* 0xA0 */ u16 unkA0[2][4];
     /* 0xB0 */ u8 unkB0[6];
     /* 0xB6 */ u8 unkB6;
     /* 0xB7 */ u8 unkB7;
@@ -43,6 +43,7 @@ typedef struct {
 } Unk0078A7C8; // size:0xC0
 
 extern s8 D_00561B10[];
+extern u16 D_00561B20[4];
 extern s32 D_0078A7C0[2]; // bit n set while this port's slot n is open?
 
 extern Unk0078A7C8 D_0078A7C8[2][1];
@@ -233,7 +234,46 @@ void func_002D2848(Unk0078A7C8Entry* table) {
     }
 }
 
+// 11 words off, all from one missing andi 0xffff on repeatMask in the loop tail. cse sees
+// trigger == 0 in the else branch and turns the movn into released ? 0 : current, so combine
+// knows trigger fits in 16 bits and drops the zero-extend; the target's movn still reads an
+// unknown trigger.
+#ifndef NON_MATCHING
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2890);
+#else
+s32 func_002D2890(Unk0078A7C8* ptr, s32 arg1, u16 curr, u16 prev, s32 arg4) {
+    u16 repeatMask = 0;
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        s32 mask = D_00561B20[i];
+        s32 trigger = 0;
+        s32 timer = ptr->unkA0[arg4][i];
+        u16 previous = mask & prev;
+        u16 current = mask & curr;
+        s32 released = previous & (previous ^ current);
+
+        if (current) {
+            if (current == previous) {
+                if (--timer <= 0) {
+                    timer = ptr->unk96;
+                    trigger = current;
+                }
+            } else {
+                timer = ptr->unk94;
+                if (!released) {
+                    trigger = current;
+                }
+            }
+        }
+
+        ptr->unkA0[arg4][i] = timer;
+        repeatMask |= trigger;
+    }
+
+    return repeatMask;
+}
+#endif
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2928);
 
