@@ -1,5 +1,8 @@
+#include <sdk/eekernel.h>
+
 #include "common.h"
 #include "common/tklib.h"
+#include "lib/libmscd.h"
 #include "mem.h"
 
 extern u8 TkTGSFlag;
@@ -159,7 +162,23 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125068);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125088);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001250E8);
+void* TkCdReadWithMalloc(s32 group, s32 fid) {
+    SaFile* archive = SaFileGet();
+    u8* buf;
+
+    archive->group_set(group);
+    buf = func_001246B0(archive->file_size_get(fid));
+    buf[0] = 0;
+    buf[1] = 0;
+    buf[2] = 0;
+    buf[3] = 0;
+    FlushCache(0);
+
+    archive->read_q_file_add(fid, buf, NULL, NULL);
+    archive->read_q_sync(0);
+
+    return buf;
+}
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/common/tklib", D_00569C80);
 
