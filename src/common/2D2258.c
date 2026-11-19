@@ -25,8 +25,8 @@ typedef struct {
     /* 0x82 */ u8 press; // pressure-sensitive buttons on (DualShock 2)?
     /* 0x83 */ s8 unk83;
     /* 0x84 */ u8 analog[0x10]; // stick axes and button pressures (current)?
-    /* 0x94 */ s16 unk94;       // first-repeat delay?
-    /* 0x96 */ s16 unk96;       // repeat interval?
+    /* 0x94 */ s16 repeatDelay; // first-repeat delay?
+    /* 0x96 */ s16 repeatInterval;
     /* 0x98 */ u16 unk98;
     /* 0x9A */ u16 unk9A;
     /* 0x9C */ u8 index;
@@ -49,7 +49,7 @@ extern s32 D_0078A7C0[2]; // bit n set while this port's slot n is open?
 extern Unk0078A7C8 D_0078A7C8[2][1];
 extern u8 D_0078ABC0[2][1][16];
 
-void TkSetControlerBindList(s32 port, s32 slot, s32 index, u8 button) { D_0078ABC0[port][slot][index] = button; }
+void TkSetControlerBindList(s32 port, s32 slot, s32 index, s32 button) { D_0078ABC0[port][slot][index] = button; }
 
 static s32 func_002D2280(s32 port, s32 slot, s32 code) {
     s32 i;
@@ -256,11 +256,11 @@ s32 func_002D2890(Unk0078A7C8* ptr, s32 arg1, u16 curr, u16 prev, s32 arg4) {
         if (current) {
             if (current == previous) {
                 if (--timer <= 0) {
-                    timer = ptr->unk96;
+                    timer = ptr->repeatInterval;
                     trigger = current;
                 }
             } else {
-                timer = ptr->unk94;
+                timer = ptr->repeatDelay;
                 if (!released) {
                     trigger = current;
                 }
@@ -360,7 +360,26 @@ void func_002D3850(s32 port, s32 slot) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D38C0);
+void func_002D38C0(s32 port, s32 slot) {
+    Unk0078A7C8* ptr = GetUnk0078A7C8(port, slot);
+    s32 i;
+
+    ptr->unk9E = 1;
+    ptr->unk9F = 1;
+    ptr->repeatDelay = 12;
+    ptr->repeatInterval = 5;
+    ptr->actuatorMode = 0;
+    func_002D27E8(ptr);
+    func_002D27F8(ptr);
+    func_002D2848(ptr->entries);
+    func_002D3850(port, slot);
+    ptr->index = 0;
+    ptr->unk83 = 0;
+
+    for (i = 0; i < 16; i++) {
+        TkSetControlerBindList(port, slot, i, i);
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D3990);
 
