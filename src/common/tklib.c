@@ -252,7 +252,12 @@ void* TkCdReadWithMalloc2(s32 group, s32 fid, s32 minSize) {
     return buf;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125460);
+s32 TkCdSize(s32 group, s32 fid) {
+    CdRead* archive = GetCD();
+
+    archive->group_set(group);
+    return archive->file_size_get(fid);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001254B8);
 
