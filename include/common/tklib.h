@@ -15,6 +15,7 @@ s32 TkGetTGS(void); // non-zero only in the demo build: memory card and HDD call
 Unk00588A00* func_001244D0(void);
 void TkInitScene(s32);
 void TkVU1SyncPath(void);
+void TkDrawNoTrans(void);
 void func_00125B40(void);
 
 #endif

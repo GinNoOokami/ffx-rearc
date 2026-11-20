@@ -28,6 +28,7 @@ s32 func_0013CEB8(s32, s32); // pops an int argument from the argument stack (ar
 void func_0014D790(const char*);
 /*?*/ void func_0014E618();
 void func_0014E6D8(void);
+/*?*/ void func_0014E6E0();
 /*?*/ void func_0014E828(s32);
 /*?*/ void func_0014EF00();
 

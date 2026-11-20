@@ -247,7 +247,10 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124F18);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124F68);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124FC8);
+void TkDrawNoTrans(void) {
+    func_0014E6E0();
+    func_002D62E0();
+}
 
 s32 TksceGsSyncPath(s32 mode, u16 timeout) { return sceGsSyncPath(mode, timeout); }
 
