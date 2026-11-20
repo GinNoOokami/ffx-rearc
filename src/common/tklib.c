@@ -92,7 +92,7 @@ void TkFree(void* arg0) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001247D0);
 
-void* func_00124828(void) { return func_001BE200(); }
+Unk00319150* func_00124828(void) { return func_001BE200(); }
 
 void func_00124848(s32 arg0) { D_005809C8 = arg0; }
 
@@ -116,7 +116,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124B50);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124B60);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124BC8);
+u16 func_00124BC8(void) { return func_00124828()->unk2; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124BE8);
 

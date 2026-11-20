@@ -71,7 +71,17 @@ void func_00179058(s32, const char*, const char*, ...);
 /*?*/ void func_001AD0E8();
 
 s32 func_001BD228(void);
-/*?*/ void* func_001BE200();
+typedef struct {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u16 unk6;
+    u16 unk8;
+    u16 unkA;
+    u8 unkC;
+    u8 unkD;
+} Unk00319150;
+Unk00319150* func_001BE200(void); // returns &D_00319150
 
 // Flags word D_0031CE5C, read and written one bit at a time (bit 16 by func_001BD228).
 typedef struct {
