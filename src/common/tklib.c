@@ -11,6 +11,7 @@ extern u8 TkTGSFlag;
 extern char D_00569C80[];
 extern s32 D_005809C8;
 extern u8 D_00580A00[];
+extern s32 D_0058CA40;
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124440);
 
@@ -284,7 +285,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125510);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125520);
 
-void func_00125558(void) {}
+void func_00125558(const char* str) {}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125560);
 
@@ -302,7 +303,15 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125638);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001256F0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125788);
+void func_00125788(void) {
+    s32 size;
+
+    func_00125558("BATTLE MUSIC 1");
+    size = TkCdSize(38, 16);
+    func_00125558("BATTLE MUSIC 2");
+    TkCdRead(38, 16, func_001245D8());
+    D_0058CA40 = size;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001257F0);
 
