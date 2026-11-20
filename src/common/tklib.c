@@ -1,4 +1,5 @@
 #include <sdk/eekernel.h>
+#include <sdk/libgraph.h>
 
 #include "common.h"
 #include "common/tklib.h"
@@ -20,7 +21,7 @@ extern s32 D_005809E0;
 extern u8 D_00580A00[];
 extern s32 D_0058CA40;
 
-/*?*/ void func_00124FE8(/*?*/ s32, s32);
+s32 TksceGsSyncPath(s32, u16);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124440);
 
@@ -240,7 +241,7 @@ void TkCtrl(void) {
     func_002D62E0();
 }
 
-void TkVU1SyncPath(void) { func_00124FE8(0, 0); }
+void TkVU1SyncPath(void) { TksceGsSyncPath(0, 0); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124F18);
 
@@ -248,7 +249,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124F68);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124FC8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124FE8);
+s32 TksceGsSyncPath(s32 mode, u16 timeout) { return sceGsSyncPath(mode, timeout); }
 
 void func_00125008(void) {}
 
