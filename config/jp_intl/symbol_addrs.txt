@@ -2224,6 +2224,7 @@ TkRestartFromMenu = 0x00125018; // type:func
 TkRestartFromBattle = 0x00125020; // type:func
 TkReset = 0x00125028; // type:func
 func_00125060 = 0x00125060; // type:func
+TkRemove = 0x00125088; // type:func original name, from the Switch port's exported symbol
 TkCdReadWithMalloc = 0x001250E8; // type:func
 TkCdReadWithMallocWithMessage = 0x00125188; // type:func
 TkCdRead = 0x00125268; // type:func

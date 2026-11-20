@@ -25,6 +25,7 @@ void func_0011A5A0(s32, s32);
 void func_0013ABB0(/*?*/ s32);
 s32 func_0013AD80(s32, s32);
 s32 func_0013CEB8(s32, s32); // pops an int argument from the argument stack (arg 2); arg 1 only goes to the error call
+/*?*/ void func_00145888();  // Switch AtelRemoveTotal (same call in TkRemove)?
 void func_0014D790(const char*);
 /*?*/ void func_0014E618();
 void func_0014E6D8(void);
@@ -122,6 +123,8 @@ void func_001DD860(/*?*/ s32);
 // 0x1EF7D8- UI layer
 /*?*/ void func_00202228(/*?*/ u32);
 /*?*/ void func_0020A738();
+// Switch TORemove (same call in TkRemove; empty here)?
+void func_0020A798(void);
 /*?*/ void func_0020AD98();
 /*?*/ void func_0020D2A0();
 s32 func_0020D378(void);

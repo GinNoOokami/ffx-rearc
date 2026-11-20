@@ -37,6 +37,7 @@ extern u8 D_00588A40[];      // gTkCommonVibrate?
 extern s32 D_0058CA40;       // gTkBattleMusicSize?
 
 EventSave* func_00124828(void);
+/*?*/ void func_00124D70(/*?*/ s32);
 
 s32 TksceGsSyncPath(s32, u16);
 
@@ -341,7 +342,20 @@ void func_00125068(void) {
     TkReset();
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125088);
+void TkRemove(void) {
+    func_00145888();
+    TkRemoveMc();
+    TkCloseControler(-1, 0);
+    TkRemoveAllSyncVCallback();
+
+    if (TkIsDebug()) {
+        func_2064548();
+    }
+
+    scePadEnd();
+    func_00124D70(0);
+    func_0020A798();
+}
 
 void* TkCdReadWithMalloc(s32 group, s32 fid) {
     CdRead* archive = GetCD();

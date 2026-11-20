@@ -23,6 +23,8 @@ void func_2064180(sceDeci2Hdr* header, u16 len, u16 proto, u8 src, u8 dest);
 s32 func_2064408(void* packet, s32 size);
 // Switch TkIsDeci2Send (same calls in TkSendClip)?
 s32 func_20644B8(void);
+// Switch TkRemoveDeci2 (same call in TkRemove)?
+void func_2064548(void);
 void* func_2065AB0(/*?*/ s32, /*?*/ s32, /*?*/ s32);
 s32 func_206C538(s32);
 /*?*/ s32 func_206C558(s32, struct MovieCtx*);
