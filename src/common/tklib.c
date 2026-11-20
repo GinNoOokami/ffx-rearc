@@ -95,7 +95,7 @@ s32 TkGetEncountCounterEventStart(void) { return D_005809E0; }
 
 u8 TkGetEventNewGame(void) { return func_00124828()->newGame; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124668);
+void TkSetEventNewGame(s32 flag) { func_00124828()->newGame = flag; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124690);
 
