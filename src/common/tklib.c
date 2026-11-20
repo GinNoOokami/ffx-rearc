@@ -36,7 +36,8 @@ EventSave* func_00124828(void);
 
 s32 TksceGsSyncPath(s32, u16);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124440);
+// FFXInitWakeupLang?
+void func_00124440(void) { D_005809E8 = FFXGetLang(); }
 
 GameRegion FFXGetWakeupLang(void) { return D_005809E8; }
 
