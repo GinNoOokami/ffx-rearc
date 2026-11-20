@@ -39,7 +39,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124440);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124468);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124478);
+void TkSetHddErrorFlag(u8 flag) { D_005809E7 = flag; }
 
 u8 TkGetHddErrorFlag(void) { return D_005809E7; }
 
