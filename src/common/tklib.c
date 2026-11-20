@@ -199,7 +199,7 @@ void TkMove(void) {
     D_005809C0 = 1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124E98);
+s32 TkCheckSum(void) { return 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124EA0);
 
