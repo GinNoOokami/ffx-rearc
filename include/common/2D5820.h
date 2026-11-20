@@ -4,5 +4,6 @@
 #include "common.h"
 
 /*?*/ void func_002D6068(/*?*/ s32);
+/*?*/ void func_002D62E0();
 
 #endif

@@ -4,6 +4,7 @@
 #include "common/tklib.h"
 #include "common/2D2258.h"
 #include "common/2D3A08.h"
+#include "common/2D5820.h"
 #include "lib/libmscd.h"
 #include "mem.h"
 #include "extern.h"
@@ -201,7 +202,23 @@ void TkMove(void) {
 
 s32 TkCheckSum(void) { return 0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124EA0);
+// Event tick - loads a queued scene once its delay runs out, then runs the event scripts and the sound update
+void TkCtrl(void) {
+    if (D_005809C4) {
+        if (D_005809C8 <= 0) {
+            func_00124E00(func_00124828()->unk0);
+        } else {
+            D_005809C8 -= 1;
+        }
+    }
+
+    func_0014E618();
+    D_005809C0 = 0;
+
+    TkMove();
+    func_0013ABB0(1);
+    func_002D62E0();
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124F08);
 
