@@ -29,6 +29,7 @@ void func_0014D790(const char*);
 /*?*/ void func_0014E618();
 void func_0014E6D8(void);
 /*?*/ void func_0014E6E0();
+/*?*/ void func_0014E700(void);
 /*?*/ void func_0014E828(s32);
 /*?*/ void func_0014EF00();
 

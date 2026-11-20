@@ -16,6 +16,7 @@ Unk00588A00* func_001244D0(void);
 void TkInitScene(s32);
 void TkVU1SyncPath(void);
 void TkDrawNoTrans(void);
+void TkDrawSemiTrans(void);
 void func_00125B40(void);
 
 #endif

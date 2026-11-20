@@ -256,7 +256,7 @@ s32 TksceGsSyncPath(s32 mode, u16 timeout) { return sceGsSyncPath(mode, timeout)
 
 void func_00125008(void) {}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125010);
+void TkDrawSemiTrans(void) { func_0014E700(); }
 
 void func_00125018(void) {}
 
