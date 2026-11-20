@@ -2,6 +2,8 @@
 
 #include "common.h"
 #include "common/tklib.h"
+#include "common/2D2258.h"
+#include "common/2D3A08.h"
 #include "lib/libmscd.h"
 #include "mem.h"
 #include "extern.h"
@@ -9,6 +11,7 @@
 extern void* D_003085BC;
 extern u8 TkTGSFlag;
 extern char D_00569C80[];
+extern s32 D_005809C0;
 extern s32 D_005809C4;
 extern s32 D_005809C8;
 extern s32 D_005809CC;
@@ -215,7 +218,12 @@ void func_00125018(void) {}
 
 void func_00125020(void) {}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125028);
+void TkReset(void) {
+    func_002D3E68();
+    TkResetControlerWork();
+    func_00124D40();
+    D_005809C0 = 1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125060);
 
