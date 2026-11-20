@@ -486,7 +486,13 @@ void TkIncyiAssert(void) {
 
 void TkyiAssert(const char* str) {}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125560);
+// TkLoadVoice?
+void func_00125560(void) {
+    if (TkVoicePtr != NULL) {
+        TkFree(TkVoicePtr);
+    }
+    TkVoicePtr = TkCdReadWithMalloc2(25, 0, 0x8000);
+}
 
 // TkInitWork?
 void func_001255A8(void) {
