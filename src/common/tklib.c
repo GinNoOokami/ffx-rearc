@@ -254,13 +254,13 @@ void TkDrawNoTrans(void) {
 
 s32 TksceGsSyncPath(s32 mode, u16 timeout) { return sceGsSyncPath(mode, timeout); }
 
-void func_00125008(void) {}
+void TkDrawDebug(void) {}
 
 void TkDrawSemiTrans(void) { func_0014E700(); }
 
-void func_00125018(void) {}
+void TkRestartFromMenu(void) {}
 
-void func_00125020(void) {}
+void TkRestartFromBattle(void) {}
 
 void TkReset(void) {
     TkClearAlarm();
