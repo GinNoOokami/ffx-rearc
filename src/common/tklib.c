@@ -16,6 +16,8 @@
 
 #define MENU_RATIO_STEPS 64
 
+extern const s8 ffx_pcmode; // dev build
+
 extern u8 D_003085B5; // gTkBootFlag?
 extern void* TkVoicePtr;
 extern void* D_003085BC;
@@ -600,7 +602,39 @@ void func_00125878(void) {
     TkyiAssert("SND SAVE STB DONE");
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001258D0);
+// TkInitWaveInfo?
+void func_001258D0(s32 readDisk) {
+    CdRead* archive;
+    s32 lsn;
+    s32 size;
+    void* buf;
+
+    if (ffx_pcmode) {
+        return;
+    }
+
+    TkyiAssert("INIT WAVE INFO READ FILE");
+    if (readDisk) {
+        buf = TkCdReadWithMalloc(44, 1);
+        size = TkCdSize(44, 1);
+    } else {
+        buf = NULL;
+        size = 0;
+    }
+
+    TkyiAssert("INIT WAVE REGIST WAVE");
+    archive = GetCD();
+    archive->group_set(44);
+    lsn = archive->file_lsn_get(0);
+
+    TkyiAssert("INIT WAVE TRANS TO IOP");
+    func_00251E08(buf, size, lsn);
+    TkyiAssert("INIT WAVE TRANS DONE");
+
+    if (buf != NULL) {
+        TkFree(buf);
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001259B8);
 
