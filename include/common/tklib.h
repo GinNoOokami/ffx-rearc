@@ -18,6 +18,6 @@ void TkVU1SyncPath(void);
 void TkDrawNoTrans(void);
 void TkDrawDebug(void);
 void TkDrawSemiTrans(void);
-void func_00125B40(void);
+void TkRefreshHDDMode(void);
 
 #endif

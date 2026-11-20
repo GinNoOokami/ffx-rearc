@@ -596,7 +596,7 @@ s32 Sa_CdRead_task(s32 lsn, s32 size, void* buffer, sceCdRMode* mode, s32 group)
         }
 
         ffx_hddmode = 0;
-        func_00125B40();
+        TkRefreshHDDMode();
     }
 
     cd_retry_cnt = 0;
@@ -761,7 +761,7 @@ void ReadQEntryRead(CdRead* archive, ReadQEntry* entry, s32 index) {
         func_00166798(D_00595AF0, entry->buffer, exFile->size, exFile->offset);
         if (func_00165EB8() != 0) {
             ffx_hddmode = 0;
-            func_00125B40();
+            TkRefreshHDDMode();
             exFile = NULL;
         }
     }

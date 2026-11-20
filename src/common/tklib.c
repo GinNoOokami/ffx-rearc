@@ -8,8 +8,10 @@
 #include "common/2D2258.h"
 #include "common/2D3A08.h"
 #include "common/2D5820.h"
+#include "common/2D8E28.h"
 #include "common/2D9430.h"
 #include "devkit.h"
+#include "lib/hddcopy.h"
 #include "lib/libmscd.h"
 #include "mem.h"
 #include "extern.h"
@@ -24,6 +26,7 @@ extern void* D_003085BC;
 extern u16 TkMenuRatioList[65];
 extern u8 TkTGSFlag;
 extern char D_00569C80[];
+extern char D_00569F20[];    // ""
 extern s32 D_005809C0;       // gTkUpdateFrame?
 extern s32 D_005809C4;       // gTkSceneChangePending?
 extern s32 D_005809C8;       // gTkSceneChangeDelay?
@@ -671,7 +674,20 @@ void func_001259B8(s32 readDisk) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125A90);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125B40);
+void TkRefreshHDDMode(void) {
+    char* path = D_00569F20;
+
+    if (ffx_hddmode) {
+        path = func_001661F8(44);
+    }
+    func_00251EF8(path);
+
+    path = D_00569F20;
+    if (ffx_hddmode) {
+        path = func_001661F8(45);
+    }
+    func_00251F28(path);
+}
 
 void func_00125BA8(void) { func_001258D0(0); }
 
