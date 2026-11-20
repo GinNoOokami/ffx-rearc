@@ -2193,6 +2193,7 @@ TkSetStartMapIndex = 0x00124858; // type:func original name, from the Switch por
 TkSetLocalStartMapIndex = 0x00124870; // type:func original name, from the Switch port's exported symbol
 TkGetStartMapEventId = 0x00124888; // type:func original name, from the Switch port's exported symbol
 TkGetStartMapEventIndex = 0x00124898; // type:func original name, from the Switch port's exported symbol
+TkGetLocalStartMapEventId = 0x001248A8; // type:func original name, from the Switch port's exported symbol
 func_001248C8 = 0x001248C8; // type:func
 func_00124A98 = 0x00124A98; // type:func
 TkIsUpdateFrame = 0x00124B50; // type:func
