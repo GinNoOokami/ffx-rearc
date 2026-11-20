@@ -77,7 +77,10 @@ void TkMemLock(void) {
     Mem_CheckHeap(1, D_00569C80, 0x174);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124748);
+void TkMemUnlock(void) {
+    Mem_CheckHeap(0, D_00569C80, 0x17E);
+    Mem_CheckHeap(1, D_00569C80, 0x17F);
+}
 
 void TkFree(void* arg0) {
     Mem_Free(arg0, 4);
