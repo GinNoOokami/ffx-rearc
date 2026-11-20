@@ -25,6 +25,8 @@ extern s32 D_005809C8;       // gTkSceneChangeDelay?
 extern s32 D_005809CC;       // gTkSceneLoaded?
 extern s32 D_005809D0;       // gTkStartMapEventId?
 extern s32 D_005809D4;       // gTkStartMapEventIndex?
+extern s32 D_005809D8;       // gTkLocalStartMapEventId?
+extern s32 D_005809DC;       // gTkLocalStartMapEventIndex?
 extern s32 D_005809E0;       // gTkEncountCounterEventStart?
 extern s8 D_005809E4;        // gTkDebugMenuStatus?
 extern s8 D_005809E5;        // gTkOutputEncount?
@@ -165,7 +167,10 @@ void TkSetStartMapIndex(s32 eventId, s32 eventIndex) {
     D_005809D4 = eventIndex;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124870);
+void TkSetLocalStartMapIndex(s32 eventId, s32 eventIndex) {
+    D_005809D8 = eventId;
+    D_005809DC = eventIndex;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124888);
 
