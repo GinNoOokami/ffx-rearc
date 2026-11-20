@@ -126,7 +126,7 @@ u8 func_00124C28(void) { return func_00124828()->unkD; }
 
 u16 func_00124C48(void) { return func_00124828()->unk0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124C68);
+u16 func_00124C68(void) { return func_00124828()->unk4; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124C88);
 
