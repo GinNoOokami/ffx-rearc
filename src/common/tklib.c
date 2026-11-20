@@ -17,6 +17,7 @@
 extern u8 D_003085B5; // gTkBootFlag?
 extern void* TkVoicePtr;
 extern void* D_003085BC;
+extern u16 TkMenuRatioList[65];
 extern u8 TkTGSFlag;
 extern char D_00569C80[];
 extern s32 D_005809C0;       // gTkUpdateFrame?
@@ -550,7 +551,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125BB0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125BB8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125D60);
+u16 TkMenuGetRatio(s32 progress) { return TkMenuRatioList[progress / 64]; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125D90);
 
