@@ -64,7 +64,7 @@ void TkPushEvStatus(Unk00319150* arg0) {
     arg0->unkCE = arg0->unkD;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124598);
+void TkSetEvSaveStatus(Unk00319150* arg0) { arg0->unk2A = 1; }
 
 void func_001245A8(Unk00319150* arg0) {
     arg0->unk2 = arg0->unkC2;
