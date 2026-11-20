@@ -636,7 +636,38 @@ void func_001258D0(s32 readDisk) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001259B8);
+// TkInitMusicInfo?
+void func_001259B8(s32 readDisk) {
+    CdRead* archive;
+    s32 lsn;
+    s32 size;
+    void* buf;
+
+    if (ffx_pcmode) {
+        return;
+    }
+
+    TkyiAssert("MUSIC INFO READ FILE");
+    if (readDisk) {
+        buf = TkCdReadWithMalloc(45, 1);
+        size = TkCdSize(45, 1);
+    } else {
+        buf = NULL;
+        size = 0;
+    }
+
+    archive = GetCD();
+    archive->group_set(45);
+    lsn = archive->file_lsn_get(0);
+
+    TkyiAssert("MUSIC INFO TRANS TO IOP");
+    func_00251E80(buf, size, lsn);
+    TkyiAssert("MUSIC INFO TRANS DONE");
+
+    if (buf != NULL) {
+        TkFree(buf);
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125A90);
 

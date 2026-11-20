@@ -136,6 +136,7 @@ s32 func_0020D378(void);
 // 0x251098-0x253F44: sound library (EE side, IOP RPC)
 s32 func_002517E8(s32);                            // SqsReportStandbyStatus?
 void func_00251E08(void* data, s32 size, s32 lsn); // SqsInitWaveInfo?
+void func_00251E80(void* data, s32 size, s32 lsn); // SqsInitMusicInfo?
 void func_002524B8(void* data);                    // SqsSeBlockDataSend?
 void func_00252688(s32, s32);                      // SqsSeBlockWaveStandby?
 
