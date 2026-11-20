@@ -20,6 +20,8 @@ extern s32 D_005809E0;
 extern u8 D_00580A00[];
 extern s32 D_0058CA40;
 
+/*?*/ void func_00124FE8(/*?*/ s32, s32);
+
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124440);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124468);
@@ -238,7 +240,7 @@ void TkCtrl(void) {
     func_002D62E0();
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124F08);
+void TkVU1SyncPath(void) { func_00124FE8(0, 0); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124F18);
 
