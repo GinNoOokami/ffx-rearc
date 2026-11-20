@@ -48,7 +48,10 @@ void func_001245A8(Unk00319150* arg0) {
     arg0->unkD = arg0->unkCE;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001245C0);
+void func_001245C0(Unk00319150* arg0) {
+    arg0->unk6 = arg0->unkC6;
+    arg0->unkA = arg0->unkCA;
+}
 
 u8* func_001245D8(void) { return D_00580A00; }
 

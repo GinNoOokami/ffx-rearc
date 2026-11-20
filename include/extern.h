@@ -72,18 +72,22 @@ void func_00179058(s32, const char*, const char*, ...);
 
 s32 func_001BD228(void);
 typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u16 unk4;
-    u16 unk6;
-    u16 unk8;
-    u16 unkA;
-    u8 unkC;
-    u8 unkD;
-    u8 unkE[0xC2 - 0xE];
-    u16 unkC2;
-    u8 unkC4[0xCE - 0xC4];
-    u8 unkCE;
+    /* 0x00 */ u16 unk0;
+    /* 0x02 */ u16 unk2;
+    /* 0x04 */ u16 unk4;
+    /* 0x06 */ u16 unk6;
+    /* 0x08 */ u16 unk8;
+    /* 0x0A */ u16 unkA;
+    /* 0x0C */ u8 unkC;
+    /* 0x0D */ u8 unkD;
+    /* 0x0E */ u8 unkE[0xC2 - 0xE];
+    /* 0xC2 */ u16 unkC2;
+    /* 0xC4 */ u8 unkC4[0xC6 - 0xC4];
+    /* 0xC6 */ u16 unkC6;
+    /* 0xC8 */ u8 unkC8[0xCA - 0xC8];
+    /* 0xCA */ u16 unkCA;
+    /* 0xCC */ u8 unkCC[0xCE - 0xCC];
+    /* 0xCE */ u8 unkCE;
 } Unk00319150;
 Unk00319150* func_001BE200(void); // returns &D_00319150
 
