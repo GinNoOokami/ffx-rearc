@@ -4,6 +4,7 @@
 #include "common/tklib.h"
 #include "lib/libmscd.h"
 #include "mem.h"
+#include "extern.h"
 
 extern void* D_003085BC;
 extern u8 TkTGSFlag;
@@ -90,7 +91,7 @@ void TkFree(void* arg0) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001247D0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124828);
+void* func_00124828(void) { return func_001BE200(); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124848);
 
