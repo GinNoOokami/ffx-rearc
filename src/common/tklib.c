@@ -123,7 +123,20 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124A98);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124B50);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124B60);
+void func_00124B60(s32 arg0, s32 arg1) {
+    Unk00319150* unk = func_00124828();
+
+    unk->unk6 = unk->unk4;
+    unk->unkA = unk->unk8;
+    
+    if (unk->unk2A) {
+        func_001245C0(unk);
+    }
+
+    unk->unk8 = arg1;
+    unk->unk4 = arg0;
+    unk->unk2A = 0;
+}
 
 u16 func_00124BC8(void) { return func_00124828()->unk2; }
 
