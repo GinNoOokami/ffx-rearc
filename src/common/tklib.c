@@ -553,7 +553,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125BB8);
 
 u16 TkMenuGetRatio(s32 progress) { return TkMenuRatioList[progress / 64]; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125D90);
+u16 TkMenuGetRatio2(s32 progress) { return TkMenuRatioList[(0x1000 - progress) / 64]; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125DC8);
 
