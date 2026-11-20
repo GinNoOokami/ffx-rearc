@@ -21,6 +21,7 @@ extern s32 D_005809C4;  // gTkSceneChangePending?
 extern s32 D_005809C8;  // gTkSceneChangeDelay?
 extern s32 D_005809CC;  // gTkSceneLoaded?
 extern s32 D_005809E0;  // gTkEncountCounterEventStart?
+extern s8 D_005809E4;   // gTkDebugMenuStatus?
 extern s8 D_005809E5;   // gTkOutputEncount?
 extern s8 D_005809E6;   // gTkDebugDrawFlag?
 extern u8 D_00580A00[]; // gTkBattleMusicBuffer?
@@ -97,7 +98,7 @@ u8 TkGetEventNewGame(void) { return func_00124828()->newGame; }
 
 void TkSetEventNewGame(s32 flag) { func_00124828()->newGame = flag; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124690);
+void TkSetDebugMenuStatus(s32 flag) { D_005809E4 = flag != 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001246A0);
 
