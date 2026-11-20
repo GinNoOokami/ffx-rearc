@@ -72,7 +72,7 @@ s32 func_001245E8(void) { return D_0058CA40; }
 
 void TkSetDebugDrawFlag(s8 arg0) { D_005809E6 = arg0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124608);
+u8 TkGetDebugDrawFlag(void) { return D_005809E6; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124618);
 
