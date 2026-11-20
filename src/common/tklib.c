@@ -125,7 +125,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001248C8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124A98);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124B50);
+s32 TkIsUpdateFrame(void) { return D_005809C0; }
 
 void func_00124B60(s32 arg0, s32 arg1) {
     Unk00319150* unk = func_00124828();
