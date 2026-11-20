@@ -675,7 +675,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125B40);
 
 void func_00125BA8(void) { func_001258D0(0); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125BB0);
+void func_00125BB0(void) { func_00125BA8(); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125BB8);
 
