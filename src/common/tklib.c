@@ -100,7 +100,7 @@ void TkSetEventNewGame(s32 flag) { func_00124828()->newGame = flag; }
 
 void TkSetDebugMenuStatus(s32 flag) { D_005809E4 = flag != 0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001246A0);
+u8 TkGetDebugMenuStatus(void) { return D_005809E4; }
 
 void* TkMalloc(s32 size) {
     size = ROUND_UP(size, CD_SECTOR_SIZE);
