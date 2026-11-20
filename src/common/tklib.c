@@ -14,6 +14,7 @@
 #include "mem.h"
 #include "extern.h"
 
+extern u8 D_003085B5; // gTkBootFlag?
 extern void* D_003085BC;
 extern u8 TkTGSFlag;
 extern char D_00569C80[];
@@ -64,7 +65,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124528);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124530);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124540);
+u8 TkIsBoot2(void) { return D_003085B5; }
 
 void TkPushEvStatus(EventSave* arg0) {
     arg0->unkC0 = arg0->unk0;
