@@ -194,7 +194,10 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124DE0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124E00);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124E70);
+void TkMove(void) {
+    func_0014E6D8();
+    D_005809C0 = 1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124E98);
 

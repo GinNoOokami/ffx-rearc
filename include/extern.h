@@ -25,6 +25,7 @@ void func_0011A5A0(s32, s32);
 s32 func_0013AD80(s32, s32);
 s32 func_0013CEB8(s32, s32); // pops an int argument from the argument stack (arg 2); arg 1 only goes to the error call
 void func_0014D790(const char*);
+void func_0014E6D8(void);
 
 // 0x15A540-0x15B320: not split yet, before movie_cd.c after moviefunc.ac
 /*?*/ void func_0015AEF0(void*, void*, MovieCtx*); /* extern */
