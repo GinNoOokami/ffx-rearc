@@ -269,7 +269,7 @@ void TkRemoveScene(void) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124DE0);
+s32 TkAlignment(s32 value, u32 align) { return (value + align - 1) / align * align; }
 
 void TkInitScene(s32 arg0) {
     func_001A55F0();
