@@ -174,7 +174,7 @@ void TkSetLocalStartMapIndex(s32 eventId, s32 eventIndex) {
 
 s32 TkGetStartMapEventId(void) { return D_005809D0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124898);
+s32 TkGetStartMapEventIndex(void) { return D_005809D4; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001248A8);
 
