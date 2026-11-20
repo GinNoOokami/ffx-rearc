@@ -14,6 +14,8 @@
 #include "mem.h"
 #include "extern.h"
 
+#define MENU_RATIO_STEPS 64
+
 extern u8 D_003085B5; // gTkBootFlag?
 extern void* TkVoicePtr;
 extern void* D_003085BC;
@@ -551,11 +553,30 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125BB0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125BB8);
 
-u16 TkMenuGetRatio(s32 progress) { return TkMenuRatioList[progress / 64]; }
+u16 TkMenuGetRatio(s32 progress) { return TkMenuRatioList[progress / MENU_RATIO_STEPS]; }
 
-u16 TkMenuGetRatio2(s32 progress) { return TkMenuRatioList[(0x1000 - progress) / 64]; }
+u16 TkMenuGetRatio2(s32 progress) { return TkMenuRatioList[(0x1000 - progress) / MENU_RATIO_STEPS]; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125DC8);
+// TkInitMenuRatio?
+void func_00125DC8(void) {
+    u16* p;
+    s32 value;
+    s32 i;
+
+    value = 0x1000;
+    p = TkMenuRatioList;
+    p += MENU_RATIO_STEPS;
+    *p = 0x1000;
+
+    for (i = 0; i < MENU_RATIO_STEPS; i++) {
+        *--p = value;
+
+        // 90% per step down: exponential from 0x1000, truncation makes the tail 7, 6, ... 1, 0 at [0]
+        value = (value * 9) / 10;
+    }
+    // bug: one step too far, zeroes the halfword before TkMenuRatioList (in D_003085BC), not [0]
+    *--p = 0;
+}
 
 // TkLoadCommonVibrate?
 void func_00125E20(void) { TkCdRead(24, 8, D_00588A40); }
