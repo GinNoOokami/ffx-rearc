@@ -8,6 +8,7 @@
 #include "common/2D2258.h"
 #include "common/2D3A08.h"
 #include "common/2D5820.h"
+#include "devkit.h"
 #include "lib/libmscd.h"
 #include "mem.h"
 #include "extern.h"
@@ -246,6 +247,7 @@ void TkCtrl(void) {
 
 void TkVU1SyncPath(void) { TksceGsSyncPath(0, 0); }
 
+// TkSendVif1Packet?
 void func_00124F18(void* tag) {
     sceDmaChan* chVif1;
 
@@ -258,7 +260,18 @@ void func_00124F18(void* tag) {
     sceDmaSend(chVif1, tag);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124F68);
+// TkDrawDebugPacket?
+void func_00124F68(void) {
+    void* packet;
+
+    func_0014E7D8();
+    packet = func_2065AB0(0, 0, 0);
+    if (TkGetDebugDrawFlag()) {
+        func_00124F18(packet);
+        TksceGsSyncPath(0, 0);
+    }
+    TkSetDebugDrawFlag(0);
+}
 
 void TkDrawNoTrans(void) {
     func_0014E6E0();
