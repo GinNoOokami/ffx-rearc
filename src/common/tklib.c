@@ -26,6 +26,7 @@ extern s8 D_005809E4;        // gTkDebugMenuStatus?
 extern s8 D_005809E5;        // gTkOutputEncount?
 extern s8 D_005809E6;        // gTkDebugDrawFlag?
 extern u8 D_005809E7;        // gTkHddErrorFlag?
+extern u8 D_005809E8;        // gFFXWakeupLang?
 extern u8 D_00580A00[];      // gTkBattleMusicBuffer?
 extern FFXConfig D_00588A00; // gFFXConfig?
 extern u8 D_00588A40[];      // gTkCommonVibrate?
@@ -37,7 +38,7 @@ s32 TksceGsSyncPath(s32, u16);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124440);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124468);
+GameRegion FFXGetWakeupLang(void) { return D_005809E8; }
 
 void TkSetHddErrorFlag(u8 flag) { D_005809E7 = flag; }
 
