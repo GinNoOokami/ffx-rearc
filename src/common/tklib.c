@@ -72,7 +72,10 @@ void* TkMalloc(s32 size) {
     return Mem_Alloc(size, 4, NULL, -1);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124708);
+void TkMemLock(void) {
+    Mem_CheckHeap(0, D_00569C80, 0x173);
+    Mem_CheckHeap(1, D_00569C80, 0x174);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124748);
 
