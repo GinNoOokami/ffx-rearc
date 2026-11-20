@@ -537,7 +537,26 @@ INCLUDE_RODATA("asm/jp_intl/nonmatchings/common/tklib", D_00569D18);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125638);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001256F0);
+// TkLoadShout?
+void func_001256F0(void) {
+    s32 size;
+    void* buf;
+
+    TkyiAssert("SHOUT 1");
+    size = TkCdSize(24, 5);
+    buf = TkCdReadWithMalloc(24, 5);
+
+    TkyiAssert("SHOUT 2");
+    func_002D73C8(buf, size);
+
+    TkyiAssert("SHOUT 3");
+    func_002D8238(1);
+    if (buf != NULL) {
+        TkFree(buf);
+    }
+
+    TkyiAssert("SHOUT 4");
+}
 
 // TkLoadBattleMusic?
 void func_00125788(void) {

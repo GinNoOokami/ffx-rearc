@@ -5,5 +5,7 @@
 
 /*?*/ void func_002D6068(/*?*/ s32);
 /*?*/ void func_002D62E0();
+void func_002D73C8(void* data, s32 size); // SndStandbyShoutStream?
+void func_002D8238(s32);                  // SndDataSendSync?
 
 #endif
