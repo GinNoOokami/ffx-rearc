@@ -46,7 +46,7 @@ extern u8 D_00588A40[];      // gTkCommonVibrate?
 extern s32 D_0058CA40;       // gTkBattleMusicSize?
 
 EventSave* func_00124828(void);
-/*?*/ void func_00124D70(/*?*/ s32);
+void func_00124D70(s32 priority);
 
 s32 TksceGsSyncPath(s32, u16);
 
@@ -259,7 +259,7 @@ void func_00124D40(void) {
     D_005809CC = 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124D70);
+void func_00124D70(s32 priority) { ChangeThreadPriority(GetThreadId(), priority); }
 
 void TkRemoveScene(void) {
     if (D_005809CC) {

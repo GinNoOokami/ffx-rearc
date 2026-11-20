@@ -48,6 +48,7 @@ int CreateThread(struct ThreadParam*);           /* 0x002F7EA0 */
 int DeleteThread(int);                           /* 0x002F7EB0 */
 int StartThread(int, void* arg);                 /* 0x002F7EC0 */
 int TerminateThread(int);                        /* 0x002F7EF0 */
+int ChangeThreadPriority(int, int);              /* 0x002F7F30 */
 int GetThreadId(void);                           /* 0x002F7F90 */
 int ReferThreadStatus(int, struct ThreadParam*); /* 0x002F7FA0 */
 int CreateSema(struct SemaParam*);               /* 0x002F80A0 */
