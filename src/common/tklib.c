@@ -16,15 +16,15 @@
 extern void* D_003085BC;
 extern u8 TkTGSFlag;
 extern char D_00569C80[];
-extern s32 D_005809C0;
-extern s32 D_005809C4;
-extern s32 D_005809C8;
-extern s32 D_005809CC;
-extern s32 D_005809E0;
-extern s8 D_005809E5;
-extern s8 D_005809E6;
-extern u8 D_00580A00[];
-extern s32 D_0058CA40;
+extern s32 D_005809C0;  // gTkUpdateFrame?
+extern s32 D_005809C4;  // gTkSceneChangePending?
+extern s32 D_005809C8;  // gTkSceneChangeDelay?
+extern s32 D_005809CC;  // gTkSceneLoaded?
+extern s32 D_005809E0;  // gTkEncountCounterEventStart?
+extern s8 D_005809E5;   // gTkOutputEncount?
+extern s8 D_005809E6;   // gTkDebugDrawFlag?
+extern u8 D_00580A00[]; // gTkBattleMusicBuffer?
+extern s32 D_0058CA40;  // gTkBattleMusicSize?
 
 s32 TksceGsSyncPath(s32, u16);
 
@@ -89,7 +89,7 @@ void TkSetOutputEncount(s8 flag) { D_005809E5 = flag; }
 
 u8 TkGetOutputEncount(void) { return D_005809E5; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124638);
+s32 TkGetEncountCounterEventStart(void) { return D_005809E0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124648);
 
