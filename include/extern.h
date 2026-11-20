@@ -132,6 +132,11 @@ void func_0020A798(void);
 /*?*/ void func_0020AD98();
 /*?*/ void func_0020D2A0();
 s32 func_0020D378(void);
+
+// 0x251098-0x253F44: sound library (EE side, IOP RPC)
+void func_002517E8(s32);        // SqsReportStandbyStatus?
+void func_002524B8(void* data); // SqsSeBlockDataSend?
+
 void func_00254500(MovieCtx*);
 /*?*/ void func_00254650(void*, s32, /*?*/ s32, MovieCtx*);
 

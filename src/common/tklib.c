@@ -569,7 +569,24 @@ void func_00125788(void) {
     D_0058CA40 = size;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001257F0);
+// TkLoadSeBlock?
+void func_001257F0(void) {
+    void* buf;
+
+    TkyiAssert("SND SAVE INIT");
+    TkCdSize(24, 0);
+    buf = TkCdReadWithMalloc(24, 0);
+
+    TkyiAssert("SND BLOCK");
+    func_002524B8(buf);
+
+    TkyiAssert("SND BLOCK1");
+    func_002D8238(1);
+    func_002517E8(1);
+
+    TkyiAssert("SEND SYNC DONE");
+    TkFree(buf);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125878);
 
