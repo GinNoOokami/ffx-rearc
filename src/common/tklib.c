@@ -67,19 +67,19 @@ void TkPushEvStatus(Unk00319150* arg0) {
 
 void TkSetEvSaveStatus(Unk00319150* arg0) { arg0->unk2A = 1; }
 
-void func_001245A8(Unk00319150* arg0) {
+void TkPopEvStatus(Unk00319150* arg0) {
     arg0->unk2 = arg0->unkC2;
     arg0->unkD = arg0->unkCE;
 }
 
-void func_001245C0(Unk00319150* arg0) {
+void TkPopEvMapStatus(Unk00319150* arg0) {
     arg0->unk6 = arg0->unkC6;
     arg0->unkA = arg0->unkCA;
 }
 
-u8* func_001245D8(void) { return D_00580A00; }
+u8* TkGetBattleMusicBuffer(void) { return D_00580A00; }
 
-s32 func_001245E8(void) { return D_0058CA40; }
+s32 TkGetBattleMusicSize(void) { return D_0058CA40; }
 
 void TkSetDebugDrawFlag(s8 flag) { D_005809E6 = flag; }
 
@@ -153,7 +153,7 @@ void func_00124B60(s32 arg0, s32 arg1) {
     unk->unkA = unk->unk8;
 
     if (unk->unk2A) {
-        func_001245C0(unk);
+        TkPopEvMapStatus(unk);
     }
 
     unk->unk8 = arg1;
@@ -193,7 +193,7 @@ void func_00124CC8(s32 arg0, s32 arg1) {
     unk->unkC = arg1;
 
     if (orig < 0) {
-        func_001245A8(unk);
+        TkPopEvStatus(unk);
     }
 
     D_005809C4 = 1;
@@ -436,13 +436,14 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125638);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001256F0);
 
+// TkLoadBattleMusic?
 void func_00125788(void) {
     s32 size;
 
     func_00125558("BATTLE MUSIC 1");
     size = TkCdSize(38, 16);
     func_00125558("BATTLE MUSIC 2");
-    TkCdRead(38, 16, func_001245D8());
+    TkCdRead(38, 16, TkGetBattleMusicBuffer());
     D_0058CA40 = size;
 }
 
