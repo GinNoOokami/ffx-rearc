@@ -69,6 +69,10 @@ void sa_printf_set(void* fn); // redirects printf to fn
 s32 func_001715A0(const char* fmt, ...);
 
 /* other game code */
+// Switch yiSetDrawMask?
+void func_001736D0(s32 mask);
+// Switch yiGetDrawMask?
+s32 func_001736E8(void);
 /*?*/ void func_00173A50(/*?*/ s32);
 /*?*/ void func_00173A70(/*?*/ s32);
 u32 func_00173A98();

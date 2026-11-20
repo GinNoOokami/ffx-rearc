@@ -159,7 +159,16 @@ void TkFree(void* arg0) {
     Mem_CheckHeap(1, D_00569C80, 0x18F);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001247D0);
+void TkSetMapGroupDrawStatus(s32 group, s32 draw) {
+    s32 mask = func_001736E8();
+
+    if (draw) {
+        mask |= 1 << group;
+    } else {
+        mask &= ~(1 << group);
+    }
+    func_001736D0(mask);
+}
 
 EventSave* func_00124828(void) { return func_001BE200(); }
 
