@@ -16,16 +16,17 @@
 extern void* D_003085BC;
 extern u8 TkTGSFlag;
 extern char D_00569C80[];
-extern s32 D_005809C0;  // gTkUpdateFrame?
-extern s32 D_005809C4;  // gTkSceneChangePending?
-extern s32 D_005809C8;  // gTkSceneChangeDelay?
-extern s32 D_005809CC;  // gTkSceneLoaded?
-extern s32 D_005809E0;  // gTkEncountCounterEventStart?
-extern s8 D_005809E4;   // gTkDebugMenuStatus?
-extern s8 D_005809E5;   // gTkOutputEncount?
-extern s8 D_005809E6;   // gTkDebugDrawFlag?
-extern u8 D_00580A00[]; // gTkBattleMusicBuffer?
-extern s32 D_0058CA40;  // gTkBattleMusicSize?
+extern s32 D_005809C0;       // gTkUpdateFrame?
+extern s32 D_005809C4;       // gTkSceneChangePending?
+extern s32 D_005809C8;       // gTkSceneChangeDelay?
+extern s32 D_005809CC;       // gTkSceneLoaded?
+extern s32 D_005809E0;       // gTkEncountCounterEventStart?
+extern s8 D_005809E4;        // gTkDebugMenuStatus?
+extern s8 D_005809E5;        // gTkOutputEncount?
+extern s8 D_005809E6;        // gTkDebugDrawFlag?
+extern u8 D_00580A00[];      // gTkBattleMusicBuffer?
+extern FFXConfig D_00588A00; // gFFXConfig?
+extern s32 D_0058CA40;       // gTkBattleMusicSize?
 
 EventSave* func_00124828(void);
 
@@ -47,7 +48,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244B8);
 
 s32 TkGetTGS(void) { return TkTGSFlag; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244D0);
+FFXConfig* TkGetFFXCofingAdrs(void) { return &D_00588A00; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244E0);
 
