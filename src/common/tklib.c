@@ -5,6 +5,7 @@
 #include "lib/libmscd.h"
 #include "mem.h"
 
+extern void* D_003085BC;
 extern u8 TkTGSFlag;
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124440);
@@ -259,7 +260,7 @@ s32 TkCdSize(s32 group, s32 fid) {
     return archive->file_size_get(fid);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001254B8);
+void func_001254B8(void) { D_003085BC = TkCdReadWithMalloc(24, 4); }
 
 void func_001254E0(void) {}
 
