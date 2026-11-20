@@ -87,7 +87,7 @@ u8 TkGetDebugDrawFlag(void) { return D_005809E6; }
 
 void TkSetOutputEncount(s8 flag) { D_005809E5 = flag; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124628);
+u8 TkGetOutputEncount(void) { return D_005809E5; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124638);
 
