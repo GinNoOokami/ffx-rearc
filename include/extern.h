@@ -94,14 +94,15 @@ typedef struct {
     /* 0x2B */ u8 unk2B[0xB8 - 0x2B];
     /* 0xB8 */ u16 unkB8;
     /* 0xBA */ u16 unkBA;
-    /* 0xBC */ u8 unkBC[0xC2 - 0xBC];
+    /* 0xBC */ u8 unkBC[0xC0 - 0xBC];
+    /* 0xC0 */ u16 unkC0;
     /* 0xC2 */ u16 unkC2;
-    /* 0xC4 */ u8 unkC4[0xC6 - 0xC4];
+    /* 0xC4 */ u16 unkC4;
     /* 0xC6 */ u16 unkC6;
-    /* 0xC8 */ u8 unkC8[0xCA - 0xC8];
+    /* 0xC8 */ u16 unkC8;
     /* 0xCA */ u16 unkCA;
-    /* 0xCC */ u8 unkCC[0xCE - 0xCC];
-    /* 0xCE */ u8 unkCE;
+    /* 0xCC */ u16 unkCC;
+    /* 0xCE */ u16 unkCE;
 } Unk00319150;
 Unk00319150* func_001BE200(void); // returns &D_00319150
 s32 func_001BE3B8(void);          // returns D_0031CE64

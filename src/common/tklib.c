@@ -53,7 +53,16 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124530);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124540);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124550);
+void TkPushEvStatus(Unk00319150* arg0) {
+    arg0->unkC0 = arg0->unk0;
+    arg0->unkC2 = arg0->unk2;
+    arg0->unkC4 = arg0->unk4;
+    arg0->unkC6 = arg0->unk6;
+    arg0->unkC8 = arg0->unk8;
+    arg0->unkCA = arg0->unkA;
+    arg0->unkCC = arg0->unkC;
+    arg0->unkCE = arg0->unkD;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124598);
 
