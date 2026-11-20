@@ -588,7 +588,17 @@ void func_001257F0(void) {
     TkFree(buf);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125878);
+// TkStandbySeBlockWave?
+void func_00125878(void) {
+    s32 i;
+
+    TkyiAssert("SND SAVE STB");
+    for (i = 0; i < 98; i++) {
+        func_00252688(i, 1);
+        func_002517E8(1);
+    }
+    TkyiAssert("SND SAVE STB DONE");
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001258D0);
 
