@@ -18,10 +18,10 @@ s32 TkGetGsRegisterCSR(void);
 s32 TkGetLastSyncVCounter(void);
 s64 TkGetTotalSyncVCounter(void);
 void TkInitSyncV(void);
-void func_002D3E68(void);
-void func_002D3E78(void);
-void func_002D3E80(void);
-s32 func_002D3E88(s32);
-void func_002D3EA0(void);
+void TkClearAlarm(void);
+void TkRestartSyncH(void);
+void TkFlushSyncH(void);
+s32 TkGetSyncH(s32);
+void TkInitAlarm(void);
 
 #endif

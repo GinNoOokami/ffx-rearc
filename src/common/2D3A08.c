@@ -6,7 +6,7 @@
 #include "common/2D3A08.h"
 #include "extern.h"
 
-void func_002D3E70(void);
+void TkFlushAlarm(void);
 
 extern volatile s32 gTkSyncVDisableCount;
 extern volatile s32 gTkIntrStatus;
@@ -131,7 +131,7 @@ s32 TkSyncV(s32 minSyncV) {
     // Preserve the GS CSR sampled by TkSystemSyncVCallback
     gTkGsRegisterCSR = gTkLatestGsRegisterCSR;
 
-    func_002D3E70();
+    TkFlushAlarm();
 
     // Temporarily suppress part of TkExecSyncVCallback while resetting its counter
     TkSyncVDI();
@@ -176,14 +176,14 @@ void func_002D3E38(s32 unused, u16 value, s32 index) {
     D_0078AC38[index] = -1;
 }
 
-void func_002D3E68(void) {}
+void TkClearAlarm(void) {}
 
-void func_002D3E70(void) {}
+void TkFlushAlarm(void) {}
 
-void func_002D3E78(void) {}
+void TkRestartSyncH(void) {}
 
-void func_002D3E80(void) {}
+void TkFlushSyncH(void) {}
 
-s32 func_002D3E88(s32 index) { return D_0078AC60[index]; }
+s32 TkGetSyncH(s32 index) { return D_0078AC60[index]; }
 
-void func_002D3EA0(void) {}
+void TkInitAlarm(void) {}

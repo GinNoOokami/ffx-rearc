@@ -219,7 +219,7 @@ void func_00125018(void) {}
 void func_00125020(void) {}
 
 void TkReset(void) {
-    func_002D3E68();
+    TkClearAlarm();
     TkResetControlerWork();
     func_00124D40();
     D_005809C0 = 1;
