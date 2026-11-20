@@ -189,7 +189,13 @@ void func_00124D40(void) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124D70);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124DA0);
+void TkRemoveScene(void) {
+    if (D_005809CC) {
+        func_0020A738();
+        func_0014EF00();
+        D_005809CC = 0;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124DE0);
 

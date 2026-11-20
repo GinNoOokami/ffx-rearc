@@ -28,6 +28,7 @@ s32 func_0013CEB8(s32, s32); // pops an int argument from the argument stack (ar
 void func_0014D790(const char*);
 /*?*/ void func_0014E618();
 void func_0014E6D8(void);
+/*?*/ void func_0014EF00();
 
 // 0x15A540-0x15B320: not split yet, before movie_cd.c after moviefunc.ac
 /*?*/ void func_0015AEF0(void*, void*, MovieCtx*); /* extern */
@@ -105,6 +106,9 @@ typedef struct {
     u32 unk0_7 : 1;
 } Unk0031CE5C;
 Unk0031CE5C* func_001BF2B8(void); // returns &D_0031CE5C
+
+// 0x1EF7D8- UI layer
+/*?*/ void func_0020A738();
 /*?*/ void func_0020D2A0();
 s32 func_0020D378(void);
 void func_00254500(MovieCtx*);
