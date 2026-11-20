@@ -1,8 +1,10 @@
 #include <sdk/eekernel.h>
 #include <sdk/libgraph.h>
+#include <sdk/libdma.h>
 
 #include "common.h"
 #include "common/tklib.h"
+#include "common/2D19F8.h"
 #include "common/2D2258.h"
 #include "common/2D3A08.h"
 #include "common/2D5820.h"
@@ -243,7 +245,17 @@ void TkCtrl(void) {
 
 void TkVU1SyncPath(void) { TksceGsSyncPath(0, 0); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124F18);
+void func_00124F18(void* tag) {
+    sceDmaChan* chVif1;
+
+    TkVU1SyncPath();
+    FlushCache(0);
+    TK_SYNCP();
+
+    chVif1 = sceDmaGetChan(SCE_DMA_VIF1);
+    chVif1->chcr.TTE = 1;
+    sceDmaSend(chVif1, tag);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124F68);
 
