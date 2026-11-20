@@ -336,7 +336,10 @@ void TkReset(void) {
 
 void func_00125060(void) { TkResetControlerWork(); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125068);
+void func_00125068(void) {
+    func_00125060();
+    TkReset();
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125088);
 
