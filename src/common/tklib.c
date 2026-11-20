@@ -8,6 +8,7 @@
 #include "common/2D2258.h"
 #include "common/2D3A08.h"
 #include "common/2D5820.h"
+#include "common/2D9430.h"
 #include "devkit.h"
 #include "lib/libmscd.h"
 #include "mem.h"
@@ -44,7 +45,10 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124498);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244A8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244B8);
+void TkGetAsia(void) {
+    // bug: doesn't actually return anything, undefined behaviour with non-void return type
+    FFXGetAsiaMode();
+}
 
 s32 TkGetTGS(void) { return TkTGSFlag; }
 
