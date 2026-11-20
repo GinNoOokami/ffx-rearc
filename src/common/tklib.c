@@ -26,6 +26,8 @@ extern s8 D_005809E6;   // gTkDebugDrawFlag?
 extern u8 D_00580A00[]; // gTkBattleMusicBuffer?
 extern s32 D_0058CA40;  // gTkBattleMusicSize?
 
+EventSave* func_00124828(void);
+
 s32 TksceGsSyncPath(s32, u16);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124440);
@@ -54,7 +56,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124530);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124540);
 
-void TkPushEvStatus(Unk00319150* arg0) {
+void TkPushEvStatus(EventSave* arg0) {
     arg0->unkC0 = arg0->unk0;
     arg0->unkC2 = arg0->unk2;
     arg0->unkC4 = arg0->unk4;
@@ -65,14 +67,14 @@ void TkPushEvStatus(Unk00319150* arg0) {
     arg0->unkCE = arg0->unkD;
 }
 
-void TkSetEvSaveStatus(Unk00319150* arg0) { arg0->unk2A = 1; }
+void TkSetEvSaveStatus(EventSave* arg0) { arg0->saveStatus = 1; }
 
-void TkPopEvStatus(Unk00319150* arg0) {
+void TkPopEvStatus(EventSave* arg0) {
     arg0->unk2 = arg0->unkC2;
     arg0->unkD = arg0->unkCE;
 }
 
-void TkPopEvMapStatus(Unk00319150* arg0) {
+void TkPopEvMapStatus(EventSave* arg0) {
     arg0->unk6 = arg0->unkC6;
     arg0->unkA = arg0->unkCA;
 }
@@ -91,7 +93,7 @@ u8 TkGetOutputEncount(void) { return D_005809E5; }
 
 s32 TkGetEncountCounterEventStart(void) { return D_005809E0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124648);
+u8 TkGetEventNewGame(void) { return func_00124828()->newGame; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124668);
 
@@ -124,7 +126,7 @@ void TkFree(void* arg0) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001247D0);
 
-Unk00319150* func_00124828(void) { return func_001BE200(); }
+EventSave* func_00124828(void) { return func_001BE200(); }
 
 void func_00124848(s32 arg0) { D_005809C8 = arg0; }
 
@@ -147,18 +149,18 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124A98);
 s32 TkIsUpdateFrame(void) { return D_005809C0; }
 
 void func_00124B60(s32 arg0, s32 arg1) {
-    Unk00319150* unk = func_00124828();
+    EventSave* unk = func_00124828();
 
     unk->unk6 = unk->unk4;
     unk->unkA = unk->unk8;
 
-    if (unk->unk2A) {
+    if (unk->saveStatus) {
         TkPopEvMapStatus(unk);
     }
 
     unk->unk8 = arg1;
     unk->unk4 = arg0;
-    unk->unk2A = 0;
+    unk->saveStatus = 0;
 }
 
 u16 func_00124BC8(void) { return func_00124828()->unk2; }
@@ -178,7 +180,7 @@ u16 func_00124C88(void) { return func_00124828()->unk8; }
 u8 func_00124CA8(void) { return func_00124828()->unkC; }
 
 void func_00124CC8(s32 arg0, s32 arg1) {
-    Unk00319150* unk = func_00124828();
+    EventSave* unk = func_00124828();
     s32 orig = arg0;
 
     if (arg0 < 0) {

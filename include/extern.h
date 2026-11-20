@@ -90,8 +90,9 @@ typedef struct {
     /* 0x0C */ u8 unkC;
     /* 0x0D */ u8 unkD;
     /* 0x0E */ u8 unkE[0x2A - 0x0E];
-    /* 0x2A */ u8 unk2A;
-    /* 0x2B */ u8 unk2B[0xB8 - 0x2B];
+    /* 0x2A */ u8 saveStatus;
+    /* 0x2B */ u8 newGame;
+    /* 0x2C */ u8 unk2C[0xB8 - 0x2C];
     /* 0xB8 */ u16 unkB8;
     /* 0xBA */ u16 unkBA;
     /* 0xBC */ u8 unkBC[0xC0 - 0xBC];
@@ -103,9 +104,9 @@ typedef struct {
     /* 0xCA */ u16 unkCA;
     /* 0xCC */ u16 unkCC;
     /* 0xCE */ u16 unkCE;
-} Unk00319150;
-Unk00319150* func_001BE200(void); // returns &D_00319150
-s32 func_001BE3B8(void);          // returns D_0031CE64
+} EventSave;
+EventSave* func_001BE200(void); // returns &D_00319150
+s32 func_001BE3B8(void);        // returns D_0031CE64
 
 // Flags word D_0031CE5C, read and written one bit at a time (bit 16 by func_001BD228).
 typedef struct {
