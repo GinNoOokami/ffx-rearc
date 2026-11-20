@@ -29,6 +29,7 @@ extern s8 D_005809E6;  // gTkDebugDrawFlag?
 extern u8 D_005809E7;  // gTkHddErrorFlag?
 extern u8 D_005809E8;  // gFFXWakeupLang?
 extern s32 D_005809EC;
+extern s32 D_005809F0;
 extern u8 D_00580A00[];      // gTkBattleMusicBuffer?
 extern FFXConfig D_00588A00; // gFFXConfig?
 extern u8 D_00588A40[];      // gTkCommonVibrate?
@@ -443,7 +444,14 @@ void TkSetyiAssert(s32 arg0) { TkGetFFXCofingAdrs()->unkC = arg0; }
 
 void TkFlushyiAssertPos(void) { D_005809EC = 0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125520);
+void TkIncyiAssert(void) {
+    D_005809F0++;
+    if (D_005809EC < 0x14C) {
+        D_005809EC += 0x14;
+    } else {
+        D_005809EC = 0;
+    }
+}
 
 void func_00125558(const char* str) {}
 
