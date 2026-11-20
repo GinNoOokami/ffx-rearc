@@ -59,7 +59,15 @@ s32 TkGetTGS(void) { return TkTGSFlag; }
 
 FFXConfig* TkGetFFXCofingAdrs(void) { return &D_00588A00; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244E0);
+void TkMsImportantSet(s32 id) {
+    u32 primer;
+
+    func_001DD808(id);
+    primer = id - 0xA004; // item index of first primer?
+    if (primer < 26) {
+        func_00202228(primer);
+    }
+}
 
 void TkMsImportantClear(s32 id) { func_001DD860(id); }
 
