@@ -118,7 +118,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124B60);
 
 u16 func_00124BC8(void) { return func_00124828()->unk2; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124BE8);
+u16 func_00124BE8(void) { return func_00124828()->unk6; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124C08);
 
