@@ -80,6 +80,10 @@ typedef struct {
     u16 unkA;
     u8 unkC;
     u8 unkD;
+    u8 unkE[0xC2 - 0xE];
+    u16 unkC2;
+    u8 unkC4[0xCE - 0xC4];
+    u8 unkCE;
 } Unk00319150;
 Unk00319150* func_001BE200(void); // returns &D_00319150
 

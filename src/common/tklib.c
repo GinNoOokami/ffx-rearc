@@ -43,7 +43,10 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124550);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124598);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001245A8);
+void func_001245A8(Unk00319150* arg0) {
+    arg0->unk2 = arg0->unkC2;
+    arg0->unkD = arg0->unkCE;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001245C0);
 
