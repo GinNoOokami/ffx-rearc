@@ -15,6 +15,7 @@
 #include "extern.h"
 
 extern u8 D_003085B5; // gTkBootFlag?
+extern void* TkVoicePtr;
 extern void* D_003085BC;
 extern u8 TkTGSFlag;
 extern char D_00569C80[];
@@ -457,7 +458,29 @@ void TkyiAssert(const char* str) {}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125560);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001255A8);
+// TkInitWork?
+void func_001255A8(void) {
+    EventSave* eventSave;
+
+    TkFlushyiAssertPos();
+    D_005809F0 = 0;
+
+    TkInitAlarm();
+    TkInitControlerWork();
+    TkInitSyncV();
+
+    D_005809E4 = 1;
+    D_005809E5 = 0;
+    TkVoicePtr = NULL;
+
+    TkSetHddErrorFlag(0);
+    TkSetEventNewGame(0);
+    TkSetDebugDrawFlag(0);
+
+    eventSave = func_00124828();
+    eventSave->unk10 |= 0x02000000;
+    eventSave->unk10 &= ~0x04000000;
+}
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/common/tklib", D_00569CD0);
 

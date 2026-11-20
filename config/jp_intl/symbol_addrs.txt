@@ -175,6 +175,7 @@ HostReadQLsnAdd = 0x00255880; // type:func
 HostReadQFileSeekAdd = 0x002558A0; // type:func
 HostReadQLsnSeekAdd = 0x002558A8; // type:func
 HostModeSet = 0x002558B0; // type:func
+TkVoicePtr = 0x003085B8; // size:0x4 original name, from the Switch port's exported symbol
 ipicture_flg = 0x0030D068; // size:0x1 original name, from its assert strings
 movie_ready = 0x0030D06C; // size:0x4 original name, from its assert string
 read_q_req_no = 0x0030DA78; // size:0x4
