@@ -43,7 +43,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124488);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124498);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244A8);
+void TkSetTGS(u8 flag) { TkTGSFlag = flag; }
 
 void TkGetAsia(void) {
     // bug: doesn't actually return anything, undefined behaviour with non-void return type
