@@ -20,6 +20,7 @@ extern s32 D_005809C4;
 extern s32 D_005809C8;
 extern s32 D_005809CC;
 extern s32 D_005809E0;
+extern s8 D_005809E6;
 extern u8 D_00580A00[];
 extern s32 D_0058CA40;
 
@@ -69,7 +70,7 @@ u8* func_001245D8(void) { return D_00580A00; }
 
 s32 func_001245E8(void) { return D_0058CA40; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001245F8);
+void TkSetDebugDrawFlag(s8 arg0) { D_005809E6 = arg0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124608);
 
