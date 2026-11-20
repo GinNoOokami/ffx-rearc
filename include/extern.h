@@ -114,6 +114,7 @@ typedef struct {
     u32 unk0_7 : 1;
 } Unk0031CE5C;
 Unk0031CE5C* func_001BF2B8(void); // returns &D_0031CE5C
+void func_001DD860(/*?*/ s32);
 
 // 0x1EF7D8- UI layer
 /*?*/ void func_0020A738();

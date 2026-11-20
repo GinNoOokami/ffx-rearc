@@ -61,7 +61,7 @@ FFXConfig* TkGetFFXCofingAdrs(void) { return &D_00588A00; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244E0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124528);
+void TkMsImportantClear(s32 id) { func_001DD860(id); }
 
 u8 TkIsBoot(void) {
     u8 isBoot = D_003085B5;
