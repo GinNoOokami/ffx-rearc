@@ -497,7 +497,8 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125D90);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125DC8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125E20);
+// TkLoadCommonVibrate?
+void func_00125E20(void) { TkCdRead(24, 8, D_00588A40); }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125E38);
 
