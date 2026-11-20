@@ -10,6 +10,7 @@ extern void* D_003085BC;
 extern u8 TkTGSFlag;
 extern char D_00569C80[];
 extern s32 D_005809C8;
+extern u8 D_00580A00[];
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124440);
 
@@ -45,7 +46,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001245A8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001245C0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001245D8);
+u8* func_001245D8(void) { return D_00580A00; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001245E8);
 
