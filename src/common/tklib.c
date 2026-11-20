@@ -500,7 +500,8 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125DC8);
 // TkLoadCommonVibrate?
 void func_00125E20(void) { TkCdRead(24, 8, D_00588A40); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125E38);
+// TkLoadVibrate?
+void func_00125E38(void) { func_00125E20(); }
 
 INCLUDE_RODATA("asm/jp_intl/nonmatchings/common/tklib", D_00569F20);
 
