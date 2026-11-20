@@ -27,6 +27,7 @@ extern s8 D_005809E5;        // gTkOutputEncount?
 extern s8 D_005809E6;        // gTkDebugDrawFlag?
 extern u8 D_00580A00[];      // gTkBattleMusicBuffer?
 extern FFXConfig D_00588A00; // gFFXConfig?
+extern u8 D_00588A40[];      // gTkCommonVibrate?
 extern s32 D_0058CA40;       // gTkBattleMusicSize?
 
 EventSave* func_00124828(void);
@@ -41,7 +42,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124478);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124488);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124498);
+u8* TkGetCommonVibrate(void) { return D_00588A40; }
 
 void TkSetTGS(u8 flag) { TkTGSFlag = flag; }
 
