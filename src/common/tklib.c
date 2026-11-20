@@ -63,7 +63,12 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001244E0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124528);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124530);
+u8 TkIsBoot(void) {
+    u8 isBoot = D_003085B5;
+
+    D_003085B5 = 0;
+    return isBoot;
+}
 
 u8 TkIsBoot2(void) { return D_003085B5; }
 
