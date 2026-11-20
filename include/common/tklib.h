@@ -6,7 +6,7 @@
 typedef struct {
     /* 0x00 */ u8 pad0[0xB];
     /* 0x0B */ s8 unkB;
-    /* 0x0C */ s8 unkC;
+    /* 0x0C */ s8 unkC; // TkyiAssert output on/off, set by TkSetyiAssert?
     /* 0x0D */ u8 padD[0x10 - 0xD];
     /* 0x10 */ s8 unk10;
 } FFXConfig;

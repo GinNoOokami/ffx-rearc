@@ -18,18 +18,18 @@ extern u8 D_003085B5; // gTkBootFlag?
 extern void* D_003085BC;
 extern u8 TkTGSFlag;
 extern char D_00569C80[];
-extern s32 D_005809C0; // gTkUpdateFrame?
-extern s32 D_005809C4; // gTkSceneChangePending?
-extern s32 D_005809C8; // gTkSceneChangeDelay?
-extern s32 D_005809CC; // gTkSceneLoaded?
-extern s32 D_005809E0; // gTkEncountCounterEventStart?
-extern s8 D_005809E4;  // gTkDebugMenuStatus?
-extern s8 D_005809E5;  // gTkOutputEncount?
-extern s8 D_005809E6;  // gTkDebugDrawFlag?
-extern u8 D_005809E7;  // gTkHddErrorFlag?
-extern u8 D_005809E8;  // gFFXWakeupLang?
-extern s32 D_005809EC;
-extern s32 D_005809F0;
+extern s32 D_005809C0;       // gTkUpdateFrame?
+extern s32 D_005809C4;       // gTkSceneChangePending?
+extern s32 D_005809C8;       // gTkSceneChangeDelay?
+extern s32 D_005809CC;       // gTkSceneLoaded?
+extern s32 D_005809E0;       // gTkEncountCounterEventStart?
+extern s8 D_005809E4;        // gTkDebugMenuStatus?
+extern s8 D_005809E5;        // gTkOutputEncount?
+extern s8 D_005809E6;        // gTkDebugDrawFlag?
+extern u8 D_005809E7;        // gTkHddErrorFlag?
+extern u8 D_005809E8;        // gFFXWakeupLang?
+extern s32 D_005809EC;       // gTkyiAssertPos?
+extern s32 D_005809F0;       // gTkyiAssertCount?
 extern u8 D_00580A00[];      // gTkBattleMusicBuffer?
 extern FFXConfig D_00588A00; // gFFXConfig?
 extern u8 D_00588A40[];      // gTkCommonVibrate?
@@ -453,7 +453,7 @@ void TkIncyiAssert(void) {
     }
 }
 
-void func_00125558(const char* str) {}
+void TkyiAssert(const char* str) {}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125560);
 
@@ -475,9 +475,9 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001256F0);
 void func_00125788(void) {
     s32 size;
 
-    func_00125558("BATTLE MUSIC 1");
+    TkyiAssert("BATTLE MUSIC 1");
     size = TkCdSize(38, 16);
-    func_00125558("BATTLE MUSIC 2");
+    TkyiAssert("BATTLE MUSIC 2");
     TkCdRead(38, 16, TkGetBattleMusicBuffer());
     D_0058CA40 = size;
 }
