@@ -18,16 +18,17 @@ extern u8 D_003085B5; // gTkBootFlag?
 extern void* D_003085BC;
 extern u8 TkTGSFlag;
 extern char D_00569C80[];
-extern s32 D_005809C0;       // gTkUpdateFrame?
-extern s32 D_005809C4;       // gTkSceneChangePending?
-extern s32 D_005809C8;       // gTkSceneChangeDelay?
-extern s32 D_005809CC;       // gTkSceneLoaded?
-extern s32 D_005809E0;       // gTkEncountCounterEventStart?
-extern s8 D_005809E4;        // gTkDebugMenuStatus?
-extern s8 D_005809E5;        // gTkOutputEncount?
-extern s8 D_005809E6;        // gTkDebugDrawFlag?
-extern u8 D_005809E7;        // gTkHddErrorFlag?
-extern u8 D_005809E8;        // gFFXWakeupLang?
+extern s32 D_005809C0; // gTkUpdateFrame?
+extern s32 D_005809C4; // gTkSceneChangePending?
+extern s32 D_005809C8; // gTkSceneChangeDelay?
+extern s32 D_005809CC; // gTkSceneLoaded?
+extern s32 D_005809E0; // gTkEncountCounterEventStart?
+extern s8 D_005809E4;  // gTkDebugMenuStatus?
+extern s8 D_005809E5;  // gTkOutputEncount?
+extern s8 D_005809E6;  // gTkDebugDrawFlag?
+extern u8 D_005809E7;  // gTkHddErrorFlag?
+extern u8 D_005809E8;  // gFFXWakeupLang?
+extern s32 D_005809EC;
 extern u8 D_00580A00[];      // gTkBattleMusicBuffer?
 extern FFXConfig D_00588A00; // gFFXConfig?
 extern u8 D_00588A40[];      // gTkCommonVibrate?
@@ -440,7 +441,7 @@ void func_001254E0(void) {}
 
 void TkSetyiAssert(s32 arg0) { TkGetFFXCofingAdrs()->unkC = arg0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125510);
+void TkFlushyiAssertPos(void) { D_005809EC = 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125520);
 
