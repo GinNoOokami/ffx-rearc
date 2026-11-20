@@ -28,6 +28,7 @@ s32 func_0013CEB8(s32, s32); // pops an int argument from the argument stack (ar
 void func_0014D790(const char*);
 /*?*/ void func_0014E618();
 void func_0014E6D8(void);
+/*?*/ void func_0014E828(s32);
 /*?*/ void func_0014EF00();
 
 // 0x15A540-0x15B320: not split yet, before movie_cd.c after moviefunc.ac
@@ -68,6 +69,7 @@ s32 func_001715A0(const char* fmt, ...);
 /*?*/ void func_00173A70(/*?*/ s32);
 u32 func_00173A98();
 void func_00179058(s32, const char*, const char*, ...);
+/*?*/ void func_001A55F0();
 /*?*/ void func_001A9F98(/*?*/ s32, /*?*/ s32, /*?*/ s32, /*?*/ s32, /*?*/ s32, /*?*/ s32);
 /*?*/ s32 func_001ACEE8(char*); // getRegionCode?
 
@@ -99,6 +101,7 @@ typedef struct {
     /* 0xCE */ u8 unkCE;
 } Unk00319150;
 Unk00319150* func_001BE200(void); // returns &D_00319150
+s32 func_001BE3B8(void);          // returns D_0031CE64
 
 // Flags word D_0031CE5C, read and written one bit at a time (bit 16 by func_001BD228).
 typedef struct {
@@ -109,6 +112,7 @@ Unk0031CE5C* func_001BF2B8(void); // returns &D_0031CE5C
 
 // 0x1EF7D8- UI layer
 /*?*/ void func_0020A738();
+/*?*/ void func_0020AD98();
 /*?*/ void func_0020D2A0();
 s32 func_0020D378(void);
 void func_00254500(MovieCtx*);

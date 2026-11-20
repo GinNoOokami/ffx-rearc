@@ -16,6 +16,7 @@ extern s32 D_005809C0;
 extern s32 D_005809C4;
 extern s32 D_005809C8;
 extern s32 D_005809CC;
+extern s32 D_005809E0;
 extern u8 D_00580A00[];
 extern s32 D_0058CA40;
 
@@ -199,7 +200,18 @@ void TkRemoveScene(void) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124DE0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124E00);
+void TkInitScene(s32 arg0) {
+    func_001A55F0();
+    func_0020AD98();
+    func_0020A738();
+    TkRemoveScene();
+    func_0014E828(arg0);
+
+    D_005809C4 = 0;
+    D_005809CC = 1;
+    D_005809C8 = 0;
+    D_005809E0 = func_001BE3B8();
+}
 
 void TkMove(void) {
     func_0014E6D8();
@@ -212,7 +224,7 @@ s32 TkCheckSum(void) { return 0; }
 void TkCtrl(void) {
     if (D_005809C4) {
         if (D_005809C8 <= 0) {
-            func_00124E00(func_00124828()->unk0);
+            TkInitScene(func_00124828()->unk0);
         } else {
             D_005809C8 -= 1;
         }
