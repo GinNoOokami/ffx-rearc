@@ -438,7 +438,7 @@ void func_001254B8(void) { D_003085BC = TkCdReadWithMalloc(24, 4); }
 
 void func_001254E0(void) {}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001254E8);
+void TkSetyiAssert(s32 arg0) { TkGetFFXCofingAdrs()->unkC = arg0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125510);
 
