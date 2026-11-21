@@ -5,6 +5,7 @@
 #include "lib/movie.h"
 #include "devkit.h"
 #include "extern.h"
+#include "lib/sasa.h"
 #include "common/2D9430.h"
 
 /*?*/ void func_0015CAE0(); /* static */

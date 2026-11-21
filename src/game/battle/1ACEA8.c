@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/battle.h"
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEA8);
 

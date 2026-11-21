@@ -19,5 +19,6 @@ void TkInitControlerWork(void);
 void TkResetControlerWork(void);
 void TkOpenControler(s32 port, s32 slot);
 void TkCloseControler(s32 port, s32 slot);
+/*?*/ void func_002D34F8();
 
 #endif

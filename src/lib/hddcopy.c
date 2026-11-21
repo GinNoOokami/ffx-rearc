@@ -1,4 +1,5 @@
 #include "common.h"
+#include "lib/hddcopy.h"
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/hddcopy", func_00165E98);
 

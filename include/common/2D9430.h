@@ -15,6 +15,10 @@ typedef enum {
     GAME_REGION_UK,
 } GameRegion;
 
+// Dev build, run from a host PC (0 here): loads IOP modules from host0: and skips the disc setup
+// (disc file offsets, sound info reads); keeps printf on and lets FFXSetDebug enable debug mode.
+extern const s8 ffx_pcmode;
+
 s32 FFXGetLang(void);
 s32 FFXGetVideoMode(void);
 s32 FFXGetAsiaMode(void);

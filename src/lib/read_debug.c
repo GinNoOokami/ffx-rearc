@@ -12,6 +12,7 @@
 #include "common/2D8E28.h"
 #include "common/2D93C0.h"
 #include "lib/sasa.h"
+#include "game/battle.h"
 
 #define FILE_NAME_CHG_TBL_CNT 16
 
@@ -24,7 +25,6 @@ extern char cdidx_sizetbl_path[];    // host:/ffx/proj/prog/cdidx/jp/sizetbl.bin
 extern char cdidx_modulesize_path[]; // host:/ffx/proj/prog/cdidx/jp/modulesize.bin
 extern s8 file_name_chg_init;
 // Debug-mode flag: the allocator init (0x11BE48) sets up the second (debug) heap only when it is set
-extern s8 ffx_debugmode;
 extern const char* file_name_chg_from[FILE_NAME_CHG_TBL_CNT];
 extern const char* file_name_chg_to[FILE_NAME_CHG_TBL_CNT];
 extern char file_name_buff[0x200]; // name buffer, size inferred

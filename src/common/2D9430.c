@@ -8,8 +8,6 @@ extern volatile u8 ffx_langmode;
 extern volatile s8 ffx_videomode;
 extern volatile u8 ffx_asiaflag;
 
-extern char D_00576018[]; // "TK:VideoMode:%d"
-
 void TkSetLang(GameRegion region) { ffx_langmode = region; }
 
 s8 TkGetLang(void) { return ffx_langmode; }
@@ -31,8 +29,10 @@ void FFXSetVideoMode(u32 mode) {
         func_002D6068(1);
         break;
     }
-    printf(D_00576018, ffx_videomode);
+    printf("TK:VideoMode:%d\n", ffx_videomode);
 }
+
+const s8 ffx_pcmode = 0;
 
 s32 FFXGetVideoMode(void) { return ffx_videomode; }
 

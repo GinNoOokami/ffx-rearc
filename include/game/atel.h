@@ -1,0 +1,25 @@
+#ifndef GAME_ATEL_H
+#define GAME_ATEL_H
+
+#include "common.h"
+
+// Event script VM (Switch Atel* names) and its native functions; not split yet.
+s32 func_00138220(void);       // Switch AtelGetAsia (same call in TkInitSaveWork)?
+void func_0013ABB0(/*?*/ s32); // Switch AtelCheckMemory (same call in TkCtrl, empty on both)?
+s32 func_0013AD80(s32, s32);
+s32 func_0013CEB8(s32, s32); // pops an int argument from the argument stack (arg 2); arg 1 only goes to the error call
+/*?*/ void func_00145888();  // Switch AtelRemoveTotal (same call in TkRemove)?
+void func_00145930(void);    // Switch AtelInitTotal (same call in TkInit)?
+void func_00145BF0(void);    // Switch AtelInitSaveWork (same call in TkInitSaveWork)?
+void func_0014AC58(void);    // Switch TkRefreshSoundMode (same call in TkInitSaveWork)?
+void func_0014D790(
+    const char*);           // Switch AtelPs2DebugString (same calls in TkCdReadWithMallocWithMessage, empty on both)?
+/*?*/ void func_0014E618(); // Switch AtelCtrl (same call in TkCtrl)?
+void func_0014E6D8(void);   // Switch AtelMove (same call in TkMove)?
+/*?*/ void func_0014E6E0(); // Switch AtelDrawNoTrans (same call in TkDrawNoTrans)?
+/*?*/ void func_0014E700(void); // Switch AtelDrawSemiTrans (Switch order and size)?
+/*?*/ void func_0014E7D8();     // Switch AtelDrawDebug (Switch order, empty on both)?
+/*?*/ void func_0014E828(s32);  // Switch AtelEventSetUp (same call in TkInitScene)?
+/*?*/ void func_0014EF00();     // Switch AtelEventRemove (same call in TkRemoveScene)?
+
+#endif

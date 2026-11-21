@@ -25,8 +25,6 @@ typedef struct {
 extern s32 siffilemask;
 extern s32 hddenableflag;
 
-extern const s8 ffx_pcmode; // dev build: load IOP modules from host0: instead of cdrom0:
-
 s32 TkGetSifStatus(void) { return siffilemask; }
 
 s32 FFXGetHddEnable(void) { return hddenableflag; }
@@ -90,9 +88,9 @@ ModuleTableEntry D_00565D88[6] = {
     {0, 0, 0, 0, 0, -1, {}, "libsd", NULL},   {0, 0, 1, 1, 0, -1, {}, "iopsound", NULL},
 };
 
-s32 siffilemask = 0;      // loaded IOP modules: bit i = module table entry i (set by TkSg_IOPInit)
-s32 hddenableflag = 0;    // HDD enabled (JP region only)
-s8 ffx_debugmode = 0;     // debug mode (USB mouse, dev kit module); only settable in a dev build
+s32 siffilemask = 0;   // loaded IOP modules: bit i = module table entry i (set by TkSg_IOPInit)
+s32 hddenableflag = 0; // HDD enabled (JP region only)
+s8 ffx_debugmode = 0;
 s8 ffx_replaceiopimg = 1; // reboot the IOP with IOPRP234.IMG
 s8 ffx_loadlocalsoundirx = 0;
 s8 ffx_loadirxfrompc = 0;

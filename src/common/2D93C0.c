@@ -1,8 +1,7 @@
 #include "common.h"
+#include "common/2D8E28.h"
 #include "common/2D93C0.h"
-
-extern s8 ffx_debugmode;
-extern const s8 ffx_pcmode; // dev build
+#include "common/2D9430.h"
 
 s32 TkIsDebug(void) { return ffx_pcmode && ffx_debugmode; }
 

@@ -3,7 +3,9 @@
 
 #include "common.h"
 #include "common/2D19F8.h"
+#include "common/2D2258.h"
 #include "common/2D3A08.h"
+#include "common/2D5820.h"
 #include "extern.h"
 
 void TkFlushAlarm(void);

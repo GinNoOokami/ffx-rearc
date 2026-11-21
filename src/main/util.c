@@ -8,7 +8,9 @@
 #include "common.h"
 #include "extern.h"
 #include "devkit.h"
+#include "game/chr.h"
 #include "mem.h"
+#include "common/2D8E28.h"
 
 typedef enum { PC_READ_ALLOC_DEFAULT, PC_READ_ALLOC_DEBUG, PC_READ_ALLOC_FROM_END } PcReadAllocMode;
 
@@ -54,8 +56,6 @@ extern char
     D_00569B18[]; // "\033[31mSG:[%s]ASSERT(%s)\nSG:file=%s:%d\nSG:caller=%s(%x)\nSG:caller2=%s(%x)\nSG:%s\n\033[m\n"
 extern char D_00569B70[]; // "file=%s:%d\ncaller=%s(%x)\ncaller2=%s(%x)\n%s\n"
 extern char D_00569BA0[]; // "SG:[ %s ]ASSERT(%s)"
-
-extern s8 ffx_debugmode;
 
 extern sceGsStoreImage g_ScreenshotStoreImages[2];
 extern sceGsStoreImage g_DepthStoreImage;

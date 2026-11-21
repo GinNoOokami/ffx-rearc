@@ -17,15 +17,18 @@
 #include "common/2D93C0.h"
 #include "common/2D9430.h"
 #include "devkit.h"
+#include "game/atel.h"
+#include "game/battle.h"
+#include "game/game.h"
 #include "lib/hddcopy.h"
 #include "lib/libmscd.h"
 #include "lib/sasa.h"
+#include "lib/sqs.h"
 #include "mem.h"
 #include "extern.h"
 
 #define MENU_RATIO_STEPS 64
 
-extern const s8 ffx_pcmode; // dev build
 extern u8 TkTGSFlag;
 
 static char TkStartMapListPath[] = "/ffx/proj/event/startmap.txt";
@@ -56,7 +59,6 @@ static FFXConfig TkFFXConfig;
 static u8 TkCommonVibrate[0x4000];
 static s32 TkBattleMusicSize;
 
-EventSave* func_00124828(void);
 static void func_00124D70(s32 priority);
 
 s32 TksceGsSyncPath(s32, u16);

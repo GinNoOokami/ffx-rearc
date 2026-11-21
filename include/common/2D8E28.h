@@ -3,6 +3,7 @@
 
 #include "common.h"
 
+extern s8 ffx_debugmode; // debug mode (USB mouse, dev kit module); only settable in a dev build
 extern s8 ffx_hddmode;
 
 s32 TkGetSifStatus(void);

@@ -20,7 +20,10 @@
 #include "common/2D93C0.h"
 #include "common/2D9430.h"
 #include "lib/movie.h"
+#include "lib/hddcopy.h"
+#include "common/2D5820.h"
 #include "lib/sasa.h"
+#include "game/game.h"
 
 #define DBG_LINE_SIZE 40
 #define DBG_LINE_COUNT 128
