@@ -353,7 +353,7 @@ void HostReadQServe(void) {
                     memcpy((char*)entry->buffer + size - rest, buf, rest);
                 }
                 if (entry->compressed != 0) {
-                    if (TkGetFFXCofingAdrs()->unk10 != 0) {
+                    if (TkGetFFXCofingAdrs()->threadMode != 0) {
                         while (D_0030DAB4 != 0) {
                             task_wait(1);
                         }

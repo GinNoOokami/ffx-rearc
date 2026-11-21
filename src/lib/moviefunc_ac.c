@@ -107,13 +107,13 @@ s8 func_001577D8(void) { return D_0030D086; }
 
 void func_001577E8(void) { D_0030D086 = 1; }
 
-void func_001577F8(s32 arg0) {
+void sa_cd_callback_init(s32 mode) {
     TaskGroupInit();
     sceCdInitEeCB(30, D_0058F9F0, sizeof(D_0058F9F0));
     func_0015B810(func_0015B7E8);
 
     if (FFXIsPC() == 1) {
-        if (arg0 == 0) {
+        if (mode == 0) {
             CdEnvInit(0);
         } else {
             CdEnvInit(1);

@@ -16,7 +16,7 @@ s32 func_00116068(void);
 void func_00119028(s32);
 void func_00119038(s32);
 char* func_0011A330(s32);
-char* func_0011A470(void);
+char* func_0011A470(void);       // user name?
 const char* func_0011A480(void); // returns "sugimoto"
 void func_0011A538(s32* out);
 void func_0011A5A0(s32, s32);
@@ -91,14 +91,14 @@ void func_00179058(s32, const char*, const char*, ...);
 s32 func_001BD228(void);
 void func_001BD278(s32); // Switch MsSetSaveConfigEnglish (same call in TkInitSaveWork)?
 typedef struct {
-    /* 0x000 */ u16 unk0;
-    /* 0x002 */ u16 unk2;
-    /* 0x004 */ u16 unk4;
-    /* 0x006 */ u16 unk6;
-    /* 0x008 */ u16 unk8;
-    /* 0x00A */ u16 unkA;
-    /* 0x00C */ u8 unkC;
-    /* 0x00D */ u8 unkD;
+    /* 0x000 */ u16 nowJumpId;
+    /* 0x002 */ u16 lastJumpId;
+    /* 0x004 */ u16 nowJumpMapNo;
+    /* 0x006 */ u16 lastJumpMapNo;
+    /* 0x008 */ u16 nowJumpMapIdNo;
+    /* 0x00A */ u16 lastJumpMapIdNo;
+    /* 0x00C */ u8 nowJumpIndex;
+    /* 0x00D */ u8 lastJumpIndex;
     /* 0x00E */ s16 unkE;
     /* 0x010 */ u32 unk10;
     /* 0x014 */ s32 unk14;

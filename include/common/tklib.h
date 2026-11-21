@@ -5,13 +5,13 @@
 
 typedef struct {
     /* 0x00 */ u8 pad0[0x0A - 0x00];
-    /* 0x0A */ s8 cdSpin;
-    /* 0x0B */ s8 unkB;
-    /* 0x0C */ s8 unkC; // TkyiAssert output on/off, set by TkSetyiAssert?
-    /* 0x0D */ s8 unkD;
-    /* 0x0E */ u8 hddMode;
-    /* 0x0F */ s8 movieSpin;
-    /* 0x10 */ s8 unk10;
+    /* 0x0A */ s8 cdRead;
+    /* 0x0B */ s8 dvdPrintfCut;
+    /* 0x0C */ s8 yiAssertEnabled;
+    /* 0x0D */ s8 musicMute;
+    /* 0x0E */ u8 bootType;
+    /* 0x0F */ s8 movieRead;
+    /* 0x10 */ s8 threadMode;
     /* 0x11 */ u8 unk11[8];
     /* 0x19 */ u8 pad19[0x40 - 0x19];
 } FFXConfig; // size:0x40

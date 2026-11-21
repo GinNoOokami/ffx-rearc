@@ -821,7 +821,7 @@ void ReadQEntryRead(CdRead* archive, ReadQEntry* entry, s32 index) {
         }
 
         if (stored == 0 && entry->compressed != 0) {
-            if (TkGetFFXCofingAdrs()->unk10 != 0) {
+            if (TkGetFFXCofingAdrs()->threadMode != 0) {
                 while (D_0030DAB4 != 0) {
                     task_wait(1);
                 }
@@ -1735,7 +1735,7 @@ void DebugVprintf(const char* fmt, va_list ap) {
                 func_001715A0(text);
             }
         }
-    } else if (TkGetFFXCofingAdrs()->unkB != 0) {
+    } else if (TkGetFFXCofingAdrs()->dvdPrintfCut != 0) {
         if (dbg_filter[0] == '\0') {
             func_001715A0(text);
         } else {

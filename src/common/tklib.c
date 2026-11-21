@@ -26,50 +26,51 @@
 #define MENU_RATIO_STEPS 64
 
 extern const s8 ffx_pcmode; // dev build
-
-extern char D_00308598[]; // "/ffx/proj/event/startmap.txt"
-
-extern u8 D_003085B5; // gTkBootFlag?
-extern void* TkVoicePtr;
-extern void* D_003085BC;
-extern u16 TkMenuRatioList[65];
 extern u8 TkTGSFlag;
-extern s32 D_005809C0;       // gTkUpdateFrame?
-extern s32 D_005809C4;       // gTkSceneChangePending?
-extern s32 D_005809C8;       // gTkSceneChangeDelay?
-extern s32 D_005809CC;       // gTkSceneLoaded?
-extern s32 D_005809D0;       // gTkStartMapEventId?
-extern s32 D_005809D4;       // gTkStartMapEventIndex?
-extern s32 D_005809D8;       // gTkLocalStartMapEventId?
-extern s32 D_005809DC;       // gTkLocalStartMapEventIndex?
-extern s32 D_005809E0;       // gTkEncountCounterEventStart?
-extern s8 D_005809E4;        // gTkDebugMenuStatus?
-extern s8 D_005809E5;        // gTkOutputEncount?
-extern s8 D_005809E6;        // gTkDebugDrawFlag?
-extern u8 D_005809E7;        // gTkHddErrorFlag?
-extern u8 D_005809E8;        // gFFXWakeupLang?
-extern s32 D_005809EC;       // gTkyiAssertPos?
-extern s32 D_005809F0;       // gTkyiAssertCount?
-extern u8 D_00580A00[];      // gTkBattleMusicBuffer?
-extern FFXConfig D_00588A00; // gFFXConfig?
-extern u8 D_00588A40[];      // gTkCommonVibrate?
-extern s32 D_0058CA40;       // gTkBattleMusicSize?
+
+static char TkStartMapListPath[] = "/ffx/proj/event/startmap.txt";
+
+static u8 TkBootFlag = 1;
+void* TkVoicePtr = NULL;
+void* TkEventMapInfo = NULL;
+u16 TkMenuRatioList[65] = {0};
+
+static s32 TkUpdateFrame;
+static s32 TkEventJumpPending;
+static s32 TkFadeOutFrames;
+static s32 TkSceneLoaded;
+static s32 TkStartMapEventId;
+static s32 TkStartMapEventIndex;
+static s32 TkLocalStartMapEventId;
+static s32 TkLocalStartMapEventIndex;
+static s32 TkEncountCounterEventStart;
+static s8 TkDebugMenuStatus;
+static s8 TkOutputEncount;
+static s8 TkDebugDrawFlag;
+static u8 TkHddErrorFlag;
+static u8 FFXWakeupLang;
+static s32 TkyiAssertPos;
+static s32 TkyiAssertCount;
+static u8 TkBattleMusicBuffer[0x8000] __attribute__((aligned(64)));
+static FFXConfig TkFFXConfig;
+static u8 TkCommonVibrate[0x4000];
+static s32 TkBattleMusicSize;
 
 EventSave* func_00124828(void);
-void func_00124D70(s32 priority);
+static void func_00124D70(s32 priority);
 
 s32 TksceGsSyncPath(s32, u16);
 
 // FFXInitWakeupLang?
-void func_00124440(void) { D_005809E8 = FFXGetLang(); }
+static void func_00124440(void) { FFXWakeupLang = FFXGetLang(); }
 
-GameRegion FFXGetWakeupLang(void) { return D_005809E8; }
+GameRegion FFXGetWakeupLang(void) { return FFXWakeupLang; }
 
-void TkSetHddErrorFlag(u8 flag) { D_005809E7 = flag; }
+void TkSetHddErrorFlag(u8 flag) { TkHddErrorFlag = flag; }
 
-u8 TkGetHddErrorFlag(void) { return D_005809E7; }
+u8 TkGetHddErrorFlag(void) { return TkHddErrorFlag; }
 
-u8* TkGetCommonVibrate(void) { return D_00588A40; }
+u8* TkGetCommonVibrate(void) { return TkCommonVibrate; }
 
 void TkSetTGS(u8 flag) { TkTGSFlag = flag; }
 
@@ -80,7 +81,7 @@ void TkGetAsia(void) {
 
 s32 TkGetTGS(void) { return TkTGSFlag; }
 
-FFXConfig* TkGetFFXCofingAdrs(void) { return &D_00588A00; }
+FFXConfig* TkGetFFXCofingAdrs(void) { return &TkFFXConfig; }
 
 void TkMsImportantSet(s32 id) {
     u32 primer;
@@ -95,58 +96,58 @@ void TkMsImportantSet(s32 id) {
 void TkMsImportantClear(s32 id) { func_001DD860(id); }
 
 u8 TkIsBoot(void) {
-    u8 isBoot = D_003085B5;
+    u8 isBoot = TkBootFlag;
 
-    D_003085B5 = 0;
+    TkBootFlag = 0;
     return isBoot;
 }
 
-u8 TkIsBoot2(void) { return D_003085B5; }
+u8 TkIsBoot2(void) { return TkBootFlag; }
 
-void TkPushEvStatus(EventSave* arg0) {
-    arg0->unkC0 = arg0->unk0;
-    arg0->unkC2 = arg0->unk2;
-    arg0->unkC4 = arg0->unk4;
-    arg0->unkC6 = arg0->unk6;
-    arg0->unkC8 = arg0->unk8;
-    arg0->unkCA = arg0->unkA;
-    arg0->unkCC = arg0->unkC;
-    arg0->unkCE = arg0->unkD;
+void TkPushEvStatus(EventSave* eventSave) {
+    eventSave->unkC0 = eventSave->nowJumpId;
+    eventSave->unkC2 = eventSave->lastJumpId;
+    eventSave->unkC4 = eventSave->nowJumpMapNo;
+    eventSave->unkC6 = eventSave->lastJumpMapNo;
+    eventSave->unkC8 = eventSave->nowJumpMapIdNo;
+    eventSave->unkCA = eventSave->lastJumpMapIdNo;
+    eventSave->unkCC = eventSave->nowJumpIndex;
+    eventSave->unkCE = eventSave->lastJumpIndex;
 }
 
-void TkSetEvSaveStatus(EventSave* arg0) { arg0->saveStatus = 1; }
+void TkSetEvSaveStatus(EventSave* eventSave) { eventSave->saveStatus = 1; }
 
-void TkPopEvStatus(EventSave* arg0) {
-    arg0->unk2 = arg0->unkC2;
-    arg0->unkD = arg0->unkCE;
+void TkPopEvStatus(EventSave* eventSave) {
+    eventSave->lastJumpId = eventSave->unkC2;
+    eventSave->lastJumpIndex = eventSave->unkCE;
 }
 
-void TkPopEvMapStatus(EventSave* arg0) {
-    arg0->unk6 = arg0->unkC6;
-    arg0->unkA = arg0->unkCA;
+void TkPopEvMapStatus(EventSave* eventSave) {
+    eventSave->lastJumpMapNo = eventSave->unkC6;
+    eventSave->lastJumpMapIdNo = eventSave->unkCA;
 }
 
-u8* TkGetBattleMusicBuffer(void) { return D_00580A00; }
+u8* TkGetBattleMusicBuffer(void) { return TkBattleMusicBuffer; }
 
-s32 TkGetBattleMusicSize(void) { return D_0058CA40; }
+s32 TkGetBattleMusicSize(void) { return TkBattleMusicSize; }
 
-void TkSetDebugDrawFlag(s8 flag) { D_005809E6 = flag; }
+void TkSetDebugDrawFlag(s8 flag) { TkDebugDrawFlag = flag; }
 
-u8 TkGetDebugDrawFlag(void) { return D_005809E6; }
+u8 TkGetDebugDrawFlag(void) { return TkDebugDrawFlag; }
 
-void TkSetOutputEncount(s8 flag) { D_005809E5 = flag; }
+void TkSetOutputEncount(s8 flag) { TkOutputEncount = flag; }
 
-u8 TkGetOutputEncount(void) { return D_005809E5; }
+u8 TkGetOutputEncount(void) { return TkOutputEncount; }
 
-s32 TkGetEncountCounterEventStart(void) { return D_005809E0; }
+s32 TkGetEncountCounterEventStart(void) { return TkEncountCounterEventStart; }
 
 u8 TkGetEventNewGame(void) { return func_00124828()->newGame; }
 
 void TkSetEventNewGame(s32 flag) { func_00124828()->newGame = flag; }
 
-void TkSetDebugMenuStatus(s32 flag) { D_005809E4 = flag != 0; }
+void TkSetDebugMenuStatus(s32 flag) { TkDebugMenuStatus = flag != 0; }
 
-u8 TkGetDebugMenuStatus(void) { return D_005809E4; }
+u8 TkGetDebugMenuStatus(void) { return TkDebugMenuStatus; }
 
 void* TkMalloc(s32 size) {
     size = ROUND_UP(size, CD_SECTOR_SIZE);
@@ -165,8 +166,8 @@ void TkMemUnlock(void) {
     Mem_CheckHeap(1, "tklib.c", 0x17F);
 }
 
-void TkFree(void* arg0) {
-    Mem_Free(arg0, 4);
+void TkFree(void* ptr) {
+    Mem_Free(ptr, 4);
     Mem_CheckHeap(0, "tklib.c", 0x18E);
     Mem_CheckHeap(1, "tklib.c", 0x18F);
 }
@@ -182,30 +183,31 @@ void TkSetMapGroupDrawStatus(s32 group, s32 draw) {
     func_001736D0(mask);
 }
 
+// TkMsGetSaveEventAddress?
 EventSave* func_00124828(void) { return func_001BE200(); }
 
-void func_00124848(s32 arg0) { D_005809C8 = arg0; }
+void TkSetFadeOut(s32 frames) { TkFadeOutFrames = frames; }
 
 void TkSetStartMapIndex(s32 eventId, s32 eventIndex) {
-    D_005809D0 = eventId;
-    D_005809D4 = eventIndex;
+    TkStartMapEventId = eventId;
+    TkStartMapEventIndex = eventIndex;
 }
 
 void TkSetLocalStartMapIndex(s32 eventId, s32 eventIndex) {
-    D_005809D8 = eventId;
-    D_005809DC = eventIndex;
+    TkLocalStartMapEventId = eventId;
+    TkLocalStartMapEventIndex = eventIndex;
 }
 
-s32 TkGetStartMapEventId(void) { return D_005809D0; }
+s32 TkGetStartMapEventId(void) { return TkStartMapEventId; }
 
-s32 TkGetStartMapEventIndex(void) { return D_005809D4; }
+s32 TkGetStartMapEventIndex(void) { return TkStartMapEventIndex; }
 
-s32 TkGetLocalStartMapEventId(void) { return D_005809D8; }
+s32 TkGetLocalStartMapEventId(void) { return TkLocalStartMapEventId; }
 
-s32 TkGetLocalStartMapEventIndex(void) { return D_005809DC; }
+s32 TkGetLocalStartMapEventIndex(void) { return TkLocalStartMapEventIndex; }
 
 // TkParseLocalStartMapList?
-void func_001248C8(char* text) {
+static void func_001248C8(char* text) {
     char name[0x200];
     char token[0x1000];
     char* p;
@@ -277,12 +279,12 @@ void func_001248C8(char* text) {
 }
 
 // TkLoadLocalStartMapList?
-void func_00124A98(void) {
+static void func_00124A98(void) {
     s32 fd;
     s32 size;
     char* text;
 
-    fd = func_2058368(D_00308598);
+    fd = func_2058368(TkStartMapListPath);
     if (fd < 0) {
         return;
     }
@@ -298,111 +300,113 @@ void func_00124A98(void) {
     TkFree(text);
 }
 
-s32 TkIsUpdateFrame(void) { return D_005809C0; }
+s32 TkIsUpdateFrame(void) { return TkUpdateFrame; }
 
-void func_00124B60(s32 arg0, s32 arg1) {
-    EventSave* unk = func_00124828();
+void TkSetEventJumpMapNo(s32 mapNo, s32 mapIdNo) {
+    EventSave* eventSave = func_00124828();
 
-    unk->unk6 = unk->unk4;
-    unk->unkA = unk->unk8;
+    eventSave->lastJumpMapNo = eventSave->nowJumpMapNo;
+    eventSave->lastJumpMapIdNo = eventSave->nowJumpMapIdNo;
 
-    if (unk->saveStatus) {
-        TkPopEvMapStatus(unk);
+    if (eventSave->saveStatus) {
+        TkPopEvMapStatus(eventSave);
     }
 
-    unk->unk8 = arg1;
-    unk->unk4 = arg0;
-    unk->saveStatus = 0;
+    eventSave->nowJumpMapIdNo = mapIdNo;
+    eventSave->nowJumpMapNo = mapNo;
+    eventSave->saveStatus = 0;
 }
 
-u16 func_00124BC8(void) { return func_00124828()->unk2; }
+u16 TkGetLastEventJumpId(void) { return func_00124828()->lastJumpId; }
 
-u16 func_00124BE8(void) { return func_00124828()->unk6; }
+u16 TkGetLastEventJumpMapNo(void) { return func_00124828()->lastJumpMapNo; }
 
-u16 func_00124C08(void) { return func_00124828()->unkA; }
+u16 TkGetLastEventJumpMapIdNo(void) { return func_00124828()->lastJumpMapIdNo; }
 
-u8 func_00124C28(void) { return func_00124828()->unkD; }
+u8 TkGetLastEventJumpIndex(void) { return func_00124828()->lastJumpIndex; }
 
-u16 func_00124C48(void) { return func_00124828()->unk0; }
+u16 TkGetNowEventJumpId(void) { return func_00124828()->nowJumpId; }
 
-u16 func_00124C68(void) { return func_00124828()->unk4; }
+u16 TkGetNowEventJumpMapNo(void) { return func_00124828()->nowJumpMapNo; }
 
-u16 func_00124C88(void) { return func_00124828()->unk8; }
+u16 TkGetNowEventJumpMapIdNo(void) { return func_00124828()->nowJumpMapIdNo; }
 
-u8 func_00124CA8(void) { return func_00124828()->unkC; }
+u8 TkGetNowEventJumpIndex(void) { return func_00124828()->nowJumpIndex; }
 
-void func_00124CC8(s32 arg0, s32 arg1) {
-    EventSave* unk = func_00124828();
-    s32 orig = arg0;
+void TkSetEventJump(s32 id, s32 index) {
+    EventSave* eventSave = func_00124828();
+    s32 prevId = id;
 
-    if (arg0 < 0) {
-        arg1 = unk->unkB8;
-        arg0 = unk->unkBA;
-        unk->unkB8 = 0;
+    if (id < 0) {
+        index = eventSave->unkB8;
+        id = eventSave->unkBA;
+        eventSave->unkB8 = 0;
     }
 
-    unk->unkD = unk->unkC;
-    unk->unk2 = unk->unk0;
-    unk->unk0 = arg0;
-    unk->unkC = arg1;
+    eventSave->lastJumpIndex = eventSave->nowJumpIndex;
+    eventSave->lastJumpId = eventSave->nowJumpId;
+    eventSave->nowJumpId = id;
+    eventSave->nowJumpIndex = index;
 
-    if (orig < 0) {
-        TkPopEvStatus(unk);
+    if (prevId < 0) {
+        TkPopEvStatus(eventSave);
     }
 
-    D_005809C4 = 1;
+    TkEventJumpPending = 1;
 }
 
-void func_00124D40(void) {
-    D_005809C8 = 0;
-    func_00124CC8(-1, 0);
-    D_005809CC = 0;
+// TkResetEventJump?
+static void func_00124D40(void) {
+    TkFadeOutFrames = 0;
+    TkSetEventJump(-1, 0);
+    TkSceneLoaded = 0;
 }
 
-void func_00124D70(s32 priority) { ChangeThreadPriority(GetThreadId(), priority); }
+// TkChangeThreadPrior?
+static void func_00124D70(s32 priority) { ChangeThreadPriority(GetThreadId(), priority); }
 
 void TkRemoveScene(void) {
-    if (D_005809CC) {
+    if (TkSceneLoaded) {
         func_0020A738();
         func_0014EF00();
-        D_005809CC = 0;
+        TkSceneLoaded = 0;
     }
 }
 
 s32 TkAlignment(s32 value, u32 align) { return (value + align - 1) / align * align; }
 
-void TkInitScene(s32 arg0) {
+void TkInitScene(s32 eventId) {
     func_001A55F0();
     func_0020AD98();
     func_0020A738();
     TkRemoveScene();
-    func_0014E828(arg0);
+    func_0014E828(eventId);
 
-    D_005809C4 = 0;
-    D_005809CC = 1;
-    D_005809C8 = 0;
-    D_005809E0 = func_001BE3B8();
+    TkEventJumpPending = 0;
+    TkSceneLoaded = 1;
+    TkFadeOutFrames = 0;
+    TkEncountCounterEventStart = func_001BE3B8();
 }
 
 void TkMove(void) {
     func_0014E6D8();
-    D_005809C0 = 1;
+    TkUpdateFrame = 1;
 }
 
 s32 TkCheckSum(void) { return 0; }
 
 // Event tick - loads a queued scene once its delay runs out, then runs the event scripts and the sound update
 void TkCtrl(void) {
-    if (D_005809C4) {
-        if (D_005809C8 <= 0) {
-            TkInitScene(func_00124828()->unk0);
+    if (TkEventJumpPending) {
+        if (TkFadeOutFrames <= 0) {
+            TkInitScene(func_00124828()->nowJumpId);
         } else {
-            D_005809C8 -= 1;
+            TkFadeOutFrames--;
         }
     }
 
     func_0014E618();
-    D_005809C0 = 0;
+    TkUpdateFrame = 0;
 
     TkMove();
     func_0013ABB0(1);
@@ -412,7 +416,7 @@ void TkCtrl(void) {
 void TkVU1SyncPath(void) { TksceGsSyncPath(0, 0); }
 
 // TkSendVif1Packet?
-void func_00124F18(void* tag) {
+static void func_00124F18(void* tag) {
     sceDmaChan* chVif1;
 
     TkVU1SyncPath();
@@ -425,7 +429,7 @@ void func_00124F18(void* tag) {
 }
 
 // TkDrawDebugPacket?
-void func_00124F68(void) {
+static void func_00124F68(void) {
     void* packet;
 
     func_0014E7D8();
@@ -456,12 +460,13 @@ void TkReset(void) {
     TkClearAlarm();
     TkResetControlerWork();
     func_00124D40();
-    D_005809C0 = 1;
+    TkUpdateFrame = 1;
 }
 
-void func_00125060(void) { TkResetControlerWork(); }
+// TkDisableDebugFont?
+static void func_00125060(void) { TkResetControlerWork(); }
 
-void func_00125068(void) {
+static void func_00125068(void) {
     func_00125060();
     TkReset();
 }
@@ -576,27 +581,28 @@ s32 TkCdSize(s32 group, s32 fid) {
     return archive->file_size_get(fid);
 }
 
-void func_001254B8(void) { D_003085BC = TkCdReadWithMalloc(24, 4); }
+// TkLoadEventMapInfo?
+static void func_001254B8(void) { TkEventMapInfo = TkCdReadWithMalloc(24, 4); }
 
-void func_001254E0(void) {}
+static void func_001254E0(void) {}
 
-void TkSetyiAssert(s32 arg0) { TkGetFFXCofingAdrs()->unkC = arg0; }
+void TkSetyiAssert(s32 enabled) { TkGetFFXCofingAdrs()->yiAssertEnabled = enabled; }
 
-void TkFlushyiAssertPos(void) { D_005809EC = 0; }
+void TkFlushyiAssertPos(void) { TkyiAssertPos = 0; }
 
 void TkIncyiAssert(void) {
-    D_005809F0++;
-    if (D_005809EC < 0x14C) {
-        D_005809EC += 0x14;
+    TkyiAssertCount++;
+    if (TkyiAssertPos < 0x14C) {
+        TkyiAssertPos += 0x14;
     } else {
-        D_005809EC = 0;
+        TkyiAssertPos = 0;
     }
 }
 
 void TkyiAssert(const char* str) {}
 
 // TkLoadVoice?
-void func_00125560(void) {
+static void func_00125560(void) {
     if (TkVoicePtr != NULL) {
         TkFree(TkVoicePtr);
     }
@@ -604,18 +610,18 @@ void func_00125560(void) {
 }
 
 // TkInitWork?
-void func_001255A8(void) {
+static void func_001255A8(void) {
     EventSave* eventSave;
 
     TkFlushyiAssertPos();
-    D_005809F0 = 0;
+    TkyiAssertCount = 0;
 
     TkInitAlarm();
     TkInitControlerWork();
     TkInitSyncV();
 
-    D_005809E4 = 1;
-    D_005809E5 = 0;
+    TkDebugMenuStatus = 1;
+    TkOutputEncount = 0;
     TkVoicePtr = NULL;
 
     TkSetHddErrorFlag(0);
@@ -627,7 +633,8 @@ void func_001255A8(void) {
     eventSave->unk10 &= ~0x04000000;
 }
 
-void func_00125638(void) {
+// TkInitStartMap?
+static void func_00125638(void) {
     if (TkGetTGS()) {
         const char* paths[] = {
             "\\FFXDEMO\\FFXDEMO.BIN;1", // base image
@@ -644,14 +651,13 @@ void func_00125638(void) {
     }
 
     CdStandbySet(0);
-    func_001577F8(0);
+    sa_cd_callback_init(0);
     TkSetStartMapIndex(0x17, 0);
     TkSetLocalStartMapIndex(0x17, 0);
-    D_003085BC = NULL;
+    TkEventMapInfo = NULL;
 }
 
-// TkLoadShout?
-void func_001256F0(void) {
+static void TkInitReadSoundShoutFile(void) {
     s32 size;
     void* buf;
 
@@ -671,19 +677,17 @@ void func_001256F0(void) {
     TkyiAssert("SHOUT 4");
 }
 
-// TkLoadBattleMusic?
-void func_00125788(void) {
+static void TkInitReadSoundBattleMusicFile(void) {
     s32 size;
 
     TkyiAssert("BATTLE MUSIC 1");
     size = TkCdSize(38, 16);
     TkyiAssert("BATTLE MUSIC 2");
     TkCdRead(38, 16, TkGetBattleMusicBuffer());
-    D_0058CA40 = size;
+    TkBattleMusicSize = size;
 }
 
-// TkLoadSeBlock?
-void func_001257F0(void) {
+static void TkInitSoundSave(void) {
     void* buf;
 
     TkyiAssert("SND SAVE INIT");
@@ -702,7 +706,7 @@ void func_001257F0(void) {
 }
 
 // TkStandbySeBlockWave?
-void func_00125878(void) {
+static void func_00125878(void) {
     s32 i;
 
     TkyiAssert("SND SAVE STB");
@@ -713,8 +717,8 @@ void func_00125878(void) {
     TkyiAssert("SND SAVE STB DONE");
 }
 
-// TkInitWaveInfo?
-void func_001258D0(s32 readDisk) {
+// TkInitSoundSetWaveInfo?
+static void func_001258D0(s32 readDisk) {
     CdRead* archive;
     s32 lsn;
     s32 size;
@@ -747,8 +751,8 @@ void func_001258D0(s32 readDisk) {
     }
 }
 
-// TkInitMusicInfo?
-void func_001259B8(s32 readDisk) {
+// TkInitSoundSetMusicInfo?
+static void func_001259B8(s32 readDisk) {
     CdRead* archive;
     s32 lsn;
     s32 size;
@@ -781,7 +785,7 @@ void func_001259B8(s32 readDisk) {
 }
 
 // TkInitSound?
-void func_00125A90(void) {
+static void func_00125A90(void) {
     TkyiAssert("SND INIT");
     func_002D7CF8();
 
@@ -792,7 +796,7 @@ void func_00125A90(void) {
     func_002D7C98(NULL);
 
     TkyiAssert("SOUND SAVE");
-    func_001257F0();
+    TkInitSoundSave();
 
     TkyiAssert("SOUND SAVE 2");
     func_00125878();
@@ -801,10 +805,10 @@ void func_00125A90(void) {
     func_001259B8(1);
 
     TkyiAssert("SHOUT");
-    func_001256F0();
+    TkInitReadSoundShoutFile();
 
     TkyiAssert("BATTLE");
-    func_00125788();
+    TkInitReadSoundBattleMusicFile();
 }
 
 void TkRefreshHDDMode(void) {
@@ -822,26 +826,26 @@ void TkRefreshHDDMode(void) {
     func_00251F28(path);
 }
 
-void func_00125BA8(void) { func_001258D0(0); }
+static void func_00125BA8(void) { func_001258D0(0); }
 
-void func_00125BB0(void) { func_00125BA8(); }
+static void func_00125BB0(void) { func_00125BA8(); }
 
 void TkInitSaveWork(void) {
     EventSave* eventSave;
     s32 i;
 
     eventSave = func_00124828();
-    eventSave->unk0 = 0;
-    eventSave->unkC = 0;
-    eventSave->unk4 = 0xFFFF;
-    eventSave->unk6 = 0xFFFF;
+    eventSave->nowJumpId = 0;
+    eventSave->nowJumpIndex = 0;
+    eventSave->nowJumpMapNo = 0xFFFF;
+    eventSave->lastJumpMapNo = 0xFFFF;
 
     eventSave->unk10 &= 0x07FFFFFF;
     eventSave->unk10 |= 0x02000000;
     eventSave->unk10 &= ~0x04000000;
 
-    eventSave->unk2 = 0;
-    eventSave->unkD = 0;
+    eventSave->lastJumpId = 0;
+    eventSave->lastJumpIndex = 0;
     eventSave->unkE = 0;
     eventSave->unk14 = 0;
     eventSave->unk18 = 0;
@@ -890,7 +894,7 @@ void TkInitSaveWork(void) {
     func_00145BF0();
     func_0014AC58();
 
-    if (func_00138220() != 0) {
+    if (func_00138220()) {
         func_001BD278(1);
     }
 }
@@ -900,7 +904,7 @@ u16 TkMenuGetRatio(s32 progress) { return TkMenuRatioList[progress / MENU_RATIO_
 u16 TkMenuGetRatio2(s32 progress) { return TkMenuRatioList[(0x1000 - progress) / MENU_RATIO_STEPS]; }
 
 // TkInitMenuRatio?
-void func_00125DC8(void) {
+static void func_00125DC8(void) {
     u16* p;
     s32 value;
     s32 i;
@@ -916,23 +920,23 @@ void func_00125DC8(void) {
         // 90% per step down: exponential from 0x1000, truncation makes the tail 7, 6, ... 1, 0 at [0]
         value = (value * 9) / 10;
     }
-    // bug: one step too far, zeroes the halfword before TkMenuRatioList (in D_003085BC), not [0]
+    // bug: one step too far, zeroes the halfword before TkMenuRatioList (in TkEventMapInfo), not [0]
     *--p = 0;
 }
 
 // TkLoadCommonVibrate?
-void func_00125E20(void) { TkCdRead(24, 8, D_00588A40); }
+static void func_00125E20(void) { TkCdRead(24, 8, TkCommonVibrate); }
 
 // TkLoadVibrate?
-void func_00125E38(void) { func_00125E20(); }
+static void func_00125E38(void) { func_00125E20(); }
 
 static inline void TkInitFFXConfig(void) {
     FFXConfig* config = TkGetFFXCofingAdrs();
     s32 i;
 
-    config->hddMode = ffx_hddmode;
-    config->movieSpin = 1;
-    config->unk10 = 1;
+    config->bootType = ffx_hddmode;
+    config->movieRead = 1;
+    config->threadMode = 1;
 
     for (i = 0; i < 8; i++) {
         config->unk11[i] = 0;
@@ -947,15 +951,15 @@ static inline void TkInitFFXConfig(void) {
 static inline void TkApplyFFXConfig(void) {
     FFXConfig* config = TkGetFFXCofingAdrs();
 
-    func_002D5CC0(config->unkD);
-    ffx_hddmode = config->hddMode;
+    func_002D5CC0(config->musicMute);
+    ffx_hddmode = config->bootType;
 }
 
 static inline void TkSetCdSpin(CdRead* archive) {
     FFXConfig* config = TkGetFFXCofingAdrs();
 
-    archive->read_spin_set(config->cdSpin);
-    archive->movie_spin_set(config->movieSpin);
+    archive->read_spin_set(config->cdRead);
+    archive->movie_spin_set(config->movieRead);
 }
 
 void TkInit(void) {

@@ -43,6 +43,8 @@ struct SemaParam {
     unsigned int option;
 };
 
+extern void* _gp;
+
 void FlushCache(int);                            /* 0x002F8320 */
 int CreateThread(struct ThreadParam*);           /* 0x002F7EA0 */
 int DeleteThread(int);                           /* 0x002F7EB0 */

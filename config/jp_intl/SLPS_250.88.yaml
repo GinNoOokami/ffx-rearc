@@ -91,6 +91,8 @@ segments:
     - [0x1D9430, c, common/2D9430]
     - [0x1D9538, asm, 2D9538]
     - [0x200180, data, data]
+    - [0x208598, .data, common/tklib]
+    - [0x208648, data, 308648]
     - [0x20D068, .data, lib/moviefunc_ac]
     - [0x20D070, data, 30D070]
     - [0x226CD0, .data, lib/decode]
@@ -137,6 +139,8 @@ segments:
   subsegments:
     - { type: sbss, vram: 0x0057C700, name: sbss }
     - { type: bss,  vram: 0x0057C780, name: bss }
+    - { type: .bss, vram: 0x005809C0, name: common/tklib }
+    - { type: bss,  vram: 0x0058CA48, name: 58CA48 } # starts with the gap up to 0x58CA80 (64-aligned); subalign 8 can't express that
     - { type: bss,  vram: 0x006A2C90, name: 6A2C90 }
     - { type: bss,  vram: 0x006A3010, name: 6A3010 }
     - { type: .bss, vram: 0x0078B700, name: common/2D8658 }

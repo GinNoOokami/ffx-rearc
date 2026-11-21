@@ -11,7 +11,6 @@
 extern char D_00575B88[]; // "pfs:"
 extern char D_00575B90[]; // "hdd:"
 
-extern /*?*/ s32 D_005841F0;
 extern u8 gTkSyncVCallbackStacks[TK_SYNCV_CALLBACK_COUNT][0x1000];
 extern struct ThreadParam gTkSyncVCallbackParams[TK_SYNCV_CALLBACK_COUNT];
 
@@ -72,7 +71,7 @@ static void TkInitPowerOffThread(void) {
     semaId = CreateSema(&sema);
 
     thread.stackSize = sizeof(gTkPowerOffThreadStack);
-    thread.gpReg = &D_005841F0;
+    thread.gpReg = &_gp;
     thread.entry = PowerOffThread;
     thread.stack = gTkPowerOffThreadStack;
     thread.initPriority = 1;
@@ -212,7 +211,7 @@ static void TkInitBGThread(void) {
         thread->option = i;
         thread->entry = TkExecBGThread;
         thread->stackSize = sizeof(gTkBGThreadStacks[i]);
-        thread->gpReg = &D_005841F0;
+        thread->gpReg = &_gp;
         thread->initPriority = 0x21;
         gTkBGThreadIds[i] = CreateThread(thread);
 
@@ -254,7 +253,7 @@ void TkInitAllSyncVCallback(void) {
         thread->option = j;
         thread->entry = TkSyncVCallback;
         thread->stackSize = sizeof(gTkSyncVCallbackStacks[j]);
-        thread->gpReg = &D_005841F0;
+        thread->gpReg = &_gp;
         thread->initPriority = 31;
 
         gTkSyncVCallbackIds[j] = CreateThread(thread);
