@@ -1918,21 +1918,21 @@ s32 check_ex_file_size(s32 arg0, s32 arg1) {
     return 0;
 }
 
-void file_offset_get(const char** arg0) {
+void file_offset_get(const char** paths) {
     sceCdlFILE fp;
-    if (arg0 != NULL) {
-        while (sceCdSearchFile(&fp, arg0[0]) == 0) {
+    if (paths != NULL) {
+        while (sceCdSearchFile(&fp, paths[0]) == 0) {
             TkSyncV(1);
         }
         lsn_base = fp.lsn;
 
-        while (sceCdSearchFile(&fp, arg0[1]) == 0) {
+        while (sceCdSearchFile(&fp, paths[1]) == 0) {
             TkSyncV(1);
         }
         demo_desc.file_tbl_lsn = fp.lsn;
         demo_desc.file_tbl_size = fp.size;
 
-        while (sceCdSearchFile(&fp, arg0[2]) == 0) {
+        while (sceCdSearchFile(&fp, paths[2]) == 0) {
             TkSyncV(1);
         }
         demo_desc.group_tbl_lsn = fp.lsn;

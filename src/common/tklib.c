@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <sdk/eekernel.h>
 #include <sdk/libgraph.h>
 #include <sdk/libdma.h>
@@ -13,6 +14,7 @@
 #include "devkit.h"
 #include "lib/hddcopy.h"
 #include "lib/libmscd.h"
+#include "lib/sasa.h"
 #include "mem.h"
 #include "extern.h"
 
@@ -532,15 +534,28 @@ void func_001255A8(void) {
     eventSave->unk10 &= ~0x04000000;
 }
 
-INCLUDE_RODATA("asm/jp_intl/nonmatchings/common/tklib", D_00569CD0);
+void func_00125638(void) {
+    if (TkGetTGS()) {
+        const char* paths[] = {
+            "\\FFXDEMO\\FFXDEMO.BIN;1", // base image
+            "\\FFXDEMO\\CDROM.MDG;1",   // file table
+            "\\FFXDEMO\\CDROM.FID;1"    // group table
+        };
 
-INCLUDE_RODATA("asm/jp_intl/nonmatchings/common/tklib", D_00569CE8);
+        if (ffx_pcmode == 0) {
+            printf("DISCINFO 0:%s\n", paths[0]);
+            printf("DISCINFO 1:%s\n", paths[1]);
+            printf("DISCINFO 2:%s\n", paths[2]);
+            file_offset_get(paths);
+        }
+    }
 
-INCLUDE_RODATA("asm/jp_intl/nonmatchings/common/tklib", D_00569D00);
-
-INCLUDE_RODATA("asm/jp_intl/nonmatchings/common/tklib", D_00569D18);
-
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125638);
+    CdStandbySet(0);
+    func_001577F8(0);
+    TkSetStartMapIndex(0x17, 0);
+    TkSetLocalStartMapIndex(0x17, 0);
+    D_003085BC = NULL;
+}
 
 // TkLoadShout?
 void func_001256F0(void) {

@@ -17,6 +17,7 @@ typedef struct TaskSlot TaskSlot;
 // ("fd >= 0", "read_debug.c", 0x14D; "PcFileTblSet  DVD MODE ONLY", "libmscd.c", 0x20C)
 void movie_err(const char* expr, const char* file, s32 line);
 void movie_stop_prog(void);
+void func_001577F8(s32);
 
 // 0x05A540-0x05B320: not split yet, between moviefunc_ac.c and movie_cd.c
 
@@ -47,6 +48,8 @@ void func_00160958(void);
 
 s32 read_err_disp_main(void);
 void FileReadMain(void);
+void CdStandbySet(s32);
+void file_offset_get(const char** paths);
 
 // sa_task.c
 
