@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 #include <sdk/eekernel.h>
 #include <sdk/libgraph.h>
 #include <sdk/libdma.h>
@@ -199,7 +201,77 @@ s32 TkGetLocalStartMapEventId(void) { return D_005809D8; }
 
 s32 TkGetLocalStartMapEventIndex(void) { return D_005809DC; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_001248C8);
+// TkLoadLocalStartMapList?
+void func_001248C8(char* text) {
+    char name[0x200];
+    char token[0x1000];
+    char* p;
+    s32 field;
+    s32 eventId;
+    s32 eventIndex;
+    s32 enabled;
+    u8 c;
+
+    name[0] = '\0';
+    p = token;
+    field = 0;
+    eventId = -1;
+    eventIndex = 0;
+    enabled = 1;
+
+    if (func_0011A470() == 0) {
+        return;
+    }
+
+    while (1) {
+        c = *text++;
+
+        // 0x1A: DOS end-of-file (Ctrl-Z)
+        if (c == '\t' || c == ' ' || c == '\r' || c == '\n' || c == 0x1A || c == '\0') {
+            if (p != token) {
+                *p = '\0';
+                switch (field) {
+                case 0:
+                    strcpy(name, token);
+                    break;
+                case 1:
+                    eventId = atoi(token);
+                    break;
+                case 2:
+                    eventIndex = atoi(token);
+                    break;
+                }
+                field++;
+            }
+            p = token;
+            token[0] = '\0';
+
+            if (c == '\r' || c == '\n' || c == 0x1A || c == '\0') {
+                if (enabled && strcmp(name, func_0011A470()) == 0 && eventId >= 0) {
+                    TkSetLocalStartMapIndex(eventId, eventIndex);
+                }
+                enabled = 1;
+                eventIndex = 0;
+                eventId = -1;
+                field = 0;
+                p = token;
+                if (c == 0x1A) {
+                    break;
+                }
+                if (c == '\0') {
+                    break;
+                }
+            }
+        } else {
+            if (c == '#') { // the rest of the line is a comment
+                enabled = 0;
+            }
+            if (enabled) {
+                *p++ = c;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124A98);
 
