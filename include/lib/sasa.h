@@ -50,6 +50,7 @@ s32 read_err_disp_main(void);
 void FileReadMain(void);
 void CdStandbySet(s32);
 void file_offset_get(const char** paths);
+void printf_cut(void);
 
 // sa_task.c
 

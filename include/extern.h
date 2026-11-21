@@ -27,6 +27,7 @@ void func_0013ABB0(/*?*/ s32);
 s32 func_0013AD80(s32, s32);
 s32 func_0013CEB8(s32, s32); // pops an int argument from the argument stack (arg 2); arg 1 only goes to the error call
 /*?*/ void func_00145888();  // Switch AtelRemoveTotal (same call in TkRemove)?
+void func_00145930(void);    // Switch AtelInitTotal (same call in TkInit)?
 void func_00145BF0(void);    // Switch AtelInitSaveWork (same call in TkInitSaveWork)?
 void func_0014AC58(void);    // Switch TkRefreshSoundMode (same call in TkInitSaveWork)?
 void func_0014D790(const char*);
@@ -158,12 +159,14 @@ void func_001DD860(/*?*/ s32);
 
 // 0x1EF7D8- UI layer
 /*?*/ void func_00202228(/*?*/ u32);
+void func_00209738(void); // Switch TOInit (same call in TkInit)?
 /*?*/ void func_0020A738();
 // Switch TORemove (same call in TkRemove; empty here)?
 void func_0020A798(void);
 /*?*/ void func_0020AD98();
 /*?*/ void func_0020D2A0();
 s32 func_0020D378(void);
+void func_00241F70(void); // Switch TkMenuLoadIcon (same call in TkInit)?
 
 // 0x251098-0x253F44: sound library (EE side, IOP RPC)
 s32 func_002517E8(s32);                            // SqsReportStandbyStatus?
@@ -176,6 +179,7 @@ void func_00252688(s32, s32);                      // SqsSeBlockWaveStandby?
 
 void func_00254500(MovieCtx*);
 /*?*/ void func_00254650(void*, s32, /*?*/ s32, MovieCtx*);
+void func_00265A90(void); // Switch eiAbmLoad (same call in TkInit)?
 
 // 0x292DD8-0x2D19F8: (op) effect operations and op_md model drawing
 /*?*/ void func_002B2DF8(s32);

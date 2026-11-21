@@ -16,7 +16,7 @@ s8 TkGetLang(void) { return ffx_langmode; }
 
 void FFXSetLang(GameRegion region) { TkSetLang(region); }
 
-GameRegion FFXGetLang(void) { return TkGetLang(); }
+s32 FFXGetLang(void) { return TkGetLang(); }
 
 void FFXSetVideoMode(u32 mode) {
     s32 isValid = mode < 2;

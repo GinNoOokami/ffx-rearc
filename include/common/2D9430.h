@@ -15,7 +15,7 @@ typedef enum {
     GAME_REGION_UK,
 } GameRegion;
 
-GameRegion FFXGetLang(void);
+s32 FFXGetLang(void);
 s32 FFXGetVideoMode(void);
 s32 FFXGetAsiaMode(void);
 

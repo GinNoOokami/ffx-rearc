@@ -11,7 +11,10 @@
 #include "common/2D2258.h"
 #include "common/2D3A08.h"
 #include "common/2D5820.h"
+#include "common/2D8570.h"
+#include "common/2D8658.h"
 #include "common/2D8E28.h"
+#include "common/2D93C0.h"
 #include "common/2D9430.h"
 #include "devkit.h"
 #include "lib/hddcopy.h"
@@ -201,7 +204,7 @@ s32 TkGetLocalStartMapEventId(void) { return D_005809D8; }
 
 s32 TkGetLocalStartMapEventIndex(void) { return D_005809DC; }
 
-// TkLoadLocalStartMapList?
+// TkParseLocalStartMapList?
 void func_001248C8(char* text) {
     char name[0x200];
     char token[0x1000];
@@ -273,6 +276,7 @@ void func_001248C8(char* text) {
     }
 }
 
+// TkLoadLocalStartMapList?
 void func_00124A98(void) {
     s32 fd;
     s32 size;
@@ -922,4 +926,120 @@ void func_00125E20(void) { TkCdRead(24, 8, D_00588A40); }
 // TkLoadVibrate?
 void func_00125E38(void) { func_00125E20(); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125E40);
+static inline void TkInitFFXConfig(void) {
+    FFXConfig* config = TkGetFFXCofingAdrs();
+    s32 i;
+
+    config->hddMode = ffx_hddmode;
+    config->movieSpin = 1;
+    config->unk10 = 1;
+
+    for (i = 0; i < 8; i++) {
+        config->unk11[i] = 0;
+    }
+
+    config->unk11[0] |= 2;
+    config->unk11[2] |= 0x20;
+    config->unk11[6] |= 2;
+    config->unk11[3] |= 0xA;
+}
+
+static inline void TkApplyFFXConfig(void) {
+    FFXConfig* config = TkGetFFXCofingAdrs();
+
+    func_002D5CC0(config->unkD);
+    ffx_hddmode = config->hddMode;
+}
+
+static inline void TkSetCdSpin(CdRead* archive) {
+    FFXConfig* config = TkGetFFXCofingAdrs();
+
+    archive->read_spin_set(config->cdSpin);
+    archive->movie_spin_set(config->movieSpin);
+}
+
+void TkInit(void) {
+    func_00124D70(32);
+    func_001255A8();
+
+    if (TkIsDebug()) {
+        func_20644E8();
+        func_002D8608();
+    }
+
+    TkInitAllSyncVCallback();
+    TkReset();
+
+    TkOpenControler(0, 0);
+    TkOpenControler(1, 0);
+
+    TkInitMc();
+    TkSyncV(2);
+
+    memset(TkGetFFXCofingAdrs(), 0, sizeof(FFXConfig));
+    TkInitFFXConfig();
+    TkApplyFFXConfig();
+
+    func_00125638();
+    read_thread_init(); // no prototype: a void one changes this function's codegen
+
+    if (ffx_pcmode == 0) {
+        printf_cut();
+    }
+
+    TkSetCdSpin(GetCD());
+
+    TkyiAssert("MAP INFO");
+    func_001254B8();
+
+    TkyiAssert("TO INIT");
+    func_00209738();
+    func_001254E0();
+
+    TkyiAssert("ATEL INIT");
+    func_00145930();
+
+    TkyiAssert("EVJMP");
+    func_00125DC8();
+
+    switch (FFXGetLang()) {
+    case GAME_REGION_US:
+    case GAME_REGION_DE:
+    case GAME_REGION_FR:
+    case GAME_REGION_IT:
+    case GAME_REGION_ES:
+    case GAME_REGION_UK:
+        func_002D6048("/ffx/proj/sound/us");
+        break;
+    }
+
+    switch (FFXGetVideoMode()) {
+    case 0:
+        func_002D6068(0);
+        break;
+    case 1:
+        func_002D6068(1);
+        break;
+    }
+
+    TkyiAssert("INIT SOUND");
+    func_00125A90();
+
+    TkyiAssert("INIT VOICE");
+    func_00125560();
+
+    TkyiAssert("HDD");
+    TkRefreshHDDMode();
+
+    TkyiAssert("VIBRATE");
+    func_00125E38();
+
+    TkyiAssert("ABMAP");
+    func_00265A90();
+
+    TkyiAssert("MENU ICON");
+    func_00241F70();
+    func_00124440();
+
+    TkyiAssert("TK INIT DONE");
+}
