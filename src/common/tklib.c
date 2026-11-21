@@ -31,8 +31,6 @@ extern void* TkVoicePtr;
 extern void* D_003085BC;
 extern u16 TkMenuRatioList[65];
 extern u8 TkTGSFlag;
-extern char D_00569C80[];
-extern char D_00569F20[];    // ""
 extern s32 D_005809C0;       // gTkUpdateFrame?
 extern s32 D_005809C4;       // gTkSceneChangePending?
 extern s32 D_005809C8;       // gTkSceneChangeDelay?
@@ -155,19 +153,19 @@ void* TkMalloc(s32 size) {
 }
 
 void TkMemLock(void) {
-    Mem_CheckHeap(0, D_00569C80, 0x173);
-    Mem_CheckHeap(1, D_00569C80, 0x174);
+    Mem_CheckHeap(0, "tklib.c", 0x173);
+    Mem_CheckHeap(1, "tklib.c", 0x174);
 }
 
 void TkMemUnlock(void) {
-    Mem_CheckHeap(0, D_00569C80, 0x17E);
-    Mem_CheckHeap(1, D_00569C80, 0x17F);
+    Mem_CheckHeap(0, "tklib.c", 0x17E);
+    Mem_CheckHeap(1, "tklib.c", 0x17F);
 }
 
 void TkFree(void* arg0) {
     Mem_Free(arg0, 4);
-    Mem_CheckHeap(0, D_00569C80, 0x18E);
-    Mem_CheckHeap(1, D_00569C80, 0x18F);
+    Mem_CheckHeap(0, "tklib.c", 0x18E);
+    Mem_CheckHeap(1, "tklib.c", 0x18F);
 }
 
 void TkSetMapGroupDrawStatus(s32 group, s32 draw) {
@@ -497,8 +495,6 @@ void* TkCdReadWithMalloc(s32 group, s32 fid) {
     return buf;
 }
 
-INCLUDE_RODATA("asm/jp_intl/nonmatchings/common/tklib", D_00569C80);
-
 void* TkCdReadWithMallocWithMessage(s32 group, s32 fid) {
     CdRead* archive = GetCD();
     u8* buf;
@@ -808,14 +804,14 @@ void func_00125A90(void) {
 }
 
 void TkRefreshHDDMode(void) {
-    char* path = D_00569F20;
+    char* path = "";
 
     if (ffx_hddmode) {
         path = func_001661F8(44);
     }
     func_00251EF8(path);
 
-    path = D_00569F20;
+    path = "";
     if (ffx_hddmode) {
         path = func_001661F8(45);
     }
@@ -925,7 +921,5 @@ void func_00125E20(void) { TkCdRead(24, 8, D_00588A40); }
 
 // TkLoadVibrate?
 void func_00125E38(void) { func_00125E20(); }
-
-INCLUDE_RODATA("asm/jp_intl/nonmatchings/common/tklib", D_00569F20);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125E40);
