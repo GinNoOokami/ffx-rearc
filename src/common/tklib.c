@@ -733,7 +733,74 @@ void func_00125BA8(void) { func_001258D0(0); }
 
 void func_00125BB0(void) { func_00125BA8(); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125BB8);
+void TkInitSaveWork(void) {
+    EventSave* eventSave;
+    s32 i;
+
+    eventSave = func_00124828();
+    eventSave->unk0 = 0;
+    eventSave->unkC = 0;
+    eventSave->unk4 = 0xFFFF;
+    eventSave->unk6 = 0xFFFF;
+
+    eventSave->unk10 &= 0x07FFFFFF;
+    eventSave->unk10 |= 0x02000000;
+    eventSave->unk10 &= ~0x04000000;
+
+    eventSave->unk2 = 0;
+    eventSave->unkD = 0;
+    eventSave->unkE = 0;
+    eventSave->unk14 = 0;
+    eventSave->unk18 = 0;
+    eventSave->unk1C = 0;
+    eventSave->unkD2 = 0;
+    eventSave->unkD3 = 0;
+    eventSave->unkD4 = 0;
+    eventSave->unkD6 = 0;
+    eventSave->unkD7 = 0;
+
+    for (i = 0; i < 0x38; i++) {
+        eventSave->unk10C[i] = 0;
+    }
+
+    for (i = 0; i < 8; i++) {
+        eventSave->unk2C[i] = 0;
+    }
+
+    for (i = 0; i < 20; i++) {
+        eventSave->unk4C[i] = 0;
+    }
+
+    for (i = 0; i < 8; i++) {
+        eventSave->unkAC[i] = i;
+    }
+
+    eventSave->unkD0 = 2;
+    eventSave->unkEC = 0;
+    eventSave->saveStatus = 0;
+    eventSave->unkB8 = 0;
+    eventSave->unkBA = 0;
+    eventSave->unkB4 = 0;
+    eventSave->unkB6 = 0;
+    eventSave->unk20 = 0;
+    eventSave->unk21 = 0xFF;
+    eventSave->unk22 = 0xFF;
+    eventSave->unk24 = 0;
+    eventSave->unk28 = 0;
+    eventSave->unk29 = 0;
+    eventSave->newGame = 0;
+    eventSave->unkE4 = 0;
+    eventSave->unkE8 = 0;
+    eventSave->unkEA = 0;
+    eventSave->unk23 = 0xFF;
+
+    func_00145BF0();
+    func_0014AC58();
+
+    if (func_00138220() != 0) {
+        func_001BD278(1);
+    }
+}
 
 u16 TkMenuGetRatio(s32 progress) { return TkMenuRatioList[progress / MENU_RATIO_STEPS]; }
 

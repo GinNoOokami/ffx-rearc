@@ -22,10 +22,13 @@ void func_0011A538(s32* out);
 void func_0011A5A0(s32, s32);
 
 // 0x126108-0x157778: not split yet, before moviefunc.ac (event script VM and native functions)
+s32 func_00138220(void); // Switch AtelGetAsia (same call in TkInitSaveWork)?
 void func_0013ABB0(/*?*/ s32);
 s32 func_0013AD80(s32, s32);
 s32 func_0013CEB8(s32, s32); // pops an int argument from the argument stack (arg 2); arg 1 only goes to the error call
 /*?*/ void func_00145888();  // Switch AtelRemoveTotal (same call in TkRemove)?
+void func_00145BF0(void);    // Switch AtelInitSaveWork (same call in TkInitSaveWork)?
+void func_0014AC58(void);    // Switch TkRefreshSoundMode (same call in TkInitSaveWork)?
 void func_0014D790(const char*);
 /*?*/ void func_0014E618();
 void func_0014E6D8(void);
@@ -85,32 +88,61 @@ void func_00179058(s32, const char*, const char*, ...);
 /*?*/ void func_001AD0E8();
 
 s32 func_001BD228(void);
+void func_001BD278(s32); // Switch MsSetSaveConfigEnglish (same call in TkInitSaveWork)?
 typedef struct {
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ u16 unk2;
-    /* 0x04 */ u16 unk4;
-    /* 0x06 */ u16 unk6;
-    /* 0x08 */ u16 unk8;
-    /* 0x0A */ u16 unkA;
-    /* 0x0C */ u8 unkC;
-    /* 0x0D */ u8 unkD;
-    /* 0x0E */ u8 unkE[0x10 - 0x0E];
-    /* 0x10 */ u32 unk10;
-    /* 0x14 */ u8 unk14[0x2A - 0x14];
-    /* 0x2A */ u8 saveStatus;
-    /* 0x2B */ u8 newGame;
-    /* 0x2C */ u8 unk2C[0xB8 - 0x2C];
-    /* 0xB8 */ u16 unkB8;
-    /* 0xBA */ u16 unkBA;
-    /* 0xBC */ u8 unkBC[0xC0 - 0xBC];
-    /* 0xC0 */ u16 unkC0;
-    /* 0xC2 */ u16 unkC2;
-    /* 0xC4 */ u16 unkC4;
-    /* 0xC6 */ u16 unkC6;
-    /* 0xC8 */ u16 unkC8;
-    /* 0xCA */ u16 unkCA;
-    /* 0xCC */ u16 unkCC;
-    /* 0xCE */ u16 unkCE;
+    /* 0x000 */ u16 unk0;
+    /* 0x002 */ u16 unk2;
+    /* 0x004 */ u16 unk4;
+    /* 0x006 */ u16 unk6;
+    /* 0x008 */ u16 unk8;
+    /* 0x00A */ u16 unkA;
+    /* 0x00C */ u8 unkC;
+    /* 0x00D */ u8 unkD;
+    /* 0x00E */ s16 unkE;
+    /* 0x010 */ u32 unk10;
+    /* 0x014 */ s32 unk14;
+    /* 0x018 */ s32 unk18;
+    /* 0x01C */ s32 unk1C;
+    /* 0x020 */ s8 unk20;
+    /* 0x021 */ u8 unk21;
+    /* 0x022 */ u8 unk22;
+    /* 0x023 */ u8 unk23;
+    /* 0x024 */ s32 unk24;
+    /* 0x028 */ s8 unk28;
+    /* 0x029 */ s8 unk29;
+    /* 0x02A */ u8 saveStatus;
+    /* 0x02B */ u8 newGame;
+    /* 0x02C */ s32 unk2C[8];
+    /* 0x04C */ s32 unk4C[20];
+    /* 0x09C */ u8 unk9C[0x0AC - 0x09C];
+    /* 0x0AC */ u8 unkAC[8];
+    /* 0x0B4 */ s16 unkB4;
+    /* 0x0B6 */ s16 unkB6;
+    /* 0x0B8 */ u16 unkB8;
+    /* 0x0BA */ u16 unkBA;
+    /* 0x0BC */ u8 unkBC[0xC0 - 0xBC];
+    /* 0x0C0 */ u16 unkC0;
+    /* 0x0C2 */ u16 unkC2;
+    /* 0x0C4 */ u16 unkC4;
+    /* 0x0C6 */ u16 unkC6;
+    /* 0x0C8 */ u16 unkC8;
+    /* 0x0CA */ u16 unkCA;
+    /* 0x0CC */ u16 unkCC;
+    /* 0x0CE */ u16 unkCE;
+    /* 0x0D0 */ s8 unkD0;
+    /* 0x0D1 */ u8 unkD1[0x0D2 - 0x0D1];
+    /* 0x0D2 */ s8 unkD2;
+    /* 0x0D3 */ s8 unkD3;
+    /* 0x0D4 */ s16 unkD4;
+    /* 0x0D6 */ s8 unkD6;
+    /* 0x0D7 */ s8 unkD7;
+    /* 0x0D8 */ u8 unkD8[0x0E4 - 0x0D8];
+    /* 0x0E4 */ s32 unkE4;
+    /* 0x0E8 */ s16 unkE8;
+    /* 0x0EA */ s16 unkEA;
+    /* 0x0EC */ s8 unkEC;
+    /* 0x0ED */ u8 unkED[0x10C - 0x0ED];
+    /* 0x10C */ s32 unk10C[56];
 } EventSave;
 EventSave* func_001BE200(void); // returns &D_00319150
 s32 func_001BE3B8(void);        // returns D_0031CE64
