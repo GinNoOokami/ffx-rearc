@@ -672,7 +672,32 @@ void func_001259B8(s32 readDisk) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00125A90);
+// TkInitSound?
+void func_00125A90(void) {
+    TkyiAssert("SND INIT");
+    func_002D7CF8();
+
+    TkyiAssert("WAVE INFO");
+    func_001258D0(1);
+
+    TkyiAssert("WAVE WITH SET");
+    func_002D7C98(NULL);
+
+    TkyiAssert("SOUND SAVE");
+    func_001257F0();
+
+    TkyiAssert("SOUND SAVE 2");
+    func_00125878();
+
+    TkyiAssert("MUSIC INFO");
+    func_001259B8(1);
+
+    TkyiAssert("SHOUT");
+    func_001256F0();
+
+    TkyiAssert("BATTLE");
+    func_00125788();
+}
 
 void TkRefreshHDDMode(void) {
     char* path = D_00569F20;
