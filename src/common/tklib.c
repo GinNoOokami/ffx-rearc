@@ -24,6 +24,8 @@
 
 extern const s8 ffx_pcmode; // dev build
 
+extern char D_00308598[]; // "/ffx/proj/event/startmap.txt"
+
 extern u8 D_003085B5; // gTkBootFlag?
 extern void* TkVoicePtr;
 extern void* D_003085BC;
@@ -273,7 +275,26 @@ void func_001248C8(char* text) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/tklib", func_00124A98);
+void func_00124A98(void) {
+    s32 fd;
+    s32 size;
+    char* text;
+
+    fd = func_2058368(D_00308598);
+    if (fd < 0) {
+        return;
+    }
+
+    size = func_2058538(fd);
+    text = TkMalloc(size + 4);
+    memset(text, 0, size + 4);
+
+    func_20584C0(fd, text, size);
+    func_20585A0(fd);
+    func_001248C8(text);
+
+    TkFree(text);
+}
 
 s32 TkIsUpdateFrame(void) { return D_005809C0; }
 

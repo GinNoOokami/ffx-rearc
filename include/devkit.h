@@ -17,6 +17,10 @@ extern s32 D_02004A2C;
 
 /*?*/ void func_202CEF8(const char*, const char*);
 void func_2031978(void);
+s32 func_2058368(const char* path);
+/*?*/ void func_20584C0(s32 fd, void* buf, s32 size);
+s32 func_2058538(s32 fd);
+/*?*/ void func_20585A0(s32 fd);
 // Switch TkCreateDECI2Header?
 void func_2064180(sceDeci2Hdr* header, u16 len, u16 proto, u8 src, u8 dest);
 // Switch TkRegistSendDeci2 (same call in TkSendClip, the twin of func_002D8570)?
