@@ -48,7 +48,12 @@ f32 frnd(void) {
     return u.f;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACC98", func_001ACDF0);
+s32 rndt(void) {
+    // no prototype in scope for TkGetTotalSyncVCounter
+    s32 seed = ms_rand_seed_timer * 0x6C078965 + TkGetTotalSyncVCounter() + 0x4F07;
+    ms_rand_seed_timer = (seed >> 16) + (seed << 16);
+    return ms_rand_seed_timer & 0x7FFFFFFF;
+}
 
 s32 brnd(s32 stream) {
     s32 seed = (D_0065F930[stream] * D_00316DB8[stream]) ^ D_00316EC8[stream];
