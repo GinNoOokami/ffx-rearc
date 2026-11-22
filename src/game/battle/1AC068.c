@@ -327,4 +327,29 @@ void MsScreenMatrix(sceVu0FMATRIX m0, sceVu0FVECTOR* v0) {
         : "r"(m0), "r"(v0[1]), "r"(v0[2]), "r"(v0[3]), "r"(v0[5]), "r"(v0[4]), "r"(v0[7]));
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001ACC28);
+s32 MsVectorGetSide(f32 x0, f32 z0, f32 x1, f32 z1) {
+    sceVu0FVECTOR a;
+    sceVu0FVECTOR b;
+    sceVu0FVECTOR c;
+
+    a[0] = x0;
+    a[1] = 0;
+    a[2] = z0;
+    b[0] = x1;
+    b[1] = 0;
+    b[2] = z1;
+
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf5, 0x0(%2)\n"
+        "vopmula.xyz ACC, vf4, vf5\n"
+        "vopmsub.xyz vf6, vf5, vf4\n"
+        "sqc2 vf6, 0x0(%0)\n"
+        :
+        : "r"(c), "r"(a), "r"(b));
+
+    if (c[1] < 0.0) {
+        return -1;
+    }
+    return 0;
+}
