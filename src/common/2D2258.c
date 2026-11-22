@@ -236,46 +236,44 @@ void func_002D2848(Unk0078A7C8Entry* table) {
     }
 }
 
-// 11 words off, all from one missing andi 0xffff on repeatMask in the loop tail. cse sees
-// trigger == 0 in the else branch and turns the movn into released ? 0 : current, so combine
-// knows trigger fits in 16 bits and drops the zero-extend; the target's movn still reads an
-// unknown trigger.
-#ifndef NON_MATCHING
-INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2890);
-#else
-s32 func_002D2890(Unk0078A7C8* ptr, s32 arg1, u16 curr, u16 prev, s32 arg4) {
-    u16 repeatMask = 0;
-    s32 i;
+static inline u16 UpdateGroupRepeat(Unk0078A7C8* ptr, s32 arg1, s32 group, u16 curr, u16 prev, s32 set) {
+    s32 released;
+    s32 mask = D_00561B20[group];
+    u16 trigger = 0;
+    s32 timer = ptr->unkA0[set][group];
 
-    for (i = 0; i < 4; i++) {
-        s32 mask = D_00561B20[i];
-        s32 trigger = 0;
-        s32 timer = ptr->unkA0[arg4][i];
-        u16 previous = mask & prev;
-        u16 current = mask & curr;
-        s32 released = previous & (previous ^ current);
+    prev &= mask;
+    curr &= mask;
+    released = prev & (prev ^ curr);
 
-        if (current) {
-            if (current == previous) {
-                if (--timer <= 0) {
-                    timer = ptr->repeatInterval;
-                    trigger = current;
-                }
-            } else {
-                timer = ptr->repeatDelay;
-                if (!released) {
-                    trigger = current;
-                }
+    if (curr) {
+        if (curr == prev) {
+            if (--timer <= 0) {
+                timer = ptr->repeatInterval;
+                trigger = curr;
+            }
+        } else {
+            timer = ptr->repeatDelay;
+            if (!released) {
+                trigger = curr;
             }
         }
+    }
 
-        ptr->unkA0[arg4][i] = timer;
-        repeatMask |= trigger;
+    ptr->unkA0[set][group] = timer;
+    return trigger;
+}
+
+s32 func_002D2890(Unk0078A7C8* ptr, s32 arg1, u16 curr, u16 prev, s32 set) {
+    u16 repeatMask = 0;
+    s32 group;
+
+    for (group = 0; group < 4; group++) {
+        repeatMask |= UpdateGroupRepeat(ptr, arg1, group, curr, prev, set);
     }
 
     return repeatMask;
 }
-#endif
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/common/2D2258", func_002D2928);
 
