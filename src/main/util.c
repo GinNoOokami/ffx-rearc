@@ -220,15 +220,6 @@ void Sg_ScreenshotRowAverageSet(s8 averageRows) { g_ScreenshotRowAverage = avera
 
 s8 Sg_ScreenshotRowAverageGet(void) { return g_ScreenshotRowAverage; }
 
-void Sg_ScreenshotWrite(const char* path);
-
-// Not matching yet: with NON_MATCHING the C below is 10 words off, all in the row loops' headers.
-// gcse PRE moves each latch's row-- into the header as t0 = row - 1, after the last use of row,
-// so row dies there; sched1 then ranks it ahead of written += 0x600 (lower register weight).
-// The target has written += first (and src in a0 in the last two loops).
-#ifndef NON_MATCHING
-INCLUDE_ASM("asm/jp_intl/nonmatchings/main/util", Sg_ScreenshotWrite);
-#else
 void Sg_ScreenshotWrite(const char* path) {
     char filename[0x100];
     s16 bufferPage1;
@@ -241,6 +232,7 @@ void Sg_ScreenshotWrite(const char* path) {
     u8* block2;
     u8* block3;
     u8* dst;
+    u8* src;
 
     if (D_00307BAC & 1) {
         bufferPage1 = 0;
@@ -275,11 +267,8 @@ void Sg_ScreenshotWrite(const char* path) {
     if (g_ScreenshotAllRows) {
         if (g_ScreenshotRowAverage) {
             for (row = 0x19F; row >= 0; row--) {
-                u8* src;
-
                 src = block1 + (row << 11);
                 if (row) {
-                    written += 0x600;
                     for (col = 0; col < 0x200; col++) {
                         dst[2] = (src[0] + src[0x800]) >> 1;
                         dst[1] = (src[1] + src[0x801]) >> 1;
@@ -288,7 +277,6 @@ void Sg_ScreenshotWrite(const char* path) {
                         dst += 3;
                     }
                 } else {
-                    written += 0x600;
                     for (col = 0; col < 0x200; col++) {
                         dst[2] = src[0];
                         dst[1] = src[1];
@@ -297,12 +285,10 @@ void Sg_ScreenshotWrite(const char* path) {
                         dst += 3;
                     }
                 }
+                written += 0x600;
             }
         } else {
             for (row = 0x19F; row >= 0; row--) {
-                u8* src;
-
-                written += 0x600;
                 src = block1 + (row << 11);
                 for (col = 0; col < 0x200; col++) {
                     dst[2] = *src++;
@@ -311,13 +297,11 @@ void Sg_ScreenshotWrite(const char* path) {
                     src++;
                     dst += 3;
                 }
+                written += 0x600;
             }
         }
     } else {
         for (row = 0x19E; row >= 0; row -= 2) {
-            u8* src;
-
-            written += 0xC00;
             src = block1 + (row << 11);
             for (col = 0; col < 0x200; col++) {
                 dst[0x602] = dst[2] = *src++;
@@ -327,6 +311,7 @@ void Sg_ScreenshotWrite(const char* path) {
                 dst += 3;
             }
             dst += 0x600;
+            written += 0xC00;
         }
     }
     sceWrite(fd, block3, written);
@@ -339,7 +324,6 @@ void Sg_ScreenshotWrite(const char* path) {
     Mem_Free(block1, 6);
     Mem_Free(block3, 6);
 }
-#endif
 
 // Capture the GS depth buffer as grayscale BMP output on the host.
 void Sg_DepthImageWrite(const char* path) {
