@@ -3,7 +3,7 @@
 #include "common.h"
 
 // m0 = m1 * m2: same result as sceVu0MulMatrix(m0, m1, m2), unrolled
-void func_001AC068(sceVu0FMATRIX m0, sceVu0FMATRIX m1, sceVu0FMATRIX m2) {
+void MsMulMatrix(sceVu0FMATRIX m0, sceVu0FMATRIX m1, sceVu0FMATRIX m2) {
     asm __volatile__(
         "lqc2 vf4, 0x0(%1)\n"
         "lqc2 vf5, 0x10(%1)\n"
@@ -38,7 +38,7 @@ void func_001AC068(sceVu0FMATRIX m0, sceVu0FMATRIX m1, sceVu0FMATRIX m2) {
 }
 
 // v0 = m0 * v1: same as sceVu0ApplyMatrix
-void func_001AC0E0(sceVu0FVECTOR v0, sceVu0FMATRIX m0, sceVu0FVECTOR v1) {
+void MsApplyMatrix(sceVu0FVECTOR v0, sceVu0FMATRIX m0, sceVu0FVECTOR v1) {
     asm __volatile__(
         "lqc2 vf4, 0x0(%1)\n"
         "lqc2 vf5, 0x10(%1)\n"
@@ -56,7 +56,7 @@ void func_001AC0E0(sceVu0FVECTOR v0, sceVu0FMATRIX m0, sceVu0FVECTOR v1) {
 
 // v0.xyz = v1.xyz normalized, w kept from v1; uses vrsqrt, which Sony's sceVu0Normalize
 // replaced with vsqrt + vdiv (its "rsqrt bug" comment)
-void func_001AC110(sceVu0FVECTOR v0, sceVu0FVECTOR v1) {
+void MsVectorNormal(sceVu0FVECTOR v0, sceVu0FVECTOR v1) {
     asm __volatile__(
         "lqc2 vf4, 0x0(%1)\n"
         "vmul.xyz vf5, vf4, vf4\n"
@@ -71,7 +71,7 @@ void func_001AC110(sceVu0FVECTOR v0, sceVu0FVECTOR v1) {
 }
 
 // v0.xyz = (v1 - v2).xyz normalized and scaled by t, w kept from v1
-void func_001AC138(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, float t) {
+void MsVectorNormal2(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, float t) {
     asm __volatile__(
         "lqc2 vf4, 0x0(%1)\n"
         "lqc2 vf6, 0x0(%2)\n"
@@ -90,7 +90,7 @@ void func_001AC138(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, float t
 }
 
 // v0.xyz = (v1 * t1 + v2 * t0) / (t0 + t1), w kept from v1
-void func_001AC170(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, float t0, float t1) {
+void MsMiddlePoint(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, float t0, float t1) {
     asm __volatile__(
         "lqc2 vf4, 0x0(%1)\n"
         "lqc2 vf5, 0x0(%2)\n"
@@ -109,7 +109,7 @@ void func_001AC170(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, float t
 }
 
 // |v.xyz|: length of the xyz part
-f32 func_001AC1B0(sceVu0FVECTOR v) {
+f32 MsVectorLen(sceVu0FVECTOR v) {
     volatile f32 r;
 
     asm __volatile__(
@@ -127,7 +127,7 @@ f32 func_001AC1B0(sceVu0FVECTOR v) {
 }
 
 // |v.xz|: length of xz (ignores y)
-f32 func_001AC1F0(sceVu0FVECTOR v) {
+f32 MsVectorLen2D(sceVu0FVECTOR v) {
     volatile f32 r;
 
     asm __volatile__(
@@ -144,7 +144,7 @@ f32 func_001AC1F0(sceVu0FVECTOR v) {
 }
 
 // xz distance between two points
-f32 func_001AC228(sceVu0FVECTOR v0, sceVu0FVECTOR v1) {
+f32 MsPointLen2D(sceVu0FVECTOR v0, sceVu0FVECTOR v1) {
     volatile f32 r;
 
     asm __volatile__(
@@ -163,7 +163,7 @@ f32 func_001AC228(sceVu0FVECTOR v0, sceVu0FVECTOR v1) {
 }
 
 // xyz distance between two points
-f32 func_001AC268(sceVu0FVECTOR v0, sceVu0FVECTOR v1) {
+f32 MsPointLen(sceVu0FVECTOR v0, sceVu0FVECTOR v1) {
     volatile f32 r;
 
     asm __volatile__(
@@ -183,7 +183,7 @@ f32 func_001AC268(sceVu0FVECTOR v0, sceVu0FVECTOR v1) {
 }
 
 // v0.xyz = v1 + v2; v0.w is whatever vf6.w held
-void func_001AC2B0(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
+void MsAddPoint(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
     asm __volatile__(
         "lqc2 vf4, 0x0(%1)\n"
         "lqc2 vf5, 0x0(%2)\n"
@@ -194,7 +194,7 @@ void func_001AC2B0(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
 }
 
 // v0.xyz = v1 - v2; v0.w is whatever vf6.w held
-void func_001AC2C8(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
+void MsSubPoint(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
     asm __volatile__(
         "lqc2 vf4, 0x0(%1)\n"
         "lqc2 vf5, 0x0(%2)\n"
@@ -244,7 +244,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC630);
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC6E8);
 
 // v0 = (v0 - v1) * v2 + v1, per component (scale v0 about v1); v1 may be NULL
-void func_001AC9C8(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
+void MsVectorScale(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
     // bug? vmove writes vf0 (read-only), so vf2 keeps a stale value when v1 is NULL
     asm __volatile__("lqc2 vf1, 0x0(%0)\n"
                      "vmove.xyzw vf0, vf2\n"
@@ -265,7 +265,7 @@ void func_001AC9C8(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
 }
 
 // v0 *= t (xyzw): sceVu0ScaleVector(v0, v0, t) in place
-void func_001AC9F0(sceVu0FVECTOR v0, float t) {
+void MsMulVector(sceVu0FVECTOR v0, float t) {
     asm __volatile__(
         "lqc2 vf1, 0x0(%0)\n"
         "qmtc2 %1, vf2\n"
@@ -276,7 +276,7 @@ void func_001AC9F0(sceVu0FVECTOR v0, float t) {
 }
 
 // v0 /= q (xyzw): sceVu0DivVector(v0, v0, q) in place
-void func_001ACA08(sceVu0FVECTOR v0, float q) {
+void MsDivVector(sceVu0FVECTOR v0, float q) {
     asm __volatile__(
         "lqc2 vf1, 0x0(%0)\n"
         "qmtc2 %1, vf2\n"
@@ -291,7 +291,7 @@ void func_001ACA08(sceVu0FVECTOR v0, float q) {
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001ACA28);
 
 // builds a matrix from entries 1-5 and 7 of its vec array: x/y scales divided by v[5].z/v[5].w, and a summed xy offset
-void func_001ACB90(sceVu0FMATRIX m0, sceVu0FVECTOR* v0) {
+void MsScreenMatrix(sceVu0FMATRIX m0, sceVu0FVECTOR* v0) {
     asm __volatile__(
         "lqc2 vf4, 0x0(%1)\n"
         "lqc2 vf5, 0x0(%2)\n"
