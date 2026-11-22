@@ -54,6 +54,8 @@ segments:
   vram: 0x00100000
   subsegments:
     - [0x000000, asm, text]
+    - [0x019F30, c, main/119F30]
+    - [0x01A428, c, main/11A428]
     - [0x01BA20, c, main/mem]
     - [0x01D230, c, main/mem2]
     - [0x01D740, asm, 11D740]
