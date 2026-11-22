@@ -1,14 +1,112 @@
+#include <sdk/libvu0.h>
+
 #include "common.h"
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC068);
+// m0 = m1 * m2: same result as sceVu0MulMatrix(m0, m1, m2), unrolled
+void func_001AC068(sceVu0FMATRIX m0, sceVu0FMATRIX m1, sceVu0FMATRIX m2) {
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf5, 0x10(%1)\n"
+        "lqc2 vf6, 0x20(%1)\n"
+        "lqc2 vf7, 0x30(%1)\n"
+        "lqc2 vf8, 0x0(%2)\n"
+        "lqc2 vf9, 0x10(%2)\n"
+        "vmulax.xyzw ACC, vf4, vf8\n"
+        "vmadday.xyzw ACC, vf5, vf8\n"
+        "vmaddaz.xyzw ACC, vf6, vf8\n"
+        "vmaddw.xyzw vf12, vf7, vf8\n"
+        "lqc2 vf10, 0x20(%2)\n"
+        "vmulax.xyzw ACC, vf4, vf9\n"
+        "vmadday.xyzw ACC, vf5, vf9\n"
+        "vmaddaz.xyzw ACC, vf6, vf9\n"
+        "vmaddw.xyzw vf13, vf7, vf9\n"
+        "sqc2 vf12, 0x0(%0)\n"
+        "lqc2 vf11, 0x30(%2)\n"
+        "vmulax.xyzw ACC, vf4, vf10\n"
+        "vmadday.xyzw ACC, vf5, vf10\n"
+        "vmaddaz.xyzw ACC, vf6, vf10\n"
+        "vmaddw.xyzw vf14, vf7, vf10\n"
+        "sqc2 vf13, 0x10(%0)\n"
+        "vmulax.xyzw ACC, vf4, vf11\n"
+        "vmadday.xyzw ACC, vf5, vf11\n"
+        "vmaddaz.xyzw ACC, vf6, vf11\n"
+        "vmaddw.xyzw vf15, vf7, vf11\n"
+        "sqc2 vf14, 0x20(%0)\n"
+        "sqc2 vf15, 0x30(%0)\n"
+        :
+        : "r"(m0), "r"(m1), "r"(m2));
+}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC0E0);
+// v0 = m0 * v1: same as sceVu0ApplyMatrix
+void func_001AC0E0(sceVu0FVECTOR v0, sceVu0FMATRIX m0, sceVu0FVECTOR v1) {
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf5, 0x10(%1)\n"
+        "lqc2 vf6, 0x20(%1)\n"
+        "lqc2 vf7, 0x30(%1)\n"
+        "lqc2 vf8, 0x0(%2)\n"
+        "vmulax.xyzw ACC, vf4, vf8\n"
+        "vmadday.xyzw ACC, vf5, vf8\n"
+        "vmaddaz.xyzw ACC, vf6, vf8\n"
+        "vmaddw.xyzw vf12, vf7, vf8\n"
+        "sqc2 vf12, 0x0(%0)\n"
+        :
+        : "r"(v0), "r"(m0), "r"(v1));
+}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC110);
+// v0.xyz = v1.xyz normalized, w kept from v1; uses vrsqrt, which Sony's sceVu0Normalize
+// replaced with vsqrt + vdiv (its "rsqrt bug" comment)
+void func_001AC110(sceVu0FVECTOR v0, sceVu0FVECTOR v1) {
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "vmul.xyz vf5, vf4, vf4\n"
+        "vaddy.x vf5, vf5, vf5\n"
+        "vaddz.x vf5, vf5, vf5\n"
+        "vrsqrt Q, vf0w, vf5x\n"
+        "vwaitq\n"
+        "vmulq.xyz vf4, vf4, Q\n"
+        "sqc2 vf4, 0x0(%0)\n"
+        :
+        : "r"(v0), "r"(v1));
+}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC138);
+// v0.xyz = (v1 - v2).xyz normalized and scaled by t, w kept from v1
+void func_001AC138(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, float t) {
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf6, 0x0(%2)\n"
+        "vsub.xyz vf4, vf4, vf6\n"
+        "qmtc2 %3, vf6\n"
+        "vmul.xyz vf5, vf4, vf4\n"
+        "vaddy.x vf5, vf5, vf5\n"
+        "vaddz.x vf5, vf5, vf5\n"
+        "vrsqrt Q, vf0w, vf5x\n"
+        "vwaitq\n"
+        "vmulq.xyz vf4, vf4, Q\n"
+        "vmulx.xyz vf4, vf4, vf6\n"
+        "sqc2 vf4, 0x0(%0)\n"
+        :
+        : "r"(v0), "r"(v1), "r"(v2), "r"(t));
+}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC170);
+// v0.xyz = (v1 * t1 + v2 * t0) / (t0 + t1), w kept from v1
+void func_001AC170(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, float t0, float t1) {
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf5, 0x0(%2)\n"
+        "qmtc2 %3, vf6\n"
+        "qmtc2 %4, vf7\n"
+        "vaddx.x vf8, vf6, vf7\n"
+        "vdiv Q, vf0w, vf8x\n"
+        "vmulx.xyz vf4, vf4, vf7\n"
+        "vmulx.xyz vf5, vf5, vf6\n"
+        "vadd.xyz vf4, vf4, vf5\n"
+        "vwaitq\n"
+        "vmulq.xyz vf4, vf4, Q\n"
+        "sqc2 vf4, 0x0(%0)\n"
+        :
+        : "r"(v0), "r"(v1), "r"(v2), "r"(t0), "r"(t1));
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC1B0);
 
@@ -18,11 +116,54 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC228);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC268);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC2B0);
+// v0.xyz = v1 + v2; v0.w is whatever vf6.w held
+void func_001AC2B0(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf5, 0x0(%2)\n"
+        "vadd.xyz vf6, vf4, vf5\n"
+        "sqc2 vf6, 0x0(%0)\n"
+        :
+        : "r"(v0), "r"(v1), "r"(v2));
+}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC2C8);
+// v0.xyz = v1 - v2; v0.w is whatever vf6.w held
+void func_001AC2C8(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf5, 0x0(%2)\n"
+        "vsub.xyz vf6, vf4, vf5\n"
+        "sqc2 vf6, 0x0(%0)\n"
+        :
+        : "r"(v0), "r"(v1), "r"(v2));
+}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC2E0);
+// m0 = translation to m1 * (v0 + (0, 0, 0, 1)): rows 0-2 identity, row 3 the transformed point
+void func_001AC2E0(sceVu0FMATRIX m0, sceVu0FMATRIX m1, sceVu0FVECTOR v0) {
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf5, 0x10(%1)\n"
+        "lqc2 vf6, 0x20(%1)\n"
+        "lqc2 vf7, 0x30(%1)\n"
+        "lqc2 vf12, 0x0(%2)\n"
+        "vsub.xyzw vf8, vf8, vf8\n"
+        "vaddw.x vf8, vf0, vf0\n"
+        "vsub.xyzw vf9, vf9, vf9\n"
+        "vaddw.y vf9, vf0, vf0\n"
+        "vsub.xyzw vf10, vf10, vf10\n"
+        "vaddw.z vf10, vf0, vf0\n"
+        "vadd.xyzw vf11, vf0, vf12\n"
+        "vmulax.xyzw ACC, vf4, vf11\n"
+        "vmadday.xyzw ACC, vf5, vf11\n"
+        "vmaddaz.xyzw ACC, vf6, vf11\n"
+        "vmaddw.xyzw vf11, vf7, vf11\n"
+        "sqc2 vf8, 0x0(%0)\n"
+        "sqc2 vf9, 0x10(%0)\n"
+        "sqc2 vf10, 0x20(%0)\n"
+        "sqc2 vf11, 0x30(%0)\n"
+        :
+        : "r"(m0), "r"(m1), "r"(v0));
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC338);
 
@@ -36,14 +177,88 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC630);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC6E8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC9C8);
+// v0 = (v0 - v1) * v2 + v1, per component (scale v0 about v1); v1 may be NULL
+void func_001AC9C8(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
+    // bug? vmove writes vf0 (read-only), so vf2 keeps a stale value when v1 is NULL
+    asm __volatile__("lqc2 vf1, 0x0(%0)\n"
+                     "vmove.xyzw vf0, vf2\n"
+                     "lqc2 vf3, 0x0(%1)\n"
+                     :
+                     : "r"(v0), "r"(v2));
+    if (v1 != NULL) {
+        asm __volatile__("lqc2 vf2, 0x0(%0)\n"
+                         "vsub.xyzw vf1, vf1, vf2\n"
+                         :
+                         : "r"(v1));
+    }
+    asm __volatile__("vmul.xyzw vf1, vf1, vf3\n"
+                     "vadd.xyzw vf1, vf1, vf2\n"
+                     "sqc2 vf1, 0x0(%0)\n"
+                     :
+                     : "r"(v0));
+}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC9F0);
+// v0 *= t (xyzw): sceVu0ScaleVector(v0, v0, t) in place
+void func_001AC9F0(sceVu0FVECTOR v0, float t) {
+    asm __volatile__(
+        "lqc2 vf1, 0x0(%0)\n"
+        "qmtc2 %1, vf2\n"
+        "vmulx.xyzw vf1, vf1, vf2\n"
+        "sqc2 vf1, 0x0(%0)\n"
+        :
+        : "r"(v0), "r"(t));
+}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001ACA08);
+// v0 /= q (xyzw): sceVu0DivVector(v0, v0, q) in place
+void func_001ACA08(sceVu0FVECTOR v0, float q) {
+    asm __volatile__(
+        "lqc2 vf1, 0x0(%0)\n"
+        "qmtc2 %1, vf2\n"
+        "vdiv Q, vf0w, vf2x\n"
+        "vwaitq\n"
+        "vmulq.xyzw vf1, vf1, Q\n"
+        "sqc2 vf1, 0x0(%0)\n"
+        :
+        : "r"(v0), "r"(q));
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001ACA28);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001ACB90);
+// builds a matrix from entries 1-5 and 7 of its vec array: x/y scales divided by v[5].z/v[5].w, and a summed xy offset
+void func_001ACB90(sceVu0FMATRIX m0, sceVu0FVECTOR* v0) {
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf5, 0x0(%2)\n"
+        "lqc2 vf6, 0x0(%3)\n"
+        "lqc2 vf7, 0x0(%4)\n"
+        "lqc2 vf8, 0x0(%5)\n"
+        "lqc2 vf9, 0x0(%6)\n"
+        "vadd.xy vf5, vf5, vf6\n"
+        "vadd.xy vf5, vf5, vf9\n"
+        "vsub.xy vf5, vf5, vf7\n"
+        "vmulw.xy vf4, vf4, vf4\n"
+        "vmulz.x vf4, vf4, vf8\n"
+        "vmulw.y vf4, vf4, vf8\n"
+        "vdiv Q, vf4x, vf7z\n"
+        "vwaitq\n"
+        "vaddq.x vf4, vf0, Q\n"
+        "vdiv Q, vf4y, vf7w\n"
+        "vwaitq\n"
+        "vaddq.y vf4, vf0, Q\n"
+        "vmove.xyz vf1, vf0\n"
+        "vsub.w vf1, vf1, vf1\n"
+        "vmove.yzw vf2, vf1\n"
+        "vmove.x vf2, vf4\n"
+        "sqc2 vf2, 0x0(%0)\n"
+        "vmove.xzw vf3, vf1\n"
+        "vmove.y vf3, vf4\n"
+        "sqc2 vf3, 0x10(%0)\n"
+        "vmove.w vf5, vf0\n"
+        "sqc2 vf5, 0x20(%0)\n"
+        "vmove.xyw vf4, vf1\n"
+        "sqc2 vf4, 0x30(%0)\n"
+        :
+        : "r"(m0), "r"(v0[1]), "r"(v0[2]), "r"(v0[3]), "r"(v0[5]), "r"(v0[4]), "r"(v0[7]));
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001ACC28);
