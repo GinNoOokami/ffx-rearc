@@ -1,8 +1,12 @@
 #include <sdk/libcdvd.h>
 
 #include "common.h"
+#include "game/battle.h"
+
+#define MS_RAND_STREAM_MAX 68
 
 extern s32 ms_rand_seed_normal;
+extern s32 ms_rand_seed_timer;
 extern /*?*/ s32 D_00316DB8[];
 extern /*?*/ u16 D_00316EC8[];
 extern /*?*/ s32 D_0065F930[];
@@ -14,7 +18,19 @@ static s32 func_001ACC98(void) {
     return (rtc.stat ^ rtc.second ^ rtc.minute ^ rtc.hour ^ rtc.pad ^ rtc.day ^ rtc.month ^ rtc.year) + 1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACC98", func_001ACCF8);
+void MsRandMize(s32 arg0) {
+    s32 seed;
+    s32 i;
+
+    seed = func_001ACC98() * (arg0 + 1);
+    ms_rand_seed_normal = (seed * 0x420C56D7) + 0x2E0A;
+    ms_rand_seed_timer = (seed * 0x599E67E6) + 0x301D;
+    rnd();
+
+    for (i = 0; i < MS_RAND_STREAM_MAX; i++) {
+        D_0065F930[i] = rnd();
+    }
+}
 
 s32 rnd(void) {
     s32 seed = ms_rand_seed_normal * 0x5D588B65 + 0x3C35;
