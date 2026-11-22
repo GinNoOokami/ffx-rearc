@@ -38,7 +38,15 @@ s32 rnd(void) {
     return ms_rand_seed_normal & 0x7FFFFFFF;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACC98", func_001ACDB8);
+f32 frnd(void) {
+    union {
+        s32 i;
+        f32 f;
+    } u;
+
+    u.i = (rnd() & 0x7FFFFF) | 0x3F800000;
+    return u.f;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACC98", func_001ACDF0);
 
