@@ -11174,3 +11174,6 @@ TkStartMapListPath = 0x00308598; // size:0x1D
 TkBootFlag = 0x003085B5; // size:0x1
 ms_rand_seed_normal = 0x00316DB0; // size:0x4
 ms_rand_seed_timer = 0x00316DB4; // size:0x4
+sRandMul = 0x00316DB8; // size:0x110
+sRandXor = 0x00316EC8; // size:0x88
+sRandSeed = 0x0065F930; // size:0x110
