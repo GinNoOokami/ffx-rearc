@@ -3,6 +3,9 @@
 #include "common.h"
 
 extern s32 ms_rand_seed_normal;
+extern /*?*/ s32 D_00316DB8[];
+extern /*?*/ u16 D_00316EC8[];
+extern /*?*/ s32 D_0065F930[];
 
 // MsRandClockSeed?
 static s32 func_001ACC98(void) {
@@ -23,4 +26,8 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACC98", func_001ACDB8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACC98", func_001ACDF0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACC98", func_001ACE48);
+s32 brnd(s32 stream) {
+    s32 seed = (D_0065F930[stream] * D_00316DB8[stream]) ^ D_00316EC8[stream];
+    D_0065F930[stream] = (seed >> 16) + (seed << 16);
+    return D_0065F930[stream] & 0x7FFFFFFF;
+}
