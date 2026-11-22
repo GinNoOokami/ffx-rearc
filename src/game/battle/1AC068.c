@@ -143,7 +143,24 @@ f32 func_001AC1F0(sceVu0FVECTOR v) {
     return r;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC228);
+// xz distance between two points
+f32 func_001AC228(sceVu0FVECTOR v0, sceVu0FVECTOR v1) {
+    volatile f32 r;
+
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf6, 0x0(%2)\n"
+        "vsub.xz vf4, vf4, vf6\n"
+        "vmul.xz vf5, vf4, vf4\n"
+        "vaddz.x vf5, vf5, vf5\n"
+        "vsqrt Q, vf5x\n"
+        "vwaitq\n"
+        "vaddq.xyzw vf5, vf0, Q\n"
+        "qmfc2.ni %0, vf5\n"
+        : "=r"(r)
+        : "r"(v0), "r"(v1));
+    return r;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC268);
 
