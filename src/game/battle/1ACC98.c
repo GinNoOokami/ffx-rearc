@@ -1,8 +1,15 @@
+#include <sdk/libcdvd.h>
+
 #include "common.h"
 
 extern s32 ms_rand_seed_normal;
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACC98", func_001ACC98);
+// MsRandClockSeed?
+static s32 func_001ACC98(void) {
+    sceCdCLOCK rtc;
+    sceCdReadClock(&rtc);
+    return (rtc.stat ^ rtc.second ^ rtc.minute ^ rtc.hour ^ rtc.pad ^ rtc.day ^ rtc.month ^ rtc.year) + 1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACC98", func_001ACCF8);
 
