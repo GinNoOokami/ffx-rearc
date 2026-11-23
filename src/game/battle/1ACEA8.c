@@ -4,6 +4,7 @@
 /*?*/ void func_001CEC20(); /* extern */
 
 extern s8 D_00316F80;
+extern s8 D_00316F97;
 extern s8 D_00316FBB;
 extern u8 D_00317074;
 extern s8 D_0031906D;
@@ -86,7 +87,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AEA58);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AEA78);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AEAD0);
+void func_001AEAD0(s32 arg0) { D_00316F97 = arg0 & 1; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AEAE0);
 
