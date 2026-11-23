@@ -21,9 +21,9 @@ typedef struct {
 
 typedef struct {
     /* 0x0000 */ sceVu0FVECTOR unk0; // map center?
-    /* 0x0010 */ s8 unk10;
+    /* 0x0010 */ s8 unk10;           // battle running?
     /* 0x0011 */ u8 pad11[0x12 - 0x11];
-    /* 0x0012 */ s8 unk12;
+    /* 0x0012 */ s8 unk12; // encounter started?
     /* 0x0013 */ u8 pad13[0x25 - 0x13];
     /* 0x0025 */ s8 unk25;
     /* 0x0026 */ u8 pad26[0x27 - 0x26];
@@ -148,7 +148,12 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE950);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE988);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AEA20);
+s32 MsBattleCheck(void) {
+    if (func_001AE3B0() || D_00316F70.unk12) {
+        return 1;
+    }
+    return 0;
+}
 
 s32 func_001AEA58(void) { return func_001B4058() != 0; }
 
