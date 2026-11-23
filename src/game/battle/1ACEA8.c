@@ -5,6 +5,10 @@
 #include "extern.h"
 
 typedef struct {
+    /* 0x0*/ s16 unk0;
+} UnkStub1;
+
+typedef struct {
     /* 0x0000 */ sceVu0FVECTOR unk0; // map center?
     /* 0x0010 */ s8 unk10;
     /* 0x0011 */ u8 pad11[0x12 - 0x11];
@@ -25,7 +29,11 @@ typedef struct {
     /* 0x010C */ f32 unk10C;
     /* 0x0110 */ f32 unk110;
     /* 0x0114 */ f32 unk114;
-    /* 0x0118 */ u8 pad118[0x20FD - 0x0118];
+    /* 0x0118 */ u8 pad118[0x0120 - 0x0118];
+    /* 0x0120 */ UnkStub1* unk120;
+    /* 0x0124 */ u8 pad124[0x012C - 0x0124];
+    /* 0x012C */ u8* unk12C;
+    /* 0x0130 */ u8 pad130[0x20FD - 0x0130];
     /* 0x20FD */ s8 unk20FD;
     /* 0x20FE */ s8 unk20FE;
     /* 0x20FF */ u8 pad20FF[0x212D - 0x20FF];
@@ -160,7 +168,14 @@ s32 func_001AF1C0(void) {
 
 u8 func_001AF1E8(void) { return D_00316F70.unk104; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF1F8);
+s32 MsGetBattleScene(void) {
+    s32 result = 0;
+
+    if (D_00316F70.unk10 && D_00316F70.unk120 != NULL) {
+        result = (D_00316F70.unk120->unk0 << 0x10) + D_00316F70.unk12C[0];
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF238);
 
