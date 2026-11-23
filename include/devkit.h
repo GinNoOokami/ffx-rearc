@@ -17,6 +17,7 @@ extern s32 D_02004A2C;
 
 /*?*/ void func_202CEF8(const char*, const char*);
 void func_2031978(void);
+void func_2038578(void);
 s32 func_2058368(const char* path);
 /*?*/ void func_20584C0(s32 fd, void* buf, s32 size);
 s32 func_2058538(s32 fd);

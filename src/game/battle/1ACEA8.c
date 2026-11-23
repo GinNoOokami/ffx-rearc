@@ -1,7 +1,7 @@
 #include "common.h"
+#include "common/2D93C0.h"
+#include "devkit.h"
 #include "game/battle.h"
-
-/*?*/ void func_001CEC20(); /* extern */
 
 extern s8 D_00316F80;
 extern s8 D_00316F97;
@@ -18,9 +18,9 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEE8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD020);
 
-/* func_001AD0E8.s also carries "btl_chr" (0x56DCA8), a string no code references: it has no label, so
- * splat folded it into D_0056DC78. Once this function is C, the string must still be emitted right after
- * D_0056DC78, or every later .rodata item in the file moves up 8 bytes. */
+// func_001AD0E8.s also carries "btl_chr" (0x56DCA8), a string no code references: it has no label, so
+// splat folded it into D_0056DC78. Once this function is C, the string must still be emitted right after
+// D_0056DC78, or every later .rodata item in the file moves up 8 bytes.
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD0E8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD180);
@@ -49,7 +49,11 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADD68);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADDB0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADDF0);
+void func_001ADDF0(void) {
+    if (FFXIsDebug()) {
+        func_2038578();
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADE18);
 

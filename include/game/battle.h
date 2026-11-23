@@ -16,4 +16,7 @@ s32 brnd(s32 stream);
 /*?*/ s32 func_001ACEE8(char*); // getRegionCode?
 /*?*/ void func_001AD0E8();
 
+// battle core, not split yet
+void func_001CEC20(void);
+
 #endif
