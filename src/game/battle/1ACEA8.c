@@ -20,8 +20,8 @@ typedef struct {
 } UnkStub2; // size: 0x20
 
 typedef struct {
-    /* 0x0000 */ sceVu0FVECTOR unk0; // map center?
-    /* 0x0010 */ s8 unk10;           // battle running?
+    /* 0x0000 */ f32 unk0[4]; // map center?
+    /* 0x0010 */ s8 unk10;    // battle running?
     /* 0x0011 */ u8 pad11[0x12 - 0x11];
     /* 0x0012 */ s8 unk12; // encounter started?
     /* 0x0013 */ u8 pad13[0x25 - 0x13];
@@ -50,16 +50,22 @@ typedef struct {
     /* 0x20FE */ s8 unk20FE;
     /* 0x20FF */ u8 pad20FF[0x212D - 0x20FF];
     /* 0x212D */ s8 unk212D; // map center set?
-} Unk00316F70;
+    /* 0x212E */ u8 pad212E[0x2148 - 0x212E];
+} Unk00316F70; // size:0x2148
 
 extern s8 D_00316F60[];        // menu text IDs the battle loader reads, -1 ends?
 extern Unk00316F70 D_00316F70; // Switch btl?
+extern s32 D_0065FA40;
 
 s8 MsBattleGetStatus(void);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEA8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEB8);
+void MsBattleMemInit(void) {
+    D_0065FA40 = 0;
+    func_001CCA48(&D_00316F70, sizeof(D_00316F70));
+    func_001CEB60();
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEE8);
 
