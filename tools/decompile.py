@@ -45,7 +45,7 @@ def make_context(c_file: Path, out: Path) -> None:
     with open(out, "w") as f:
         subprocess.run(
             [
-                "cpp", "-P", "-undef", "-nostdinc", "-DM2CTX",
+                "cpp", "-P", "-undef", "-nostdinc", "-D__MIPSEL__", "-DM2CTX",
                 "-I", str(ROOT / "include"),
                 "-isystem", str(SYS_INCLUDE / "gcc"),
                 "-isystem", str(SYS_INCLUDE / "newlib"),
