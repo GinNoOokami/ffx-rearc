@@ -2,6 +2,7 @@
 #include "common/2D93C0.h"
 #include "devkit.h"
 #include "game/battle.h"
+#include "mem.h"
 #include "extern.h"
 
 typedef struct {
@@ -45,7 +46,9 @@ typedef struct {
     /* 0x0120 */ UnkStub1* unk120;
     /* 0x0124 */ u8 pad124[0x012C - 0x0124];
     /* 0x012C */ u8* unk12C;
-    /* 0x0130 */ u8 pad130[0x20FD - 0x0130];
+    /* 0x0130 */ u8 pad130[0x15C8 - 0x0130];
+    /* 0x15C8 */ void* unk15C8; // buffer a battle script command allocates?
+    /* 0x15CC */ u8 pad15CC[0x20FD - 0x15CC];
     /* 0x20FD */ s8 unk20FD;
     /* 0x20FE */ s8 unk20FE;
     /* 0x20FF */ u8 pad20FF[0x212D - 0x20FF];
@@ -110,7 +113,13 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADCA0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADD68);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADDB0);
+// MsBtlFreeScriptMem?
+void func_001ADDB0(void) {
+    if (D_00316F70.unk15C8 != NULL) {
+        Mem_Free(D_00316F70.unk15C8, 5);
+        D_00316F70.unk15C8 = NULL;
+    }
+}
 
 void func_001ADDF0(void) {
     if (FFXIsDebug()) {
