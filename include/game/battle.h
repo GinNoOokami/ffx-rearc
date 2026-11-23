@@ -28,7 +28,7 @@ s32 brnd(s32 stream);
 /*?*/ void func_001AD0E8();
 
 // battle core, not split yet
-s32 func_001B4058();
+s32 func_001B4058();            // Switch MsGetChrTop?
 void func_001CCA48(void*, s32); // Switch MsStructClear?
 /*?*/ void func_001CEB60();     // Switch MsEtEffectReadInit?
 void func_001CEC20(void);

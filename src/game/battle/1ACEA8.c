@@ -6,10 +6,10 @@
 #include "extern.h"
 
 typedef struct {
-    /* 0x0 */ s16 unk0;
+    /* 0x0 */ s16 unk0; // field number?
     /* 0x2 */ u8 pad2[0x6 - 0x2];
-    /* 0x6 */ char unk6[8];
-} UnkEntry1; // size:0xE
+    /* 0x6 */ char unk6[8]; // field name?
+} UnkEntry1;                // size:0xE
 
 typedef struct {
     /* 0x00 */ void* unk0;
@@ -36,7 +36,7 @@ typedef struct {
     /* 0x004C */ u8 pad4C[0x00B4 - 0x004C];
     /* 0x00B4 */ UnkStub2 unkB4[2];
     /* 0x00F4 */ u8 padF4[0x00F8 - 0x00F4];
-    /* 0x00F8 */ UnkEntry1* unkF8;
+    /* 0x00F8 */ UnkEntry1* unkF8; // field table?
     /* 0x00FC */ u8 padFC[0x0104 - 0x00FC];
     /* 0x0104 */ s8 unk104;
     /* 0x0105 */ s8 unk105;
@@ -46,13 +46,13 @@ typedef struct {
     /* 0x0110 */ f32 unk110;
     /* 0x0114 */ f32 unk114;
     /* 0x0118 */ u8 pad118[0x0120 - 0x0118];
-    /* 0x0120 */ UnkEntry1* unk120;
+    /* 0x0120 */ UnkEntry1* unk120; // current field entry?
     /* 0x0124 */ u8 pad124[0x012C - 0x0124];
-    /* 0x012C */ u8* unk12C;
+    /* 0x012C */ u8* unk12C; // encounter number?
     /* 0x0130 */ u8 pad130[0x15C8 - 0x0130];
     /* 0x15C8 */ void* unk15C8; // buffer a battle script command allocates?
     /* 0x15CC */ u8 pad15CC[0x1986 - 0x15CC];
-    /* 0x1986 */ s16 unk1986;
+    /* 0x1986 */ s16 unk1986; // current field index?
     /* 0x1988 */ u8 pad1988[0x20FD - 0x1988];
     /* 0x20FD */ s8 unk20FD;
     /* 0x20FE */ s8 unk20FE;
@@ -190,7 +190,7 @@ s32 MsBattleCheck(void) {
     return 0;
 }
 
-s32 func_001AEA58(void) { return func_001B4058() != 0; }
+s32 MsBattleChrStart(void) { return func_001B4058() != 0; }
 
 s32 MsBattleGetNum(void) {
     if (MsBattleGetStatus()) {
