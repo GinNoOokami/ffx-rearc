@@ -1,7 +1,18 @@
 #ifndef GAME_BATTLE_H
 #define GAME_BATTLE_H
 
+#include <sdk/libvu0.h>
+
 #include "common.h"
+
+// Battle's inline copy of one quadword; Sony's sceVu0CopyVector does the same through $6
+static inline void MsVu0CopyVector(sceVu0FVECTOR dst, sceVu0FVECTOR src) {
+    __asm__ volatile("lq $8, 0x0(%1)\n"
+                     "sq $8, 0x0(%0)\n"
+                     :
+                     : "r"(dst), "r"(src)
+                     : "$8");
+}
 
 // battle camera (Switch Ms* names), not split yet
 /*?*/ void func_001A55F0(); // Switch MsCameraInit (same call in TkInitScene)?

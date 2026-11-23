@@ -13,6 +13,9 @@ case "$NAME" in
   ee-gcc2.9-991111-01)
     ARCHIVE=$NAME.tar.xz
     SHA256=ed684fd98f89d36b0121caab311052089103e3b36241fcef4338cc9ea41c75b8 ;;
+  ee-gcc2.9-991111-01-dtls13010)
+    ARCHIVE=$NAME.tar.gz
+    SHA256=3ab52a7ea962100f2a7df3e04d3e7a758aad669eb365251682e769b755d9d586 ;;
   *) echo "$0: unknown toolchain $NAME" >&2; exit 2 ;;
 esac
 

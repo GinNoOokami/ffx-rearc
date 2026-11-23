@@ -4,6 +4,8 @@
 /* Declarations for code whose source file isn't split yet, grouped by area. Move each group to its
  * owner's header once that file exists. */
 
+#include <sdk/libvu0.h>
+
 #include "common.h"
 #include "lib/sasa.h"
 
@@ -25,6 +27,7 @@ s32 func_001736E8(void);
 /*?*/ void func_00173A50(/*?*/ s32);
 /*?*/ void func_00173A70(/*?*/ s32);
 u32 func_00173A98();
+void func_00174560(sceVu0FVECTOR); // Switch yiGetBattleCenter?
 void func_00179058(s32, const char*, const char*, ...);
 
 // 0x1EF7D8- UI layer

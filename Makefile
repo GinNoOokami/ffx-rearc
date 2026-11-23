@@ -60,6 +60,13 @@ EE_CC_NAME := ee-gcc2.9-991111-01
 EE_CC_DIR  ?= tools/cc/$(EE_CC_NAME)
 EE_CC      := $(EE_CC_DIR)/bin/ee-gcc
 
+# Square's code used two builds of that toolchain, which differ only in their assembler: dtls13010's
+# fills some delay slots that -01's leaves as nop. One assembler per source folder (the original
+# split was likely per developer); folders not listed use -01.
+EE_CC_DTLS_NAME := ee-gcc2.9-991111-01-dtls13010
+EE_CC_DTLS_DIR  ?= tools/cc/$(EE_CC_DTLS_NAME)
+DTLS_DIRS       := src/lib src/game/battle
+
 # The system headers the package lacks (newlib's libc, gcc's own), unpacked by tools/fetch_headers.
 SYS_INC    ?= tools/cc/include
 C_INCLUDES := -I include -isystem $(SYS_INC)/gcc -isystem $(SYS_INC)/newlib
@@ -154,6 +161,15 @@ $(BUILD_DIR)/%.c.o: %.c | $(EE_CC_DIR) $(SYS_INC)
 
 $(EE_CC_DIR):
 	tools/fetch_toolchain $(EE_CC_NAME)
+
+# Target-specific values apply to recipes only, not to prerequisite lists, so the dtls13010
+# objects name their toolchain directory as an extra order-only prerequisite.
+DTLS_O_FILES := $(foreach d,$(DTLS_DIRS),$(filter $(BUILD_DIR)/$(d)/%.c.o,$(O_FILES)))
+$(DTLS_O_FILES): EE_CC := $(EE_CC_DTLS_DIR)/bin/ee-gcc
+$(DTLS_O_FILES): | $(EE_CC_DTLS_DIR)
+
+$(EE_CC_DTLS_DIR):
+	tools/fetch_toolchain $(EE_CC_DTLS_NAME)
 
 $(SYS_INC):
 	tools/fetch_headers
