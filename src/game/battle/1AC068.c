@@ -1,3 +1,4 @@
+#include <math.h>
 #include <sdk/libvu0.h>
 
 #include "common.h"
@@ -258,7 +259,40 @@ f32 MsRotTransPers(sceVu0IVECTOR v0, sceVu0FMATRIX m0, sceVu0FVECTOR v1) {
     return 1.0F / v[3];
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC408);
+void MsRotMatrixX(sceVu0FMATRIX m0, sceVu0FMATRIX m1, float rx) {
+    sceVu0FVECTOR a;
+    sceVu0FVECTOR b;
+
+    a[1] = cosf(rx);
+    a[2] = sinf(rx);
+    b[1] = -a[2];
+    b[2] = a[1];
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf5, 0x10(%1)\n"
+        "lqc2 vf6, 0x20(%1)\n"
+        "lqc2 vf7, 0x30(%1)\n"
+        "lqc2 vf8, 0x0(%2)\n"
+        "lqc2 vf9, 0x0(%3)\n"
+        "vmulay.yz ACC, vf8, vf4\n"
+        "vmaddz.yz vf10, vf9, vf4\n"
+        "vmove.xw vf10, vf4\n"
+        "sqc2 vf10, 0x0(%0)\n"
+        "vmulay.yz ACC, vf8, vf5\n"
+        "vmaddz.yz vf11, vf9, vf5\n"
+        "vmove.xw vf11, vf5\n"
+        "sqc2 vf11, 0x10(%0)\n"
+        "vmulay.yz ACC, vf8, vf6\n"
+        "vmaddz.yz vf12, vf9, vf6\n"
+        "vmove.xw vf12, vf6\n"
+        "sqc2 vf12, 0x20(%0)\n"
+        "vmulay.yz ACC, vf8, vf7\n"
+        "vmaddz.yz vf13, vf9, vf7\n"
+        "vmove.xw vf13, vf7\n"
+        "sqc2 vf13, 0x30(%0)\n"
+        :
+        : "r"(m0), "r"(m1), "r"(a), "r"(b));
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC4C0);
 

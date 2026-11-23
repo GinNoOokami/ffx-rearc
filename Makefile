@@ -150,7 +150,7 @@ $(BUILD_DIR)/%.c.o: %.c | $(EE_CC_DIR) $(SYS_INC)
 	@mkdir -p $(@D)
 	$(EE_CC) -c $(C_FLAGS) -o $@ $<
 	$(OBJCOPY) $@
-	@cpp -MM -MP -MT $@ -MF $(@:.o=.d) -undef -nostdinc $(C_INCLUDES) $<
+	@cpp -MM -MP -MT $@ -MF $(@:.o=.d) -undef -nostdinc -D__MIPSEL__ $(C_INCLUDES) $<
 
 $(EE_CC_DIR):
 	tools/fetch_toolchain $(EE_CC_NAME)
