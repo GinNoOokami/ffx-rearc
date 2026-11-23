@@ -364,7 +364,32 @@ void MsRotMatrixZ(sceVu0FMATRIX m0, sceVu0FMATRIX m1, float rz) {
         : "r"(m0), "r"(m1), "r"(a), "r"(b));
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC630);
+void MsVectorPolar2Rect(sceVu0FVECTOR v0, sceVu0FVECTOR v1, float t0, float t1, float r) {
+    sceVu0FVECTOR a;
+    sceVu0FVECTOR b;
+
+    a[0] = cosf(t1);
+    a[1] = sinf(t1);
+    b[0] = cosf(t0);
+    b[2] = sinf(t0);
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%0)\n"
+        "vsub.zw vf4, vf4, vf4\n"
+        "lqc2 vf5, 0x0(%1)\n"
+        "vmulx.xz vf6, vf5, vf4\n"
+        "vmove.yw vf6, vf4\n"
+        "qmtc2.ni %2, vf8\n"
+        "vmulx.xyzw vf7, vf6, vf8\n"
+        :
+        : "r"(a), "r"(b), "r"(r));
+    if (v1 != NULL) {
+        asm __volatile__("lqc2 vf8, 0x0(%0)\n"
+                         "vadd.xyz vf7, vf7, vf8\n"
+                         :
+                         : "r"(v1));
+    }
+    asm __volatile__("sqc2 vf7, 0x0(%0)\n" : : "r"(v0));
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC6E8);
 
