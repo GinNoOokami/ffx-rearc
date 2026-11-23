@@ -28,6 +28,8 @@ s32 brnd(s32 stream);
 /*?*/ void func_001AD0E8();
 
 // battle core, not split yet
+s32 func_001B4058();
 void func_001CEC20(void);
+/*?*/ void func_001DBAA8(s8, /*?*/ s32); // Switch MsMenuReadText?
 
 #endif

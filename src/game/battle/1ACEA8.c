@@ -52,6 +52,7 @@ typedef struct {
     /* 0x212D */ s8 unk212D; // map center set?
 } Unk00316F70;
 
+extern s8 D_00316F60[];        // menu text IDs the battle loader reads, -1 ends?
 extern Unk00316F70 D_00316F70; // Switch btl?
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEA8);
@@ -197,7 +198,17 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF370);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF4E8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF7E8);
+// MsBtlReadMenuText?
+s32 func_001AF7E8(s32 arg0) {
+    s32 result = 0;
+    s8 value = D_00316F60[arg0];
+
+    if (value >= 0) {
+        result = -1;
+        func_001DBAA8(value, 1);
+    }
+    return result;
+}
 
 void MsBtlSystemDataSet(void) {
     D_00316F70.unkB4 = D_00316F70.unkD4;
