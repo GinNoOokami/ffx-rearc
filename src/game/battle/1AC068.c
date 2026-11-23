@@ -75,7 +75,7 @@ void MsVectorNormal(sceVu0FVECTOR v0, sceVu0FVECTOR v1) {
 }
 
 // v0.xyz = (v1 - v2).xyz normalized and scaled by t, w kept from v1
-void MsVectorNormal2(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, float t) {
+void MsVectorNormal2(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, f32 t) {
     asm __volatile__(
         "lqc2 vf4, 0x0(%1)\n"
         "lqc2 vf6, 0x0(%2)\n"
@@ -94,7 +94,7 @@ void MsVectorNormal2(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, float
 }
 
 // v0.xyz = (v1 * t1 + v2 * t0) / (t0 + t1), w kept from v1
-void MsMiddlePoint(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, float t0, float t1) {
+void MsMiddlePoint(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, f32 t0, f32 t1) {
     asm __volatile__(
         "lqc2 vf4, 0x0(%1)\n"
         "lqc2 vf5, 0x0(%2)\n"
@@ -209,7 +209,7 @@ void MsSubPoint(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
 }
 
 // m0 = translation to m1 * (v0 + (0, 0, 0, 1)): rows 0-2 identity, row 3 the transformed point
-void func_001AC2E0(sceVu0FMATRIX m0, sceVu0FMATRIX m1, sceVu0FVECTOR v0) {
+void MsBillBoardMatrix(sceVu0FMATRIX m0, sceVu0FMATRIX m1, sceVu0FVECTOR v0) {
     asm __volatile__(
         "lqc2 vf4, 0x0(%1)\n"
         "lqc2 vf5, 0x10(%1)\n"
@@ -235,6 +235,7 @@ void func_001AC2E0(sceVu0FMATRIX m0, sceVu0FMATRIX m1, sceVu0FVECTOR v0) {
         : "r"(m0), "r"(m1), "r"(v0));
 }
 
+// v0 = m0 * v1 projected (xyz / w): x, y scaled by 16 (12.4 fixed point), z and w truncated; returns 1 / w
 f32 MsRotTransPers(sceVu0IVECTOR v0, sceVu0FMATRIX m0, sceVu0FVECTOR v1) {
     sceVu0FVECTOR v;
 
@@ -262,7 +263,7 @@ f32 MsRotTransPers(sceVu0IVECTOR v0, sceVu0FMATRIX m0, sceVu0FVECTOR v1) {
     return 1.0F / v[3];
 }
 
-void MsRotMatrixX(sceVu0FMATRIX m0, sceVu0FMATRIX m1, float rx) {
+void MsRotMatrixX(sceVu0FMATRIX m0, sceVu0FMATRIX m1, f32 rx) {
     sceVu0FVECTOR a;
     sceVu0FVECTOR b;
 
@@ -297,7 +298,7 @@ void MsRotMatrixX(sceVu0FMATRIX m0, sceVu0FMATRIX m1, float rx) {
         : "r"(m0), "r"(m1), "r"(a), "r"(b));
 }
 
-void MsRotMatrixY(sceVu0FMATRIX m0, sceVu0FMATRIX m1, float ry) {
+void MsRotMatrixY(sceVu0FMATRIX m0, sceVu0FMATRIX m1, f32 ry) {
     sceVu0FVECTOR a;
     sceVu0FVECTOR b;
 
@@ -332,7 +333,7 @@ void MsRotMatrixY(sceVu0FMATRIX m0, sceVu0FMATRIX m1, float ry) {
         : "r"(m0), "r"(m1), "r"(a), "r"(b));
 }
 
-void MsRotMatrixZ(sceVu0FMATRIX m0, sceVu0FMATRIX m1, float rz) {
+void MsRotMatrixZ(sceVu0FMATRIX m0, sceVu0FMATRIX m1, f32 rz) {
     sceVu0FVECTOR a;
     sceVu0FVECTOR b;
 
@@ -367,7 +368,8 @@ void MsRotMatrixZ(sceVu0FMATRIX m0, sceVu0FMATRIX m1, float rz) {
         : "r"(m0), "r"(m1), "r"(a), "r"(b));
 }
 
-void MsVectorPolar2Rect(sceVu0FVECTOR v0, sceVu0FVECTOR v1, float t0, float t1, float r) {
+// v0 = r * (cos t1 * cos t0, sin t1, cos t1 * sin t0, 0), plus v1.xyz when v1 isn't NULL
+void MsVectorPolar2Rect(sceVu0FVECTOR v0, sceVu0FVECTOR v1, f32 t0, f32 t1, f32 r) {
     sceVu0FVECTOR a;
     sceVu0FVECTOR b;
 
@@ -394,10 +396,12 @@ void MsVectorPolar2Rect(sceVu0FVECTOR v0, sceVu0FVECTOR v1, float t0, float t1, 
     asm __volatile__("sqc2 vf7, 0x0(%0)\n" : : "r"(v0));
 }
 
-void MsVectorRect2Polar(sceVu0FVECTOR v0, sceVu0FVECTOR v1, float* pa, float* pb, float* plen) {
-    sceVu0FVECTOR d;
-    sceVu0FVECTOR l;
-    float t;
+// inverse of MsVectorPolar2Rect for dir = v0 - v1 (v1 may be NULL); each output may be NULL;
+// prints "POL ERR" when the xz angle is outside +-20 pi
+void MsVectorRect2Polar(sceVu0FVECTOR v0, sceVu0FVECTOR v1, f32* t0, f32* t1, f32* r) {
+    sceVu0FVECTOR dir;
+    sceVu0FVECTOR len;
+    f32 ratio;
     u32 e;
 
     asm __volatile__(
@@ -420,53 +424,53 @@ void MsVectorRect2Polar(sceVu0FVECTOR v0, sceVu0FVECTOR v1, float* pa, float* pb
         "vaddq.y vf9, vf0, Q\n"
         "sqc2 vf9, 0x0(%3)\n"
         :
-        : "r"(v0), "r"(v1), "r"(d), "r"(l));
+        : "r"(v0), "r"(v1), "r"(dir), "r"(len));
 
-    if (pa != NULL) {
-        t = d[2] / d[0];
-        e = *(u32*)&t;
+    if (t0 != NULL) {
+        ratio = dir[2] / dir[0];
+        e = *(u32*)&ratio;
         e &= 0x7F800000;
 
         if (e == 0x7F800000) {
-            if (d[2] >= 0.0) {
-                *pa = (PI / 2);
+            if (dir[2] >= 0.0) {
+                *t0 = (PI / 2);
             } else {
-                *pa = -(PI / 2);
+                *t0 = -(PI / 2);
             }
-        } else if (d[0] > 0.0) {
-            *pa = atanf(t);
+        } else if (dir[0] > 0.0) {
+            *t0 = atanf(ratio);
         } else {
-            *pa = atanf(t) - PI;
+            *t0 = atanf(ratio) - PI;
         }
 
-        if (*pa < -(PI * 20) || *pa > (PI * 20)) {
-            printf("POL ERR : %f : %f / %f = %f : %x\n", *pa, d[2], d[0], t, e);
+        if (*t0 < -(PI * 20) || *t0 > (PI * 20)) {
+            printf("POL ERR : %f : %f / %f = %f : %x\n", *t0, dir[2], dir[0], ratio, e);
         }
     }
-    if (pb != NULL) {
-        t = d[1] / l[1];
-        e = *(u32*)&t;
+    if (t1 != NULL) {
+        ratio = dir[1] / len[1];
+        e = *(u32*)&ratio;
         e &= 0x7F800000;
 
         if (e == 0x7F800000) {
-            if (d[1] >= 0.0) {
-                *pb = (PI / 2);
+            if (dir[1] >= 0.0) {
+                *t1 = (PI / 2);
             } else {
-                *pb = -(PI / 2);
+                *t1 = -(PI / 2);
             }
-        } else if (l[1] > 0.0) {
-            *pb = atanf(t);
+        } else if (len[1] > 0.0) {
+            *t1 = atanf(ratio);
         } else {
-            *pb = atanf(t) - PI;
+            *t1 = atanf(ratio) - PI;
         }
     }
-    if (plen != NULL) {
-        if (0.0F <= l[0]) {
-            *plen = l[0];
+    if (r != NULL) {
+        if (0.0F <= len[0]) {
+            *r = len[0];
         } else {
-            *plen = -l[0];
-            if (pb != NULL) {
-                *pb = -*pb;
+            *r = -len[0];
+            if (t1 != NULL) {
+                *t1 = -*t1;
             }
         }
     }
@@ -494,7 +498,7 @@ void MsVectorScale(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {
 }
 
 // v0 *= t (xyzw): sceVu0ScaleVector(v0, v0, t) in place
-void MsMulVector(sceVu0FVECTOR v0, float t) {
+void MsMulVector(sceVu0FVECTOR v0, f32 t) {
     asm __volatile__(
         "lqc2 vf1, 0x0(%0)\n"
         "qmtc2 %1, vf2\n"
@@ -505,7 +509,7 @@ void MsMulVector(sceVu0FVECTOR v0, float t) {
 }
 
 // v0 /= q (xyzw): sceVu0DivVector(v0, v0, q) in place
-void MsDivVector(sceVu0FVECTOR v0, float q) {
+void MsDivVector(sceVu0FVECTOR v0, f32 q) {
     asm __volatile__(
         "lqc2 vf1, 0x0(%0)\n"
         "qmtc2 %1, vf2\n"
@@ -517,7 +521,8 @@ void MsDivVector(sceVu0FVECTOR v0, float q) {
         : "r"(v0), "r"(q));
 }
 
-void MsCameraMatrix(sceVu0FMATRIX m0, sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, float rz) {
+// view matrix for a camera at v0 looking at v1 with up vector v2, rolled by rz about the view axis
+void MsCameraMatrix(sceVu0FMATRIX m0, sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, f32 rz) {
     sceVu0FVECTOR a;
     sceVu0FVECTOR b;
 
@@ -627,6 +632,7 @@ void MsScreenMatrix(sceVu0FMATRIX m0, sceVu0FVECTOR* v0) {
         : "r"(m0), "r"(v0[1]), "r"(v0[2]), "r"(v0[3]), "r"(v0[5]), "r"(v0[4]), "r"(v0[7]));
 }
 
+// -1 when (x1, z1) lies on the negative side of (x0, z0) (cross product y < 0), else 0
 s32 MsVectorGetSide(f32 x0, f32 z0, f32 x1, f32 z1) {
     sceVu0FVECTOR a;
     sceVu0FVECTOR b;
