@@ -4,16 +4,21 @@
 #include "game/battle.h"
 
 typedef struct {
-    /* 0x00 */ u8 pad0[0x12 - 0x00];
+    /* 0x00 */ u8 pad0[0x10 - 0x00];
+    /* 0x10 */ s8 unk10;
+    /* 0x11 */ u8 pad11[0x12 - 0x11];
     /* 0x12 */ s8 unk12;
     /* 0x13 */ u8 pad13[0x25 - 0x13];
     /* 0x25 */ s8 unk25;
+    /* 0x26 */ u8 pad26[0x27 - 0x26];
+    /* 0x27 */ s8 unk27;
+    /* 0x28 */ u8 pad28[0x4B - 0x28];
+    /* 0x4B */ s8 unk4B;
+    /* 0x4C */ u8 pad4C[0xEC - 0x4C];
+    /* 0xEC */ s32 unkEC;
 } Unk00316F70;
 
 extern Unk00316F70 D_00316F70;
-extern s8 D_00316F80;
-extern s8 D_00316F97;
-extern s8 D_00316FBB;
 extern u8 D_00317074;
 extern s8 D_0031906D;
 extern s8 D_0031906E;
@@ -69,7 +74,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADE50);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE348);
 
-s8 func_001AE3B0(void) { return D_00316F80; }
+s8 func_001AE3B0(void) { return D_00316F70.unk10; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE3C0);
 
@@ -77,7 +82,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE3D0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE478);
 
-s8 func_001AE4E8(void) { return D_00316FBB; }
+s8 func_001AE4E8(void) { return D_00316F70.unk4B; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE4F8);
 
@@ -107,7 +112,7 @@ s32 func_001AEA58(void) { return func_001B4058() != 0; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AEA78);
 
-void func_001AEAD0(s32 arg0) { D_00316F97 = arg0 & 1; }
+void func_001AEAD0(s32 arg0) { D_00316F70.unk27 = arg0 & 1; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AEAE0);
 
@@ -119,7 +124,12 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF188);
 
 s8 func_001AF1B0(void) { return D_0031906D; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF1C0);
+s32 func_001AF1C0(void) {
+    if (D_00316F70.unk10) {
+        return D_00316F70.unkEC;
+    }
+    return 0;
+}
 
 u8 func_001AF1E8(void) { return D_00317074; }
 
