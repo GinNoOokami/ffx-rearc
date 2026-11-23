@@ -5,6 +5,7 @@
 
 extern s8 D_00316F80;
 extern s8 D_00316FBB;
+extern s8 D_0031906D;
 extern s8 D_0031906E;
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEA8);
@@ -94,7 +95,7 @@ s32 func_001AF180(void) { return 1; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF188);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF1B0);
+s8 func_001AF1B0(void) { return D_0031906D; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF1C0);
 
