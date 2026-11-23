@@ -1,7 +1,10 @@
 #include <math.h>
+#include <stdio.h>
 #include <sdk/libvu0.h>
 
 #include "common.h"
+
+#define PI 3.14159265358979323846F
 
 // m0 = m1 * m2: same result as sceVu0MulMatrix(m0, m1, m2), unrolled
 void MsMulMatrix(sceVu0FMATRIX m0, sceVu0FMATRIX m1, sceVu0FMATRIX m2) {
@@ -391,7 +394,83 @@ void MsVectorPolar2Rect(sceVu0FVECTOR v0, sceVu0FVECTOR v1, float t0, float t1, 
     asm __volatile__("sqc2 vf7, 0x0(%0)\n" : : "r"(v0));
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC6E8);
+void MsVectorRect2Polar(sceVu0FVECTOR v0, sceVu0FVECTOR v1, float* pa, float* pb, float* plen) {
+    sceVu0FVECTOR d;
+    sceVu0FVECTOR l;
+    float t;
+    u32 e;
+
+    asm __volatile__(
+        "lqc2 vf6, 0x0(%0)\n"
+        "beqz %1, 1f\n"
+        "lqc2 vf5, 0x0(%1)\n"
+        "vsub.xyzw vf6, vf6, vf5\n"
+        "1:\n"
+        "sqc2 vf6, 0x0(%2)\n"
+        "vmul.xyz vf7, vf6, vf6\n"
+        "vmove.xz vf8, vf7\n"
+        "vaddy.x vf7, vf7, vf7\n"
+        "vaddz.x vf7, vf7, vf7\n"
+        "vsqrt Q, vf7x\n"
+        "vaddz.x vf8, vf8, vf8\n"
+        "vwaitq\n"
+        "vaddq.x vf9, vf0, Q\n"
+        "vsqrt Q, vf8x\n"
+        "vwaitq\n"
+        "vaddq.y vf9, vf0, Q\n"
+        "sqc2 vf9, 0x0(%3)\n"
+        :
+        : "r"(v0), "r"(v1), "r"(d), "r"(l));
+
+    if (pa != NULL) {
+        t = d[2] / d[0];
+        e = *(u32*)&t;
+        e &= 0x7F800000;
+
+        if (e == 0x7F800000) {
+            if (d[2] >= 0.0) {
+                *pa = (PI / 2);
+            } else {
+                *pa = -(PI / 2);
+            }
+        } else if (d[0] > 0.0) {
+            *pa = atanf(t);
+        } else {
+            *pa = atanf(t) - PI;
+        }
+
+        if (*pa < -(PI * 20) || *pa > (PI * 20)) {
+            printf("POL ERR : %f : %f / %f = %f : %x\n", *pa, d[2], d[0], t, e);
+        }
+    }
+    if (pb != NULL) {
+        t = d[1] / l[1];
+        e = *(u32*)&t;
+        e &= 0x7F800000;
+
+        if (e == 0x7F800000) {
+            if (d[1] >= 0.0) {
+                *pb = (PI / 2);
+            } else {
+                *pb = -(PI / 2);
+            }
+        } else if (l[1] > 0.0) {
+            *pb = atanf(t);
+        } else {
+            *pb = atanf(t) - PI;
+        }
+    }
+    if (plen != NULL) {
+        if (0.0F <= l[0]) {
+            *plen = l[0];
+        } else {
+            *plen = -l[0];
+            if (pb != NULL) {
+                *pb = -*pb;
+            }
+        }
+    }
+}
 
 // v0 = (v0 - v1) * v2 + v1, per component (scale v0 about v1); v1 may be NULL
 void MsVectorScale(sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2) {

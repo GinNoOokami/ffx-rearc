@@ -123,6 +123,8 @@ segments:
     - [0x46BC20, rodata, 56BC20]
     - [0x46BD78, .rodata, lib/sa_task]
     - [0x46BDA0, rodata, 56BDA0]
+    - [0x46DB80, .rodata, game/battle/1AC068]
+    - [0x46DBA2, pad, 56DBA2] # the .rodata after it starts 16-aligned; subalign 8 can't express that
     - [0x46DBB0, .rodata, game/battle/1ACEA8]
     - [0x46DDE0, rodata, 56DDE0]
     - [0x4733C8, .rodata, lib/decode]
