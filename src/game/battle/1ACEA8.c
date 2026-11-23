@@ -9,6 +9,17 @@ typedef struct {
 } UnkStub1;
 
 typedef struct {
+    /* 0x00 */ void* unk0;
+    /* 0x04 */ void* unk4;
+    /* 0x08 */ void* unk8;
+    /* 0x0C */ void* unkC;
+    /* 0x10 */ void* unk10;
+    /* 0x14 */ void* unk14;
+    /* 0x18 */ void* unk18;
+    /* 0x1C */ void* unk1C;
+} UnkStub2; // size: 0x20
+
+typedef struct {
     /* 0x0000 */ sceVu0FVECTOR unk0; // map center?
     /* 0x0010 */ s8 unk10;
     /* 0x0011 */ u8 pad11[0x12 - 0x11];
@@ -19,9 +30,10 @@ typedef struct {
     /* 0x0027 */ s8 unk27;
     /* 0x0028 */ u8 pad28[0x4B - 0x28];
     /* 0x004B */ s8 unk4B;
-    /* 0x004C */ u8 pad4C[0xEC - 0x4C];
-    /* 0x00EC */ s32 unkEC;
-    /* 0x00F0 */ u8 padF0[0x104 - 0x0F0];
+    /* 0x004C */ u8 pad4C[0x00B4 - 0x004C];
+    /* 0x00B4 */ UnkStub2 unkB4;
+    /* 0x00D4 */ UnkStub2 unkD4;
+    /* 0x00F4 */ u8 padF4[0x104 - 0x0F4];
     /* 0x0104 */ s8 unk104;
     /* 0x0105 */ s8 unk105;
     /* 0x0106 */ u8 pad106[0x108 - 0x106];
@@ -159,9 +171,9 @@ void MsGetMapCenter(sceVu0FVECTOR arg0) {
 
 s8 func_001AF1B0(void) { return D_00316F70.unk20FD; }
 
-s32 func_001AF1C0(void) {
+void* func_001AF1C0(void) {
     if (D_00316F70.unk10) {
-        return D_00316F70.unkEC;
+        return D_00316F70.unkD4.unk18;
     }
     return 0;
 }
@@ -187,4 +199,9 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF4E8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF7E8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF830);
+void MsBtlSystemDataSet(void) {
+    D_00316F70.unkB4 = D_00316F70.unkD4;
+
+    D_00316F70.unk10 = 0;
+    D_00316F70.unkD4.unk4 = NULL;
+}
