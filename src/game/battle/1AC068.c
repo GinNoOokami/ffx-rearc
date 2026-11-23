@@ -517,7 +517,78 @@ void MsDivVector(sceVu0FVECTOR v0, float q) {
         : "r"(v0), "r"(q));
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001ACA28);
+void MsCameraMatrix(sceVu0FMATRIX m0, sceVu0FVECTOR v0, sceVu0FVECTOR v1, sceVu0FVECTOR v2, float rz) {
+    sceVu0FVECTOR a;
+    sceVu0FVECTOR b;
+
+    a[0] = cosf(rz);
+    a[1] = sinf(rz);
+    b[0] = -a[1];
+    b[1] = a[0];
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf5, 0x0(%2)\n"
+        "lqc2 vf8, 0x0(%3)\n"
+        "vsub.xyz vf6, vf5, vf4\n"
+        "vmul.xyz vf7, vf6, vf6\n"
+        "vaddy.x vf7, vf7, vf7\n"
+        "vaddz.x vf7, vf7, vf7\n"
+        "vrsqrt Q, vf0w, vf7x\n"
+        "vwaitq\n"
+        "vmulq.xyz vf6, vf6, Q\n"
+        "vopmula.xyz ACC, vf6, vf8\n"
+        "vopmsub.xyz vf9, vf8, vf6\n"
+        "vmul.xyz vf7, vf9, vf9\n"
+        "vaddy.x vf7, vf7, vf7\n"
+        "vaddz.x vf7, vf7, vf7\n"
+        "vrsqrt Q, vf0w, vf7x\n"
+        "vwaitq\n"
+        "vmulq.xyz vf9, vf9, Q\n"
+        "vopmula.xyz ACC, vf6, vf9\n"
+        "vopmsub.xyz vf10, vf9, vf6\n"
+        "vmul.xyz vf7, vf10, vf10\n"
+        "vaddy.x vf7, vf7, vf7\n"
+        "vaddz.x vf7, vf7, vf7\n"
+        "vrsqrt Q, vf0w, vf7x\n"
+        "vwaitq\n"
+        "vmulq.xyz vf10, vf10, Q\n"
+        "vsub.w vf6, vf6, vf6\n"
+        "vsub.w vf9, vf9, vf9\n"
+        "vsub.w vf10, vf10, vf10\n"
+        "vmove.xyzw vf7, vf9\n"
+        "vmove.xyzw vf8, vf10\n"
+        "vaddx.y vf9, vf0, vf10\n"
+        "vaddx.z vf9, vf0, vf6\n"
+        "vaddy.x vf10, vf0, vf7\n"
+        "vaddy.z vf10, vf0, vf6\n"
+        "vaddz.x vf6, vf0, vf7\n"
+        "vaddz.y vf6, vf0, vf8\n"
+        "vmulax.xyzw ACC, vf9, vf4\n"
+        "vmadday.xyzw ACC, vf10, vf4\n"
+        "vmaddz.xyzw vf11, vf6, vf4\n"
+        "vsub.xyz vf12, vf0, vf11\n"
+        "vmove.w vf12, vf0\n"
+        "lqc2 vf4, 0x0(%4)\n"
+        "lqc2 vf5, 0x0(%5)\n"
+        "vmulax.xy ACC, vf4, vf9\n"
+        "vmaddy.xy vf8, vf5, vf9\n"
+        "vmove.zw vf8, vf9\n"
+        "sqc2 vf8, 0x0(%0)\n"
+        "vmulax.xy ACC, vf4, vf10\n"
+        "vmaddy.xy vf9, vf5, vf10\n"
+        "vmove.zw vf9, vf10\n"
+        "sqc2 vf9, 0x10(%0)\n"
+        "vmulax.xy ACC, vf4, vf6\n"
+        "vmaddy.xy vf10, vf5, vf6\n"
+        "vmove.zw vf10, vf6\n"
+        "sqc2 vf10, 0x20(%0)\n"
+        "vmulax.xy ACC, vf4, vf12\n"
+        "vmaddy.xy vf11, vf5, vf12\n"
+        "vmove.zw vf11, vf12\n"
+        "sqc2 vf11, 0x30(%0)\n"
+        :
+        : "r"(m0), "r"(v0), "r"(v1), "r"(v2), "r"(a), "r"(b));
+}
 
 // builds a matrix from entries 1-5 and 7 of its vec array: x/y scales divided by v[5].z/v[5].w, and a summed xy offset
 void MsScreenMatrix(sceVu0FMATRIX m0, sceVu0FVECTOR* v0) {
