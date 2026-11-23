@@ -231,7 +231,32 @@ void func_001AC2E0(sceVu0FMATRIX m0, sceVu0FMATRIX m1, sceVu0FVECTOR v0) {
         : "r"(m0), "r"(m1), "r"(v0));
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC338);
+f32 MsRotTransPers(sceVu0IVECTOR v0, sceVu0FMATRIX m0, sceVu0FVECTOR v1) {
+    sceVu0FVECTOR v;
+
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf5, 0x10(%1)\n"
+        "lqc2 vf6, 0x20(%1)\n"
+        "lqc2 vf7, 0x30(%1)\n"
+        "lqc2 vf8, 0x0(%2)\n"
+        "vmulax.xyzw ACC, vf4, vf8\n"
+        "vmadday.xyzw ACC, vf5, vf8\n"
+        "vmaddaz.xyzw ACC, vf6, vf8\n"
+        "vmaddw.xyzw vf12, vf7, vf8\n"
+        "vdiv Q, vf0w, vf12w\n"
+        "vwaitq\n"
+        "vmulq.xyz vf12, vf12, Q\n"
+        "sqc2 vf12, 0x0(%0)\n"
+        :
+        : "r"(v), "r"(m0), "r"(v1));
+
+    v0[0] = v[0] * 16.0;
+    v0[1] = v[1] * 16.0;
+    v0[2] = v[2];
+    v0[3] = v[3];
+    return 1.0F / v[3];
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC408);
 
