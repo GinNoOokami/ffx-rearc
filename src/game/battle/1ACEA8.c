@@ -6,8 +6,10 @@
 #include "extern.h"
 
 typedef struct {
-    /* 0x0*/ s16 unk0;
-} UnkStub1;
+    /* 0x0 */ s16 unk0;
+    /* 0x2 */ u8 pad2[0x6 - 0x2];
+    /* 0x6 */ char unk6[8];
+} UnkEntry1; // size:0xE
 
 typedef struct {
     /* 0x00 */ void* unk0;
@@ -18,7 +20,7 @@ typedef struct {
     /* 0x14 */ void* unk14;
     /* 0x18 */ void* unk18;
     /* 0x1C */ void* unk1C;
-} UnkStub2; // size: 0x20
+} UnkStub2; // size:0x20
 
 typedef struct {
     /* 0x0000 */ f32 unk0[4]; // map center?
@@ -33,7 +35,9 @@ typedef struct {
     /* 0x004B */ s8 unk4B;
     /* 0x004C */ u8 pad4C[0x00B4 - 0x004C];
     /* 0x00B4 */ UnkStub2 unkB4[2];
-    /* 0x00F4 */ u8 padF4[0x104 - 0x0F4];
+    /* 0x00F4 */ u8 padF4[0x00F8 - 0x00F4];
+    /* 0x00F8 */ UnkEntry1* unkF8;
+    /* 0x00FC */ u8 padFC[0x0104 - 0x00FC];
     /* 0x0104 */ s8 unk104;
     /* 0x0105 */ s8 unk105;
     /* 0x0106 */ u8 pad106[0x108 - 0x106];
@@ -42,12 +46,14 @@ typedef struct {
     /* 0x0110 */ f32 unk110;
     /* 0x0114 */ f32 unk114;
     /* 0x0118 */ u8 pad118[0x0120 - 0x0118];
-    /* 0x0120 */ UnkStub1* unk120;
+    /* 0x0120 */ UnkEntry1* unk120;
     /* 0x0124 */ u8 pad124[0x012C - 0x0124];
     /* 0x012C */ u8* unk12C;
     /* 0x0130 */ u8 pad130[0x15C8 - 0x0130];
     /* 0x15C8 */ void* unk15C8; // buffer a battle script command allocates?
-    /* 0x15CC */ u8 pad15CC[0x20FD - 0x15CC];
+    /* 0x15CC */ u8 pad15CC[0x1986 - 0x15CC];
+    /* 0x1986 */ s16 unk1986;
+    /* 0x1988 */ u8 pad1988[0x20FD - 0x1988];
     /* 0x20FD */ s8 unk20FD;
     /* 0x20FE */ s8 unk20FE;
     /* 0x20FF */ u8 pad20FF[0x212D - 0x20FF];
@@ -186,7 +192,12 @@ s32 MsBattleCheck(void) {
 
 s32 func_001AEA58(void) { return func_001B4058() != 0; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AEA78);
+s32 MsBattleGetNum(void) {
+    if (MsBattleGetStatus()) {
+        return D_00316F70.unkF8[D_00316F70.unk1986].unk0 << 16 | D_00316F70.unk12C[0];
+    }
+    return 0;
+}
 
 void func_001AEAD0(s32 arg0) { D_00316F70.unk27 = arg0 & 1; }
 
