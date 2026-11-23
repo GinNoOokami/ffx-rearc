@@ -3,6 +3,14 @@
 #include "devkit.h"
 #include "game/battle.h"
 
+typedef struct {
+    /* 0x00 */ u8 pad0[0x12 - 0x00];
+    /* 0x12 */ s8 unk12;
+    /* 0x13 */ u8 pad13[0x25 - 0x13];
+    /* 0x25 */ s8 unk25;
+} Unk00316F70;
+
+extern Unk00316F70 D_00316F70;
 extern s8 D_00316F80;
 extern s8 D_00316F97;
 extern s8 D_00316FBB;
@@ -77,7 +85,15 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE7A8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE858);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE8E8);
+s8 func_001AE8E8(void) {
+    s8 value = D_00316F70.unk12;
+
+    if (D_00316F70.unk25 == 0) {
+        D_00316F70.unk12 = 0;
+    }
+
+    return value;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE908);
 
