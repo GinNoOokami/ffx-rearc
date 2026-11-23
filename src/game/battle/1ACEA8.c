@@ -4,22 +4,29 @@
 #include "game/battle.h"
 
 typedef struct {
-    /* 0x00 */ u8 pad0[0x10 - 0x00];
-    /* 0x10 */ s8 unk10;
-    /* 0x11 */ u8 pad11[0x12 - 0x11];
-    /* 0x12 */ s8 unk12;
-    /* 0x13 */ u8 pad13[0x25 - 0x13];
-    /* 0x25 */ s8 unk25;
-    /* 0x26 */ u8 pad26[0x27 - 0x26];
-    /* 0x27 */ s8 unk27;
-    /* 0x28 */ u8 pad28[0x4B - 0x28];
-    /* 0x4B */ s8 unk4B;
-    /* 0x4C */ u8 pad4C[0xEC - 0x4C];
-    /* 0xEC */ s32 unkEC;
+    /* 0x000 */ u8 pad0[0x10 - 0x00];
+    /* 0x010 */ s8 unk10;
+    /* 0x011 */ u8 pad11[0x12 - 0x11];
+    /* 0x012 */ s8 unk12;
+    /* 0x013 */ u8 pad13[0x25 - 0x13];
+    /* 0x025 */ s8 unk25;
+    /* 0x026 */ u8 pad26[0x27 - 0x26];
+    /* 0x027 */ s8 unk27;
+    /* 0x028 */ u8 pad28[0x4B - 0x28];
+    /* 0x04B */ s8 unk4B;
+    /* 0x04C */ u8 pad4C[0xEC - 0x4C];
+    /* 0x0EC */ s32 unkEC;
+    /* 0x0F0 */ u8 padF0[0x104 - 0x0F0];
+    /* 0x104 */ s8 unk104;
+    /* 0x105 */ s8 unk105;
+    /* 0x106 */ u8 pad106[0x108 - 0x106];
+    /* 0x108 */ f32 unk108;
+    /* 0x10C */ f32 unk10C;
+    /* 0x110 */ f32 unk110;
+    /* 0x114 */ f32 unk114;
 } Unk00316F70;
 
 extern Unk00316F70 D_00316F70;
-extern u8 D_00317074;
 extern s8 D_0031906D;
 extern s8 D_0031906E;
 
@@ -40,7 +47,17 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD180);
 
 void func_001AD880(void) { func_001CEC20(); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD888);
+void func_001AD888(s32 arg0) {
+    if (arg0) {
+        D_00316F70.unk104 = 0;
+        D_00316F70.unk105 = 0;
+    }
+    
+    D_00316F70.unk108 = 0.0F;
+    D_00316F70.unk10C = 0.0F;
+    D_00316F70.unk110 = 1.0F;
+    D_00316F70.unk114 = 1.0F;
+}
 
 s8 func_001AD8C0(void) { return D_0031906E; }
 
@@ -131,7 +148,7 @@ s32 func_001AF1C0(void) {
     return 0;
 }
 
-u8 func_001AF1E8(void) { return D_00317074; }
+u8 func_001AF1E8(void) { return D_00316F70.unk104; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF1F8);
 
