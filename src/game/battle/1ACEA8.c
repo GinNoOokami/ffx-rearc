@@ -55,6 +55,8 @@ typedef struct {
 extern s8 D_00316F60[];        // menu text IDs the battle loader reads, -1 ends?
 extern Unk00316F70 D_00316F70; // Switch btl?
 
+s8 func_001AE3B0(void);
+
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEA8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEB8);
@@ -110,7 +112,12 @@ void func_001ADDF0(void) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADE18);
+void MsBattleCursorCalc(void) {
+    if (func_001AE3B0()) {
+        func_001D8038();
+        func_001D83D0();
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADE50);
 

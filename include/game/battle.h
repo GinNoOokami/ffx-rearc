@@ -30,6 +30,8 @@ s32 brnd(s32 stream);
 // battle core, not split yet
 s32 func_001B4058();
 void func_001CEC20(void);
+void func_001D8038(void);                // Switch MsCalcCursorPos?
+void func_001D83D0(void);                // Switch MsNumberDrawProcess?
 /*?*/ void func_001DBAA8(s8, /*?*/ s32); // Switch MsMenuReadText?
 
 #endif
