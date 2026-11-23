@@ -3,6 +3,7 @@
 
 /*?*/ void func_001CEC20(); /* extern */
 
+extern s8 D_00316F80;
 extern s8 D_0031906E;
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEA8);
@@ -52,7 +53,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADE50);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE348);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE3B0);
+s8 func_001AE3B0(void) { return D_00316F80; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE3C0);
 
