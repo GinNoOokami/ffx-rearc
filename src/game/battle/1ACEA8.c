@@ -55,7 +55,7 @@ typedef struct {
 extern s8 D_00316F60[];        // menu text IDs the battle loader reads, -1 ends?
 extern Unk00316F70 D_00316F70; // Switch btl?
 
-s8 func_001AE3B0(void);
+s8 MsBattleGetStatus(void);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEA8);
 
@@ -113,7 +113,7 @@ void func_001ADDF0(void) {
 }
 
 void MsBattleCursorCalc(void) {
-    if (func_001AE3B0()) {
+    if (MsBattleGetStatus()) {
         func_001D8038();
         func_001D83D0();
     }
@@ -123,7 +123,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADE50);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE348);
 
-s8 func_001AE3B0(void) { return D_00316F70.unk10; }
+s8 MsBattleGetStatus(void) { return D_00316F70.unk10; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE3C0);
 
@@ -156,7 +156,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE950);
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE988);
 
 s32 MsBattleCheck(void) {
-    if (func_001AE3B0() || D_00316F70.unk12) {
+    if (MsBattleGetStatus() || D_00316F70.unk12) {
         return 1;
     }
     return 0;
