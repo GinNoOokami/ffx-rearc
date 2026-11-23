@@ -72,7 +72,7 @@ C_FILES := $(shell find src -name '*.c' 2>/dev/null)
 HASM_FILES := $(shell find src -name '*.s' 2>/dev/null)
 O_FILES := $(patsubst %.s,$(BUILD_DIR)/%.s.o,$(S_FILES) $(HASM_FILES)) $(patsubst %.c,$(BUILD_DIR)/%.c.o,$(C_FILES))
 
-.PHONY: all build split-if-stale build-after-split check expected extract split format clean distclean
+.PHONY: all build split-if-stale build-after-split check expected extract split overlaps format clean distclean
 all: build
 
 # Everything in one command: re-split if splat's inputs changed, then build, check, refresh
@@ -170,6 +170,11 @@ $(ELF): $(O_FILES) $(LD_SCRIPT) $(UNDEF_SYMS)
 
 $(IMAGE): $(ELF)
 	$(OBJCOPY) -O binary $< $@
+
+# Globals the C declares whose byte ranges overlap (a D_ label left over inside a struct, say),
+# with sizes from the compiler and addresses from the map of a fresh link.
+overlaps: $(ELF)
+	@$(PYTHON) tools/symoverlap.py $(ELF:.elf=.map)
 
 # Formatting: clang-format (.clang-format) for our C, black for our Python; both pinned in
 # requirements.txt. Black skips git-ignored paths such as tools/cc/.

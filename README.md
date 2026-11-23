@@ -43,6 +43,10 @@ make          # disassemble, rebuild and check it matches (prints "…SLPS_250.8
 
 `make` disassembles again by itself after a change to the splat config or `symbol_addrs.txt`.
 
+```bash
+make overlaps # list declared globals whose byte ranges overlap (e.g. a D_ symbol inside a struct)
+```
+
 ### Docker
 
 On an x86-64 machine, build the environment once (and again after changing its dependencies):
