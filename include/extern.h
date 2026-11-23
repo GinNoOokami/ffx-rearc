@@ -28,6 +28,7 @@ u32 func_00173A98();
 void func_00179058(s32, const char*, const char*, ...);
 
 // 0x1EF7D8- UI layer
+s32 func_001B4058();
 /*?*/ void func_00202228(/*?*/ u32);
 void func_00209738(void); // Switch TOInit (same call in TkInit)?
 /*?*/ void func_0020A738();
