@@ -25,13 +25,14 @@ typedef struct {
     /* 0x010C */ f32 unk10C;
     /* 0x0110 */ f32 unk110;
     /* 0x0114 */ f32 unk114;
-    /* 0x0118 */ u8 pad118[0x212D - 0x0118];
+    /* 0x0118 */ u8 pad118[0x20FD - 0x0118];
+    /* 0x20FD */ s8 unk20FD;
+    /* 0x20FE */ s8 unk20FE;
+    /* 0x20FF */ u8 pad20FF[0x212D - 0x20FF];
     /* 0x212D */ s8 unk212D; // map center set?
 } Unk00316F70;
 
 extern Unk00316F70 D_00316F70; // Switch btl?
-extern s8 D_0031906D;
-extern s8 D_0031906E;
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEA8);
 
@@ -62,7 +63,7 @@ void func_001AD888(s32 arg0) {
     D_00316F70.unk114 = 1.0F;
 }
 
-s8 func_001AD8C0(void) { return D_0031906E; }
+s8 func_001AD8C0(void) { return D_00316F70.unk20FE; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD8D0);
 
@@ -148,7 +149,7 @@ void MsGetMapCenter(sceVu0FVECTOR arg0) {
     }
 }
 
-s8 func_001AF1B0(void) { return D_0031906D; }
+s8 func_001AF1B0(void) { return D_00316F70.unk20FD; }
 
 s32 func_001AF1C0(void) {
     if (D_00316F70.unk10) {
