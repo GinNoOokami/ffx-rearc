@@ -11,7 +11,7 @@ typedef struct {
 
 typedef struct {
     /* 0x00 */ void* unk0;
-    /* 0x04 */ void* unk4;
+    /* 0x04 */ void* unk4; // loaded battle data file ("btlbin")?
     /* 0x08 */ void* unk8;
     /* 0x0C */ void* unkC;
     /* 0x10 */ void* unk10;
@@ -32,8 +32,7 @@ typedef struct {
     /* 0x0028 */ u8 pad28[0x4B - 0x28];
     /* 0x004B */ s8 unk4B;
     /* 0x004C */ u8 pad4C[0x00B4 - 0x004C];
-    /* 0x00B4 */ UnkStub2 unkB4;
-    /* 0x00D4 */ UnkStub2 unkD4;
+    /* 0x00B4 */ UnkStub2 unkB4[2];
     /* 0x00F4 */ u8 padF4[0x104 - 0x0F4];
     /* 0x0104 */ s8 unk104;
     /* 0x0105 */ s8 unk105;
@@ -111,7 +110,15 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADB40);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADCA0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADD68);
+// MsBattleFreeData?
+void func_001ADD68(s32 slot) {
+    void* buf = D_00316F70.unkB4[slot].unk4;
+
+    if (buf != NULL) {
+        Mem_Free(buf, 5);
+        D_00316F70.unkB4[slot].unk4 = NULL;
+    }
+}
 
 // MsBtlFreeScriptMem?
 void func_001ADDB0(void) {
@@ -201,7 +208,7 @@ s8 func_001AF1B0(void) { return D_00316F70.unk20FD; }
 
 void* func_001AF1C0(void) {
     if (D_00316F70.unk10) {
-        return D_00316F70.unkD4.unk18;
+        return D_00316F70.unkB4[1].unk18;
     }
     return 0;
 }
@@ -238,8 +245,8 @@ s32 func_001AF7E8(s32 arg0) {
 }
 
 void MsBtlSystemDataSet(void) {
-    D_00316F70.unkB4 = D_00316F70.unkD4;
+    D_00316F70.unkB4[0] = D_00316F70.unkB4[1];
 
     D_00316F70.unk10 = 0;
-    D_00316F70.unkD4.unk4 = NULL;
+    D_00316F70.unkB4[1].unk4 = NULL;
 }
