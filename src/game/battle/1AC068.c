@@ -294,7 +294,40 @@ void MsRotMatrixX(sceVu0FMATRIX m0, sceVu0FMATRIX m1, float rx) {
         : "r"(m0), "r"(m1), "r"(a), "r"(b));
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC4C0);
+void MsRotMatrixY(sceVu0FMATRIX m0, sceVu0FMATRIX m1, float ry) {
+    sceVu0FVECTOR a;
+    sceVu0FVECTOR b;
+
+    a[0] = cosf(ry);
+    a[2] = sinf(ry);
+    b[0] = -a[2];
+    b[2] = a[0];
+    asm __volatile__(
+        "lqc2 vf4, 0x0(%1)\n"
+        "lqc2 vf5, 0x10(%1)\n"
+        "lqc2 vf6, 0x20(%1)\n"
+        "lqc2 vf7, 0x30(%1)\n"
+        "lqc2 vf8, 0x0(%2)\n"
+        "lqc2 vf9, 0x0(%3)\n"
+        "vmulax.xz ACC, vf8, vf4\n"
+        "vmaddz.xz vf10, vf9, vf4\n"
+        "vmove.yw vf10, vf4\n"
+        "sqc2 vf10, 0x0(%0)\n"
+        "vmulax.xz ACC, vf8, vf5\n"
+        "vmaddz.xz vf11, vf9, vf5\n"
+        "vmove.yw vf11, vf5\n"
+        "sqc2 vf11, 0x10(%0)\n"
+        "vmulax.xz ACC, vf8, vf6\n"
+        "vmaddz.xz vf12, vf9, vf6\n"
+        "vmove.yw vf12, vf6\n"
+        "sqc2 vf12, 0x20(%0)\n"
+        "vmulax.xz ACC, vf8, vf7\n"
+        "vmaddz.xz vf13, vf9, vf7\n"
+        "vmove.yw vf13, vf7\n"
+        "sqc2 vf13, 0x30(%0)\n"
+        :
+        : "r"(m0), "r"(m1), "r"(a), "r"(b));
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1AC068", func_001AC578);
 
