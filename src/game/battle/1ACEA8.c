@@ -70,6 +70,7 @@ extern Unk00316F70 D_00316F70; // Switch btl?
 extern s32 D_0065FA40;
 
 s8 MsBattleGetStatus(void);
+s32 func_001AE348(s32 arg0, s32 fid);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEA8);
 
@@ -153,7 +154,15 @@ void MsBattleCursorCalc(void) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADE50);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE348);
+// MsGetBtlFileSize?
+s32 func_001AE348(s32 arg0, s32 fid) {
+    if (arg0) {
+        return MsGetFileSize(14, 11, fid);
+    }
+
+    GetCD()->group_set(14);
+    return GetCD()->file_size_get(fid);
+}
 
 s8 MsBattleGetStatus(void) { return D_00316F70.unk10; }
 
