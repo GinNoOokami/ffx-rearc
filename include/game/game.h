@@ -6,6 +6,7 @@
 // Game code that isn't SDK, platform or shared-library code, and isn't owned by one system.
 
 // game state: save data, events, key items (code inside the battle block, called game-wide)
+s32 func_001BD1A0(void);
 s32 func_001BD228(void);
 void func_001BD278(s32); // Switch MsSetSaveConfigEnglish (same call in TkInitSaveWork)?
 typedef struct {

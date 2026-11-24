@@ -3,6 +3,8 @@
 #include "devkit.h"
 #include "game/atel.h"
 #include "game/battle.h"
+#include "game/game.h"
+#include "lib/libmscd.h"
 #include "mem.h"
 #include "extern.h"
 
@@ -290,7 +292,24 @@ s32 MsGetBattleScene(void) {
     return result;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF238);
+// Larger of the file sizes in both groups, so one buffer fits either; altGroup stays selected while en-voice flag set?
+s32 MsGetFileSize(s32 group, s32 altGroup, s32 fid) {
+    s32 size;
+    s32 altSize = 0;
+
+    GetCD()->group_set(group);
+    size = GetCD()->file_size_get(fid);
+
+    if (func_001BD1A0()) {
+        GetCD()->group_set(altGroup);
+        altSize = GetCD()->file_size_get(fid);
+
+        if (func_001BD228() == 0) {
+            GetCD()->group_set(group);
+        }
+    }
+    return altSize < size ? size : altSize;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF310);
 
