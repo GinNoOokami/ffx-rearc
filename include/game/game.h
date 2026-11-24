@@ -6,9 +6,10 @@
 // Game code that isn't SDK, platform or shared-library code, and isn't owned by one system.
 
 // game state: save data, events, key items (code inside the battle block, called game-wide)
-s32 func_001BD1A0(void);
-s32 func_001BD228(void);
+s32 func_001BD1A0(void); // Switch MsGetCheckEnglish?
+s32 func_001BD228(void); // Switch MsGetSaveConfigEnglish?
 void func_001BD278(s32); // Switch MsSetSaveConfigEnglish (same call in TkInitSaveWork)?
+s32 func_001BDC98(s32);  // Switch MsGetSavePlyJoin?
 typedef struct {
     /* 0x000 */ u16 nowJumpId;
     /* 0x002 */ u16 lastJumpId;
@@ -67,12 +68,24 @@ typedef struct {
 EventSave* func_001BE200(void); // returns &D_00319150
 s32 func_001BE3B8(void);        // returns D_0031CE64
 
+#define SAVE_PLAYER_COUNT 18
+// Entries of D_0031E71C (SAVE_PLAYER_COUNT), returned by func_001BE710.
+typedef struct {
+    /* 0x00 */ u8 unk0[0x4C];
+    /* 0x4C */ u16 unk4C; // bit 15: HP Stroll?
+    /* 0x4E */ u16 unk4E; // bit 0: MP Stroll?
+    /* 0x50 */ u8 pad50[0x94 - 0x50];
+} SavePlayer;                   // size:0x94
+SavePlayer* func_001BE710(s32); // Switch MsGetSavePlayerPtr?
+
 // Flags word D_0031CE5C, read and written one bit at a time (bit 16 by func_001BD228).
 typedef struct {
     u32 unk0_0 : 7;
     u32 unk0_7 : 1;
 } Unk0031CE5C;
 Unk0031CE5C* func_001BF2B8(void); // returns &D_0031CE5C
+void func_001BF338(s32, s32);     // Switch MsSaveAddHP?
+void func_001BF388(s32, s32);     // Switch MsSaveAddMP?
 void func_001DD808(/*?*/ s32);
 void func_001DD860(/*?*/ s32);
 

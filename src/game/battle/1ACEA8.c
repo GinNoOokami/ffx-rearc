@@ -48,7 +48,8 @@ typedef struct {
     /* 0x010C */ f32 unk10C;
     /* 0x0110 */ f32 unk110;
     /* 0x0114 */ f32 unk114;
-    /* 0x0118 */ u8 pad118[0x0120 - 0x0118];
+    /* 0x0118 */ f32 walkDist;      // walked since the last HP/MP Stroll tick?
+    /* 0x011C */ f32 walkStep;      // distance per tick?
     /* 0x0120 */ UnkEntry1* unk120; // current field entry?
     /* 0x0124 */ u8 pad124[0x012C - 0x0124];
     /* 0x012C */ u8* unk12C; // encounter number?
@@ -229,7 +230,28 @@ s8 MsBattleGetMapCircleOn(void) { return D_00316F70.unk4B; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE4F8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE7A8);
+void MsWalkAbilityProcess(f32 dist) {
+    s32 i;
+
+    D_00316F70.walkDist += dist;
+    if (D_00316F70.walkStep < D_00316F70.walkDist) {
+        D_00316F70.walkDist = 0.0F;
+
+        for (i = 0; i < SAVE_PLAYER_COUNT; i++) {
+            if (func_001BDC98(i)) {
+                SavePlayer* player = func_001BE710(i);
+
+                if (player->unk4C >> 15) {
+                    func_001BF338(i, 1);
+                }
+
+                if (player->unk4E & 1) {
+                    func_001BF388(i, 1);
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE858);
 
