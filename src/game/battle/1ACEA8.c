@@ -134,7 +134,7 @@ void func_001ADDB0(void) {
     }
 }
 
-void func_001ADDF0(void) {
+void MsBattleDraw(void) {
     if (FFXIsDebug()) {
         func_2038578();
     }
@@ -205,7 +205,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AEAE0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AED38);
 
-s32 func_001AF180(void) { return 1; }
+s32 MsBattleGetChrDisposeFlag(void) { return 1; }
 
 void MsGetMapCenter(sceVu0FVECTOR arg0) {
     if (D_00316F70.unk212D == 0) {
@@ -215,16 +215,16 @@ void MsGetMapCenter(sceVu0FVECTOR arg0) {
     }
 }
 
-s8 func_001AF1B0(void) { return D_00316F70.unk20FD; }
+s8 MsBattleCursorType(void) { return D_00316F70.unk20FD; }
 
-void* func_001AF1C0(void) {
+void* MsBattleGetFontAddress(void) {
     if (D_00316F70.unk10) {
         return D_00316F70.unkB4[1].unk18;
     }
     return 0;
 }
 
-u8 func_001AF1E8(void) { return D_00316F70.unk104; }
+u8 MsGetEncountType(void) { return D_00316F70.unk104; }
 
 s32 MsGetBattleScene(void) {
     s32 result = 0;
