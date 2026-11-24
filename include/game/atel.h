@@ -12,6 +12,7 @@ s32 func_0013CEB8(s32, s32); // pops an int argument from the argument stack (ar
 void func_00145930(void);    // Switch AtelInitTotal (same call in TkInit)?
 void func_00145BF0(void);    // Switch AtelInitSaveWork (same call in TkInitSaveWork)?
 void func_0014AC58(void);    // Switch TkRefreshSoundMode (same call in TkInitSaveWork)?
+s32 func_0014AD68(void);     // Switch AtelGetWaterBattleEffect (same EventSave byte 0xD7)?
 void func_0014D790(
     const char*);           // Switch AtelPs2DebugString (same calls in TkCdReadWithMallocWithMessage, empty on both)?
 /*?*/ void func_0014E618(); // Switch AtelCtrl (same call in TkCtrl)?

@@ -1,6 +1,7 @@
 #include "common.h"
 #include "common/2D93C0.h"
 #include "devkit.h"
+#include "game/atel.h"
 #include "game/battle.h"
 #include "mem.h"
 #include "extern.h"
@@ -39,7 +40,7 @@ typedef struct {
     /* 0x00F8 */ UnkEntry1* unkF8; // field table?
     /* 0x00FC */ u8 padFC[0x0104 - 0x00FC];
     /* 0x0104 */ s8 unk104; // encounter type?
-    /* 0x0105 */ s8 unk105; // encounter effect kind?
+    /* 0x0105 */ s8 unk105; // encounter effect type?
     /* 0x0106 */ u8 pad106[0x108 - 0x106];
     /* 0x0108 */ f32 unk108;
     /* 0x010C */ f32 unk10C;
@@ -156,7 +157,43 @@ s8 MsBattleGetStatus(void) { return D_00316F70.unk10; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE3C0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE3D0);
+// MsGetEncountEffect?
+s32 func_001AE3D0(s32 type, s32* outId) {
+    s32 effect = -1;
+    s32 id = 0;
+    s32 water = func_0014AD68();
+
+    switch (type) {
+    case -1:
+        break;
+    case 1:
+    case 2:
+    case 3:
+        if (!water) {
+            effect = 1;
+            id = 0x65;
+        } else {
+            effect = 3;
+            id = 0x3F;
+        }
+        break;
+    case 0:
+    default:
+        if (!water) {
+            effect = 0;
+            id = 0x31;
+        } else {
+            effect = 2;
+            id = 0x31;
+        }
+        break;
+    }
+
+    if (outId != NULL) {
+        *outId = id;
+    }
+    return effect;
+}
 
 s32 MsBattleGetEncountEffectStatus(void) {
     switch (D_00316F70.unk105) {
