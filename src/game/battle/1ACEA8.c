@@ -24,7 +24,7 @@ typedef struct {
 
 typedef struct {
     /* 0x0000 */ f32 unk0[4]; // map center?
-    /* 0x0010 */ s8 unk10;    // battle running?
+    /* 0x0010 */ s8 unk10;    // battle status (0 = no battle)?
     /* 0x0011 */ u8 pad11[0x12 - 0x11];
     /* 0x0012 */ s8 unk12; // encounter started?
     /* 0x0013 */ u8 pad13[0x25 - 0x13];
@@ -32,14 +32,14 @@ typedef struct {
     /* 0x0026 */ u8 pad26[0x27 - 0x26];
     /* 0x0027 */ s8 unk27;
     /* 0x0028 */ u8 pad28[0x4B - 0x28];
-    /* 0x004B */ s8 unk4B;
+    /* 0x004B */ s8 unk4B; // map circle on?
     /* 0x004C */ u8 pad4C[0x00B4 - 0x004C];
     /* 0x00B4 */ UnkStub2 unkB4[2];
     /* 0x00F4 */ u8 padF4[0x00F8 - 0x00F4];
     /* 0x00F8 */ UnkEntry1* unkF8; // field table?
     /* 0x00FC */ u8 padFC[0x0104 - 0x00FC];
-    /* 0x0104 */ s8 unk104;
-    /* 0x0105 */ s8 unk105;
+    /* 0x0104 */ s8 unk104; // encounter type?
+    /* 0x0105 */ s8 unk105; // encounter effect kind?
     /* 0x0106 */ u8 pad106[0x108 - 0x106];
     /* 0x0108 */ f32 unk108;
     /* 0x010C */ f32 unk10C;
@@ -53,8 +53,9 @@ typedef struct {
     /* 0x15C8 */ void* unk15C8; // buffer a battle script command allocates?
     /* 0x15CC */ u8 pad15CC[0x1986 - 0x15CC];
     /* 0x1986 */ s16 unk1986; // current field index?
-    /* 0x1988 */ u8 pad1988[0x20FD - 0x1988];
-    /* 0x20FD */ s8 unk20FD;
+    /* 0x1988 */ u8 pad1988[0x20FC - 0x1988];
+    /* 0x20FC */ s8 unk20FC; // battle draw flag?
+    /* 0x20FD */ s8 unk20FD; // cursor type?
     /* 0x20FE */ s8 unk20FE;
     /* 0x20FF */ u8 pad20FF[0x212D - 0x20FF];
     /* 0x212D */ s8 unk212D; // map center set?
@@ -157,9 +158,26 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE3C0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE3D0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE478);
+s32 MsBattleGetEncountEffectStatus(void) {
+    switch (D_00316F70.unk105) {
+    case 1:
+    case 2:
+    case 3:
+        if (D_00316F70.unk10 == 0x15 || D_00316F70.unk10 == 0x16 || D_00316F70.unk10 == 1) {
+            return 1;
+        }
+        break;
+    case 0:
+    default:
+        if (D_00316F70.unk20FC) {
+            return 1;
+        }
+    }
 
-s8 func_001AE4E8(void) { return D_00316F70.unk4B; }
+    return 0;
+}
+
+s8 MsBattleGetMapCircleOn(void) { return D_00316F70.unk4B; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE4F8);
 
