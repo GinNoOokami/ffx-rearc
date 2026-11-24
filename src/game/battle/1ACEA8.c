@@ -1,5 +1,8 @@
+#include <stdio.h>
+
 #include "common.h"
 #include "common/2D93C0.h"
+#include "common/2D9430.h"
 #include "devkit.h"
 #include "game/atel.h"
 #include "game/battle.h"
@@ -81,7 +84,55 @@ void MsBattleMemInit(void) {
     func_001CEB60();
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEE8);
+s32 MsSetCountryName(char* name) {
+    s32 result = 0;
+
+    switch (FFXGetLang()) {
+    case GAME_REGION_JP:
+        result = 0;
+        if (name != NULL) {
+            sprintf(name, "jp");
+        }
+        break;
+    case GAME_REGION_US:
+        result = 0;
+        if (name != NULL) {
+            sprintf(name, "us");
+        }
+        break;
+    case GAME_REGION_DE:
+        result = 1;
+        if (name != NULL) {
+            sprintf(name, "de");
+        }
+        break;
+    case GAME_REGION_FR:
+        result = 1;
+        if (name != NULL) {
+            sprintf(name, "fr");
+        }
+        break;
+    case GAME_REGION_IT:
+        result = 1;
+        if (name != NULL) {
+            sprintf(name, "it");
+        }
+        break;
+    case GAME_REGION_ES:
+        result = 1;
+        if (name != NULL) {
+            sprintf(name, "es");
+        }
+        break;
+    case GAME_REGION_UK:
+        result = 1;
+        if (name != NULL) {
+            sprintf(name, "uk");
+        }
+        break;
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD020);
 

@@ -418,9 +418,9 @@ void HostPcFileTblSet(const char* path) {
 // Loads the index tables from host paths with the region code patched in: cdrom.mdg/.fid/.fnd from
 // cddata, or with ffx_hddmode set cdrom.mdg/.fid from cdidx and no name table.
 void HostIndexLoad(void) {
-    char region[2];
+    char region[3];
 
-    func_001ACEE8(region);
+    MsSetCountryName(region);
 
     if (ffx_hddmode == 0) {
         cddata_mdg_path[0x16] = region[0];
@@ -447,9 +447,9 @@ void HostIndexLoad(void) {
 
 // Loads sizetbl.bin from the host (cdidx path, region code patched in).
 u8* HostSizeTblLoad(void) {
-    char region[2];
+    char region[3];
 
-    func_001ACEE8(region);
+    MsSetCountryName(region);
 
     cdidx_sizetbl_path[0x1A] = region[0];
     cdidx_sizetbl_path[0x1B] = region[1];
@@ -459,9 +459,9 @@ u8* HostSizeTblLoad(void) {
 
 // Loads modulesize.bin from the host (cdidx path, region code patched in).
 void* HostModuleSizeTblLoad(void) {
-    char region[2];
+    char region[3];
 
-    func_001ACEE8(region);
+    MsSetCountryName(region);
 
     cdidx_modulesize_path[0x1A] = region[0];
     cdidx_modulesize_path[0x1B] = region[1];

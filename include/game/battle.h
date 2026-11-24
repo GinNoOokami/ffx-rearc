@@ -24,7 +24,7 @@ s32 rnd(void);
 s32 brnd(s32 stream);
 
 // 1ACEA8.c
-/*?*/ s32 func_001ACEE8(char*); // getRegionCode?
+s32 MsSetCountryName(char* name);
 /*?*/ void func_001AD0E8();
 
 // battle core, not split yet
