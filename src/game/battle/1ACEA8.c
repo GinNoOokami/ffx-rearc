@@ -11,66 +11,7 @@
 #include "mem.h"
 #include "extern.h"
 
-typedef struct {
-    /* 0x0 */ s16 unk0; // field number?
-    /* 0x2 */ u8 pad2[0x6 - 0x2];
-    /* 0x6 */ char unk6[8]; // field name?
-} UnkEntry1;                // size:0xE
-
-typedef struct {
-    /* 0x00 */ void* unk0;
-    /* 0x04 */ void* unk4; // loaded battle data file ("btlbin")?
-    /* 0x08 */ void* unk8;
-    /* 0x0C */ void* unkC;
-    /* 0x10 */ void* unk10;
-    /* 0x14 */ void* unk14;
-    /* 0x18 */ void* unk18;
-    /* 0x1C */ void* unk1C;
-} UnkStub2; // size:0x20
-
-typedef struct {
-    /* 0x0000 */ f32 unk0[4]; // map center?
-    /* 0x0010 */ s8 unk10;    // battle status (0 = no battle)?
-    /* 0x0011 */ u8 pad11[0x12 - 0x11];
-    /* 0x0012 */ s8 unk12; // encounter started?
-    /* 0x0013 */ u8 pad13[0x25 - 0x13];
-    /* 0x0025 */ s8 unk25;
-    /* 0x0026 */ u8 pad26[0x27 - 0x26];
-    /* 0x0027 */ s8 unk27;
-    /* 0x0028 */ u8 pad28[0x4B - 0x28];
-    /* 0x004B */ s8 unk4B; // map circle on?
-    /* 0x004C */ u8 pad4C[0x00B4 - 0x004C];
-    /* 0x00B4 */ UnkStub2 unkB4[2];
-    /* 0x00F4 */ u8 padF4[0x00F8 - 0x00F4];
-    /* 0x00F8 */ UnkEntry1* unkF8; // field table?
-    /* 0x00FC */ u8 padFC[0x0104 - 0x00FC];
-    /* 0x0104 */ s8 unk104; // encounter type?
-    /* 0x0105 */ s8 unk105; // encounter effect type?
-    /* 0x0106 */ u8 pad106[0x108 - 0x106];
-    /* 0x0108 */ f32 unk108;
-    /* 0x010C */ f32 unk10C;
-    /* 0x0110 */ f32 unk110;
-    /* 0x0114 */ f32 unk114;
-    /* 0x0118 */ f32 walkDist;      // walked since the last HP/MP Stroll tick?
-    /* 0x011C */ f32 walkStep;      // distance per tick?
-    /* 0x0120 */ UnkEntry1* unk120; // current field entry?
-    /* 0x0124 */ u8 pad124[0x012C - 0x0124];
-    /* 0x012C */ u8* unk12C; // encounter number?
-    /* 0x0130 */ u8 pad130[0x15C8 - 0x0130];
-    /* 0x15C8 */ void* unk15C8; // buffer a battle script command allocates?
-    /* 0x15CC */ u8 pad15CC[0x1986 - 0x15CC];
-    /* 0x1986 */ s16 unk1986; // current field index?
-    /* 0x1988 */ u8 pad1988[0x20FC - 0x1988];
-    /* 0x20FC */ s8 unk20FC; // battle draw flag?
-    /* 0x20FD */ s8 unk20FD; // cursor type?
-    /* 0x20FE */ s8 unk20FE;
-    /* 0x20FF */ u8 pad20FF[0x212D - 0x20FF];
-    /* 0x212D */ s8 unk212D; // map center set?
-    /* 0x212E */ u8 pad212E[0x2148 - 0x212E];
-} Unk00316F70; // size:0x2148
-
-extern s8 D_00316F60[];        // menu text IDs the battle loader reads, -1 ends?
-extern Unk00316F70 D_00316F70; // Switch btl?
+extern s8 D_00316F60[]; // menu text IDs the battle loader reads, -1 ends?
 extern s32 D_0065FA40;
 
 s8 MsBattleGetStatus(void);
@@ -333,7 +274,7 @@ s32 MsBattleChrStart(void) { return func_001B4058() != 0; }
 
 s32 MsBattleGetNum(void) {
     if (MsBattleGetStatus()) {
-        return D_00316F70.unkF8[D_00316F70.unk1986].unk0 << 16 | D_00316F70.unk12C[0];
+        return D_00316F70.listField[D_00316F70.unk1986].unk0 << 16 | D_00316F70.unk12C[0];
     }
     return 0;
 }
