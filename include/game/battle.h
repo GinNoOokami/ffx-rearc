@@ -76,7 +76,7 @@ typedef struct {
     /* 0x00FC */ u8* listEncount;
     /* 0x0100 */ s16 listFieldCount;
     /* 0x0102 */ u8 pad102[0x0104 - 0x0102];
-    /* 0x0104 */ s8 unk104; // encounter type?
+    /* 0x0104 */ s8 encountType;
     /* 0x0105 */ s8 unk105; // encounter effect type?
     /* 0x0106 */ u8 pad106[0x108 - 0x106];
     /* 0x0108 */ f32 unk108;
@@ -91,8 +91,11 @@ typedef struct {
     /* 0x0130 */ u8 pad130[0x15C8 - 0x0130];
     /* 0x15C8 */ void* unk15C8; // buffer a battle script command allocates?
     /* 0x15CC */ u8 pad15CC[0x1986 - 0x15CC];
-    /* 0x1986 */ s16 unk1986; // current field index?
-    /* 0x1988 */ u8 pad1988[0x20FC - 0x1988];
+    // the battle to run (set by event requests and the encounter roll)
+    /* 0x1986 */ s16 fieldIndex;
+    /* 0x1988 */ s8 groupIndex;
+    /* 0x1989 */ s8 entryIndex;
+    /* 0x198A */ u8 pad198A[0x20FC - 0x198A];
     /* 0x20FC */ s8 unk20FC; // battle draw flag?
     /* 0x20FD */ s8 unk20FD; // cursor type?
     /* 0x20FE */ s8 unk20FE;

@@ -103,7 +103,7 @@ void func_001AD880(void) { func_001CEC20(); }
 
 void func_001AD888(s32 arg0) {
     if (arg0) {
-        D_00316F70.unk104 = 0;
+        D_00316F70.encountType = 0;
         D_00316F70.unk105 = 0;
     }
 
@@ -335,7 +335,22 @@ void MsWalkAbilityProcess(f32 dist) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE858);
+// MsSetEventBattle?
+s32 func_001AE858(s32 battleId, s32 encountType, s32 effectType) {
+    s32 fieldIndex;
+    s32 groupIndex;
+    s32 entryIndex;
+
+    if (!MsBattleGetStatus() && func_001AD9C0(battleId, &fieldIndex, &groupIndex, &entryIndex) != NULL) {
+        D_00316F70.unk12 = 2;
+        D_00316F70.fieldIndex = fieldIndex;
+        D_00316F70.groupIndex = groupIndex;
+        D_00316F70.entryIndex = entryIndex;
+        D_00316F70.encountType = encountType;
+        D_00316F70.unk105 = effectType;
+    }
+    return -1;
+}
 
 s8 func_001AE8E8(void) {
     s8 value = D_00316F70.unk12;
@@ -391,7 +406,7 @@ s32 MsBattleChrStart(void) { return func_001B4058() != 0; }
 
 s32 MsBattleGetNum(void) {
     if (MsBattleGetStatus()) {
-        return D_00316F70.listField[D_00316F70.unk1986].id << 16 | D_00316F70.unk12C[0];
+        return D_00316F70.listField[D_00316F70.fieldIndex].id << 16 | D_00316F70.unk12C[0];
     }
     return 0;
 }
@@ -421,7 +436,7 @@ void* MsBattleGetFontAddress(void) {
     return 0;
 }
 
-u8 MsGetEncountType(void) { return D_00316F70.unk104; }
+u8 MsGetEncountType(void) { return D_00316F70.encountType; }
 
 s32 MsGetBattleScene(void) {
     s32 result = 0;
