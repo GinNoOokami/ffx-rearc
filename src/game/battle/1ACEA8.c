@@ -119,7 +119,7 @@ s8 func_001AD8C0(void) { return D_00316F70.unk20FE; }
 void func_001AD8D0(s32 id, s32 keepWeights) {
     BtlListEncountData* encounter;
     BtlListGroup* group;
-    BtlListEntry* entries;
+    BtlListEntry* entry;
     s32 fieldIndex;
     s32 groupIndex;
     s32 sum;
@@ -130,23 +130,59 @@ void func_001AD8D0(s32 id, s32 keepWeights) {
         encounter = MsBtlListEncount(fieldIndex);
         for (groupIndex = 0; groupIndex < encounter->groupCount; groupIndex++) {
             group = MsBtlListGroup(fieldIndex, groupIndex);
-            entries = group->entries;
+            entry = group->entries;
 
             for (i = 0, sum = 0; i < group->entryCount; i++) {
                 if (!keepWeights) {
-                    u8 baseWeight = entries->weight & 0xF;
-                    entries->weight = baseWeight | (baseWeight << 4);
+                    u8 baseWeight = entry->weight & 0xF;
+                    entry->weight = baseWeight | (baseWeight << 4);
                 }
 
-                sum += entries->weight >> 4;
-                entries++;
+                sum += entry->weight >> 4;
+                entry++;
             }
             group->weightSum = sum;
         }
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD9C0);
+// MsFindBattleEncount?
+BtlListEntry* func_001AD9C0(u32 battleId, s32* outFieldIndex, s32* outGroupIndex, s32* outEntryIndex) {
+    BtlListEncountData* encounter;
+    BtlListGroup* group;
+    BtlListEntry* entry;
+    s32 fieldIndex;
+    s32 groupIndex;
+    u16 entryId = battleId;
+    u16 fieldId = battleId >> 16;
+    s32 i;
+
+    fieldIndex = MsBtlListFieldNum(fieldId);
+    if (fieldIndex >= 0) {
+        encounter = MsBtlListEncount(fieldIndex);
+        for (groupIndex = 0; groupIndex < encounter->groupCount; groupIndex++) {
+            group = MsBtlListGroup(fieldIndex, groupIndex);
+            entry = group->entries;
+
+            for (i = 0; i < group->entryCount; i++) {
+                if (entryId == entry->id) {
+                    if (outFieldIndex != NULL) {
+                        *outFieldIndex = fieldIndex;
+                    }
+                    if (outGroupIndex != NULL) {
+                        *outGroupIndex = groupIndex;
+                    }
+                    if (outEntryIndex != NULL) {
+                        *outEntryIndex = i;
+                    }
+                    return entry;
+                }
+                entry++;
+            }
+        }
+    }
+    return NULL;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADAB8);
 

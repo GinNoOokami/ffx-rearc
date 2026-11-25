@@ -33,7 +33,7 @@ typedef struct {
 } BtlListField;                      // size:0xE
 
 typedef struct {
-    /* 0x0 */ u8 id;     // battle number? Switch MsInitBattleEncount compares it with the low half of its argument
+    /* 0x0 */ u8 id;     // low half of a battleId (the field id is the high half)
     /* 0x1 */ u8 weight; // high nibble = current weight, low nibble = base weight
 } BtlListEntry;          // size:0x2
 
