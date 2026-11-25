@@ -14,13 +14,6 @@ static inline void MsVu0CopyVector(sceVu0FVECTOR dst, sceVu0FVECTOR src) {
                      : "$8");
 }
 
-// battle state block, read across battle at byte offsets
-typedef struct {
-    /* 0x0 */ s16 unk0; // field number?
-    /* 0x2 */ u8 pad2[0x6 - 0x2];
-    /* 0x6 */ char unk6[8]; // field name?
-} BtlListField;             // size:0xE
-
 typedef struct {
     /* 0x00 */ void* unk0;
     /* 0x04 */ void* unk4; // loaded battle data file ("btlbin")?
@@ -32,6 +25,30 @@ typedef struct {
     /* 0x1C */ void* unk1C;
 } UnkStub2; // size:0x20
 
+typedef struct {
+    /* 0x0 */ s16 unk0; // field number?
+    /* 0x2 */ s16 unk2; // encountOffset? (relative to listEncount)
+    /* 0x4 */ u8 pad4[0x6 - 0x4];
+    /* 0x6 */ char unk6[8]; // field name?
+} BtlListField;             // size:0xE
+
+typedef struct {
+    /* 0x00 */ u8 unk[2];
+} BtlListEntry; // size:0x2
+
+typedef struct {
+    /* 0x00 */ u8 entryCount;
+    /* 0x01 */ u8 unk1[3];
+    /* 0x04 */ u8 weightSum;
+    /* 0x05 */ BtlListEntry entries[0];
+} BtlListGroup;
+
+typedef struct {
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ u8 groupCount;
+    /* 0x02 */ BtlListGroup groups[0];
+} BtlListEncountData;
+
 // The loaded battle list file; the field table and encounter records follow at the header's offsets
 typedef struct {
     /* 0x00 */ s32 unk0;
@@ -39,6 +56,7 @@ typedef struct {
     /* 0x08 */ s32 encountOffset; // from the file start
 } BtlListData;
 
+// battle state block, read across battle
 typedef struct {
     /* 0x0000 */ f32 unk0[4]; // map center?
     /* 0x0010 */ s8 unk10;    // battle status (0 = no battle)?

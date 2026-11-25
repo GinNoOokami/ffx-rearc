@@ -19,9 +19,31 @@ BtlListField* MsBtlListField(s32 index) {
     return &D_00316F70.listField[index];
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3250", func_001B32E0);
+BtlListEncountData* MsBtlListEncount(s32 index) {
+    return (BtlListEncountData*)(D_00316F70.listEncount + MsBtlListField(index)->unk2);
+}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3250", func_001B3310);
+BtlListGroup* MsBtlListGroup(s32 fieldIndex, s32 groupIndex) {
+    BtlListEncountData* encounter;
+    BtlListGroup* group;
+    s32 i;
+
+    encounter = MsBtlListEncount(fieldIndex);
+    if (groupIndex < 0 || groupIndex >= encounter->groupCount) {
+        groupIndex = 0;
+    }
+
+    group = encounter->groups;
+    for (i = 0; i < groupIndex; i++) {
+        s32 entryCount = group->entryCount;
+        BtlListEntry* entries = group->entries;
+
+        // Step one past the end of the last entry, which is the start of the next group
+        group = (BtlListGroup*)&entries[entryCount];
+    }
+
+    return group;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3250", func_001B3380);
 
