@@ -195,7 +195,10 @@ void MsBattleInitAtEvent(s32 fieldId) {
 
 void func_001ADB08(void) {}
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADB10);
+void MsBattleChangeField(s32 fieldId) {
+    func_001AD888(0);
+    func_001AD8D0(fieldId, 0);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADB40);
 
