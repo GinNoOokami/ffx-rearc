@@ -184,7 +184,14 @@ BtlListEntry* func_001AD9C0(s32 battleId, s32* outFieldIndex, s32* outGroupIndex
     return NULL;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADAB8);
+void MsBattleInitAtEvent(s32 fieldId) {
+    D_00316F70.walkStep = 3.0F;
+    D_00316F70.walkDist = 0.0F;
+
+    func_001CE498();
+    func_001AD888(1);
+    func_001AD8D0(fieldId, 0);
+}
 
 void func_001ADB08(void) {}
 

@@ -127,6 +127,7 @@ s32 MsBtlListFieldNum(s32 id);
 // battle core, not split yet
 s32 func_001B4058();            // Switch MsGetChrTop?
 void func_001CCA48(void*, s32); // Switch MsStructClear?
+/*?*/ void func_001CE498(void); // Switch MsEventEffectInit?
 /*?*/ void func_001CEB60();     // Switch MsEtEffectReadInit?
 void func_001CEC20(void);
 void func_001D8038(void);                // Switch MsCalcCursorPos?
