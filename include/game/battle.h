@@ -39,7 +39,8 @@ typedef struct {
 
 typedef struct {
     /* 0x00 */ u8 entryCount;
-    /* 0x01 */ u8 unk1[3];
+    /* 0x01 */ u8 unk1[2];
+    /* 0x03 */ u8 rate; // 0 = no random battles, otherwise higher = rarer
     /* 0x04 */ u8 weightSum;
     /* 0x05 */ BtlListEntry entries[0];
 } BtlListGroup;
@@ -78,11 +79,12 @@ typedef struct {
     /* 0x0102 */ u8 pad102[0x0104 - 0x0102];
     /* 0x0104 */ s8 encountType;
     /* 0x0105 */ s8 unk105; // encounter effect type?
-    /* 0x0106 */ u8 pad106[0x108 - 0x106];
-    /* 0x0108 */ f32 unk108;
-    /* 0x010C */ f32 unk10C;
-    /* 0x0110 */ f32 unk110;
-    /* 0x0114 */ f32 unk114;
+    /* 0x0106 */ s8 encountRate;
+    /* 0x0107 */ u8 encountEnabled;    // random encounters on?
+    /* 0x0108 */ f32 encountRollDist;  // distance not yet used up, 10 units per roll
+    /* 0x010C */ f32 encountDist;      // distance since the last battle
+    /* 0x0110 */ f32 unk110;           // product of (256 - chance) per roll; / unk114 = odds of no battle so far?
+    /* 0x0114 */ f32 unk114;           // 256^rolls?
     /* 0x0118 */ f32 walkDist;         // walked since the last HP/MP Stroll tick?
     /* 0x011C */ f32 walkStep;         // distance per tick?
     /* 0x0120 */ BtlListField* unk120; // current field entry?
@@ -91,8 +93,7 @@ typedef struct {
     /* 0x0130 */ u8 pad130[0x15C8 - 0x0130];
     /* 0x15C8 */ void* unk15C8; // buffer a battle script command allocates?
     /* 0x15CC */ u8 pad15CC[0x1986 - 0x15CC];
-    // the battle to run (set by event requests and the encounter roll)
-    /* 0x1986 */ s16 fieldIndex;
+    /* 0x1986 */ s16 fieldIndex; // the battle to run (set by event requests and the encounter roll)
     /* 0x1988 */ s8 groupIndex;
     /* 0x1989 */ s8 entryIndex;
     /* 0x198A */ u8 pad198A[0x20FC - 0x198A];

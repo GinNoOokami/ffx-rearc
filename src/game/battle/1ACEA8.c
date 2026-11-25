@@ -15,9 +15,14 @@
 extern s8 D_00316F60[]; // menu text IDs the battle loader reads, -1 ends?
 extern char btl_file_name_country[];
 extern s32 D_0065FA40;
+extern s32 D_00319150[]; // Switch save_ram? (+0x3D14 = battle count, MsGetSaveBattleCount)
+
+#define ENCOUNT_ROLL_DIST 10.0   // distance walked per encounter roll
+#define ENCOUNT_CHANCE_SCALE 256 // roll chances are out of 256
 
 s8 MsBattleGetStatus(void);
 s32 func_001AE348(s32 arg0, s32 fid);
+s32 func_00117E28(s32); // Switch Sg_FadeInW?
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEA8);
 
@@ -107,8 +112,8 @@ void func_001AD888(s32 arg0) {
         D_00316F70.unk105 = 0;
     }
 
-    D_00316F70.unk108 = 0.0F;
-    D_00316F70.unk10C = 0.0F;
+    D_00316F70.encountRollDist = 0.0F;
+    D_00316F70.encountDist = 0.0F;
     D_00316F70.unk110 = 1.0F;
     D_00316F70.unk114 = 1.0F;
 }
@@ -310,7 +315,89 @@ s32 MsBattleGetEncountEffectStatus(void) {
 
 s8 MsBattleGetMapCircleOn(void) { return D_00316F70.unk4B; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE4F8);
+s32 MsBattleEncountExe(f32 dist, s32 fieldId, s32 groupIndex) {
+    BtlListEncountData* encounter;
+    BtlListGroup* group;
+    s32 fieldIndex;
+    s32 count;
+    s32 i;
+
+    fieldIndex = MsBtlListFieldNum(fieldId);
+    if (D_00316F70.unk12 == 2) {
+        return 0;
+    }
+
+    if (fieldIndex < 0) {
+        return 0;
+    }
+
+    if (dist == 0.0) {
+        return 0;
+    }
+
+    if (!D_00316F70.encountEnabled) {
+        return 0;
+    }
+
+    encounter = MsBtlListEncount(fieldIndex);
+    if (groupIndex < 0 || groupIndex >= encounter->groupCount) {
+        return 0;
+    }
+
+    group = MsBtlListGroup(fieldIndex, groupIndex);
+    if (!group->rate) {
+        return 0;
+    }
+
+    if (!group->weightSum) {
+        return 0;
+    }
+
+    D_00316F70.encountRollDist += dist;
+    D_00316F70.encountDist += dist;
+    D_00316F70.encountRate = group->rate;
+
+    count = D_00316F70.encountDist / ENCOUNT_ROLL_DIST;
+    while (D_00316F70.encountRollDist > ENCOUNT_ROLL_DIST) {
+        u8 rate = group->rate;
+        if ((rate >> 1) < count) {
+            count -= rate >> 1;
+            count = count * ENCOUNT_CHANCE_SCALE / (rate << 2); // now the chance out of 256
+            D_00316F70.unk110 *= (f32)(ENCOUNT_CHANCE_SCALE - count);
+            D_00316F70.unk114 *= ENCOUNT_CHANCE_SCALE;
+
+            if ((brnd(0) & (ENCOUNT_CHANCE_SCALE - 1)) < count) {
+                s32 roll = brnd(1) % group->weightSum;
+                s32 sum = 0;
+                BtlListEntry* entry = group->entries;
+
+                for (i = 0; i < group->entryCount; i++) {
+                    sum += entry->weight >> 4;
+                    if (roll < sum) {
+                        if (D_00316F70.unk27) {
+                            func_00117E28(3);
+                            D_00319150[0x3D14 / 4]++;
+                        } else {
+                            D_00316F70.unk12 = 1;
+                        }
+
+                        D_00316F70.fieldIndex = fieldIndex;
+                        D_00316F70.groupIndex = groupIndex;
+                        D_00316F70.entryIndex = i;
+                        func_001AD888(1);
+                        return -1;
+                    }
+
+                    entry++;
+                }
+            }
+        }
+
+        D_00316F70.encountRollDist -= ENCOUNT_ROLL_DIST;
+    }
+
+    return 0;
+}
 
 void MsWalkAbilityProcess(f32 dist) {
     s32 i;
