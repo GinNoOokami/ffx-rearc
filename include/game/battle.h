@@ -26,7 +26,7 @@ typedef struct {
 } UnkStub2; // size:0x20
 
 typedef struct {
-    /* 0x0 */ s16 unk0; // field number?
+    /* 0x0 */ s16 id;
     /* 0x2 */ s16 unk2; // encountOffset? (relative to listEncount)
     /* 0x4 */ u8 pad4[0x6 - 0x4];
     /* 0x6 */ char unk6[8]; // field name?
@@ -73,7 +73,7 @@ typedef struct {
     /* 0x00F4 */ BtlListData* listData;
     /* 0x00F8 */ BtlListField* listField;
     /* 0x00FC */ u8* listEncount;
-    /* 0x0100 */ s16 listFieldNum;
+    /* 0x0100 */ s16 listFieldCount;
     /* 0x0102 */ u8 pad102[0x0104 - 0x0102];
     /* 0x0104 */ s8 unk104; // encounter type?
     /* 0x0105 */ s8 unk105; // encounter effect type?

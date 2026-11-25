@@ -274,7 +274,7 @@ s32 MsBattleChrStart(void) { return func_001B4058() != 0; }
 
 s32 MsBattleGetNum(void) {
     if (MsBattleGetStatus()) {
-        return D_00316F70.listField[D_00316F70.unk1986].unk0 << 16 | D_00316F70.unk12C[0];
+        return D_00316F70.listField[D_00316F70.unk1986].id << 16 | D_00316F70.unk12C[0];
     }
     return 0;
 }
@@ -310,7 +310,7 @@ s32 MsGetBattleScene(void) {
     s32 result = 0;
 
     if (D_00316F70.unk10 && D_00316F70.unk120 != NULL) {
-        result = (D_00316F70.unk120->unk0 << 0x10) + D_00316F70.unk12C[0];
+        result = (D_00316F70.unk120->id << 0x10) + D_00316F70.unk12C[0];
     }
     return result;
 }
