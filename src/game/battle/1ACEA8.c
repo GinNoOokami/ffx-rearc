@@ -351,7 +351,24 @@ u8 MsGetBattleEncount(s32 battleId) {
     return 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE988);
+u8 MsSetBattleEncount(s32 battleId, s32 newWeight) {
+    BtlListEntry* entry = func_001AD9C0(battleId, NULL, NULL, NULL);
+    u8 oldWeight = 0;
+
+    if (entry != NULL) {
+        oldWeight = entry->weight >> 4;
+
+        if (newWeight < 0) {
+            newWeight = 0;
+        } else if (newWeight >= 16) {
+            newWeight = 0xF;
+        }
+
+        entry->weight = (entry->weight & 0xF) + (newWeight << 4);
+        func_001AD8D0(battleId >> 16, 1);
+    }
+    return oldWeight;
+}
 
 s32 MsBattleCheck(void) {
     if (MsBattleGetStatus() || D_00316F70.unk12) {
