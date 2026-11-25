@@ -352,7 +352,7 @@ s32 func_001AE858(s32 battleId, s32 encountType, s32 effectType) {
     return -1;
 }
 
-s8 func_001AE8E8(void) {
+s8 MsBattleExeClear(void) {
     s8 value = D_00316F70.unk12;
 
     if (D_00316F70.unk25 == 0) {
