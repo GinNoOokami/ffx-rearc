@@ -115,7 +115,36 @@ void func_001AD888(s32 arg0) {
 
 s8 func_001AD8C0(void) { return D_00316F70.unk20FE; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD8D0);
+// MsResetEncountWeights?
+void func_001AD8D0(s32 id, s32 keepWeights) {
+    BtlListEncountData* encounter;
+    BtlListGroup* group;
+    BtlListEntry* entries;
+    s32 fieldIndex;
+    s32 groupIndex;
+    s32 sum;
+    s32 i;
+
+    fieldIndex = MsBtlListFieldNum(id);
+    if (fieldIndex >= 0) {
+        encounter = MsBtlListEncount(fieldIndex);
+        for (groupIndex = 0; groupIndex < encounter->groupCount; groupIndex++) {
+            group = MsBtlListGroup(fieldIndex, groupIndex);
+            entries = group->entries;
+
+            for (i = 0, sum = 0; i < group->entryCount; i++) {
+                if (!keepWeights) {
+                    u8 baseWeight = entries->weight & 0xF;
+                    entries->weight = baseWeight | (baseWeight << 4);
+                }
+
+                sum += entries->weight >> 4;
+                entries++;
+            }
+            group->weightSum = sum;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD9C0);
 

@@ -33,13 +33,14 @@ typedef struct {
 } BtlListField;                      // size:0xE
 
 typedef struct {
-    /* 0x00 */ u8 unk[2];
-} BtlListEntry; // size:0x2
+    /* 0x0 */ u8 id;     // battle number? Switch MsInitBattleEncount compares it with the low half of its argument
+    /* 0x1 */ u8 weight; // high nibble = current weight, low nibble = base weight
+} BtlListEntry;          // size:0x2
 
 typedef struct {
     /* 0x00 */ u8 entryCount;
     /* 0x01 */ u8 unk1[3];
-    /* 0x04 */ u8 unk4; // weight sum?
+    /* 0x04 */ u8 weightSum;
     /* 0x05 */ BtlListEntry entries[0];
 } BtlListGroup;
 

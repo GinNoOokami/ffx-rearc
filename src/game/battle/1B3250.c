@@ -72,14 +72,14 @@ s32 MsBtlListCDpos(s32 fieldIndex, s32* groupIndex, s32* entryIndex) {
 }
 
 s32 MsBtlListFieldNum(s32 id) {
-    s32 result = -1;
+    s32 index = -1;
     s32 i;
 
     for (i = 0; i < D_00316F70.listFieldCount; i++) {
         if (D_00316F70.listField[i].id == id && id > 0) { // field ids start at 1?
-            result = i;
+            index = i;
             break;
         }
     }
-    return result;
+    return index;
 }
