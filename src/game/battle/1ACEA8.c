@@ -343,7 +343,13 @@ void MsInitBattleEncount(s32 battleId) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE950);
+u8 MsGetBattleEncount(s32 battleId) {
+    BtlListEntry* entry = func_001AD9C0(battleId, NULL, NULL, NULL);
+    if (entry != NULL) {
+        return entry->weight >> 4;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE988);
 
