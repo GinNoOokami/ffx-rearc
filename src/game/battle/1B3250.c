@@ -11,16 +11,16 @@ void MsBtlListInit(void) {
     D_00316F70.listEncount = data + encountOffset;
 }
 
-BtlListField* MsBtlListField(s32 index) {
-    if (index < 0 || index >= D_00316F70.listFieldCount) {
-        index = 0;
+BtlListField* MsBtlListField(s32 fieldIndex) {
+    if (fieldIndex < 0 || fieldIndex >= D_00316F70.listFieldCount) {
+        fieldIndex = 0;
     }
 
-    return &D_00316F70.listField[index];
+    return &D_00316F70.listField[fieldIndex];
 }
 
-BtlListEncountData* MsBtlListEncount(s32 index) {
-    return (BtlListEncountData*)(D_00316F70.listEncount + MsBtlListField(index)->unk2);
+BtlListEncountData* MsBtlListEncount(s32 fieldIndex) {
+    return (BtlListEncountData*)(D_00316F70.listEncount + MsBtlListField(fieldIndex)->unk2);
 }
 
 BtlListGroup* MsBtlListGroup(s32 fieldIndex, s32 groupIndex) {
@@ -45,7 +45,31 @@ BtlListGroup* MsBtlListGroup(s32 fieldIndex, s32 groupIndex) {
     return group;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3250", func_001B3380);
+s32 MsBtlListCDpos(s32 fieldIndex, s32* groupIndex, s32* entryIndex) {
+    BtlListEncountData* encounter;
+    BtlListField* field;
+    BtlListGroup* group;
+    s32 groupStart;
+    s32 i;
+
+    field = MsBtlListField(fieldIndex);
+    encounter = MsBtlListEncount(fieldIndex);
+
+    if (*groupIndex < 0 || *groupIndex >= encounter->groupCount) {
+        *groupIndex = 0;
+    }
+
+    groupStart = 0;
+    for (i = 0; i < *groupIndex; i++) {
+        groupStart += MsBtlListGroup(fieldIndex, i)->entryCount;
+    }
+
+    group = MsBtlListGroup(fieldIndex, *groupIndex);
+    if (*entryIndex < 0 || *entryIndex >= group->entryCount) {
+        *entryIndex = 0;
+    }
+    return field->unk4 + groupStart + *entryIndex;
+}
 
 s32 MsBtlListFieldNum(s32 id) {
     s32 result = -1;

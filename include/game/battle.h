@@ -27,8 +27,8 @@ typedef struct {
 
 typedef struct {
     /* 0x0 */ s16 id;
-    /* 0x2 */ s16 unk2; // encountOffset? (relative to listEncount)
-    /* 0x4 */ u8 pad4[0x6 - 0x4];
+    /* 0x2 */ s16 unk2;     // encountOffset? (relative to listEncount)
+    /* 0x4 */ s16 unk4;     // number of the field's first battle file?
     /* 0x6 */ char unk6[8]; // field name?
 } BtlListField;             // size:0xE
 
@@ -39,7 +39,7 @@ typedef struct {
 typedef struct {
     /* 0x00 */ u8 entryCount;
     /* 0x01 */ u8 unk1[3];
-    /* 0x04 */ u8 weightSum;
+    /* 0x04 */ u8 unk4; // weight sum?
     /* 0x05 */ BtlListEntry entries[0];
 } BtlListGroup;
 
