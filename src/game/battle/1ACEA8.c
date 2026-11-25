@@ -115,8 +115,8 @@ void func_001AD888(s32 arg0) {
 
 s8 func_001AD8C0(void) { return D_00316F70.unk20FE; }
 
-// MsResetEncountWeights?
-void func_001AD8D0(s32 id, s32 keepWeights) {
+// MsInitEncountWeights?
+void func_001AD8D0(s32 fieldId, s32 keepWeights) {
     BtlListEncountData* encounter;
     BtlListGroup* group;
     BtlListEntry* entry;
@@ -125,7 +125,7 @@ void func_001AD8D0(s32 id, s32 keepWeights) {
     s32 sum;
     s32 i;
 
-    fieldIndex = MsBtlListFieldNum(id);
+    fieldIndex = MsBtlListFieldNum(fieldId);
     if (fieldIndex >= 0) {
         encounter = MsBtlListEncount(fieldIndex);
         for (groupIndex = 0; groupIndex < encounter->groupCount; groupIndex++) {
@@ -147,7 +147,7 @@ void func_001AD8D0(s32 id, s32 keepWeights) {
 }
 
 // MsFindBattleEncount?
-BtlListEntry* func_001AD9C0(u32 battleId, s32* outFieldIndex, s32* outGroupIndex, s32* outEntryIndex) {
+BtlListEntry* func_001AD9C0(s32 battleId, s32* outFieldIndex, s32* outGroupIndex, s32* outEntryIndex) {
     BtlListEncountData* encounter;
     BtlListGroup* group;
     BtlListEntry* entry;
@@ -337,7 +337,11 @@ s8 func_001AE8E8(void) {
     return value;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE908);
+void MsInitBattleEncount(s32 battleId) {
+    if (func_001AD9C0(battleId, NULL, NULL, NULL) != NULL) {
+        func_001AD8D0(battleId >> 16, 0);
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE950);
 
