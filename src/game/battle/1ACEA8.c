@@ -8,10 +8,12 @@
 #include "game/battle.h"
 #include "game/game.h"
 #include "lib/libmscd.h"
+#include "lib/read_debug.h"
 #include "mem.h"
 #include "extern.h"
 
 extern s8 D_00316F60[]; // menu text IDs the battle loader reads, -1 ends?
+extern char btl_file_name_country[];
 extern s32 D_0065FA40;
 
 s8 MsBattleGetStatus(void);
@@ -77,10 +79,23 @@ s32 MsSetCountryName(char* name) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD020);
 
-// func_001AD0E8.s also carries "btl_chr" (0x56DCA8), a string no code references: it has no label, so
-// splat folded it into D_0056DC78. Once this function is C, the string must still be emitted right after
-// D_0056DC78, or every later .rodata item in the file moves up 8 bytes.
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD0E8);
+void MsEnvInit(void) {
+    char buf[128];
+    if (FFXIsDebug()) {
+        MsSetCountryName(btl_file_name_country);
+        if (D_00316F70.unk26 == 1) {
+            sprintf(buf, "host0:/ffx/proj/battle/%s/cddata/cdrom_cd.fnd", btl_file_name_country);
+            HostPcFileTblSet(buf, 13);
+        } else if (D_00316F70.unk26 == 2) {
+            sprintf(buf, "host0:/ffx/proj/battle/%s/cddata/cdrom_lc.fnd", btl_file_name_country);
+            HostPcFileTblSet(buf, 13);
+        }
+    }
+}
+
+// orphaned string literal belonging to func_001AD180: "btl_chr"
+// Could have been something like: int on = 0; if (on) Mem_Alloc(1, 2, "btl_chr");
+INCLUDE_RODATA("asm/jp_intl/nonmatchings/game/battle/1ACEA8", D_0056DCA8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD180);
 

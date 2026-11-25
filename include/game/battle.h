@@ -64,7 +64,7 @@ typedef struct {
     /* 0x0012 */ s8 unk12; // encounter started?
     /* 0x0013 */ u8 pad13[0x25 - 0x13];
     /* 0x0025 */ s8 unk25;
-    /* 0x0026 */ u8 pad26[0x27 - 0x26];
+    /* 0x0026 */ s8 unk26; // file mode? 1 = CD, 2 = local
     /* 0x0027 */ s8 unk27;
     /* 0x0028 */ u8 pad28[0x4B - 0x28];
     /* 0x004B */ s8 unk4B; // map circle on?
@@ -113,7 +113,7 @@ s32 brnd(s32 stream);
 
 // 1ACEA8.c
 s32 MsSetCountryName(char* name);
-/*?*/ void func_001AD0E8();
+void MsEnvInit(void);
 
 // 1B3250.c
 void MsBtlListInit(void);

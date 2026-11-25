@@ -340,7 +340,7 @@ void ExFileTblInit(void) {
     memset(ex_file_tbl, 0, 512 * sizeof(ExFile));
 }
 
-void PcFileTblSet(const char* path) { movie_err(D_0056B730, D_0056B720, 524); }
+void PcFileTblSet(const char* path, s32 arg1) { movie_err(D_0056B730, D_0056B720, 524); }
 
 void* PCload(const char* path, s32* unused) { movie_err(D_0056B750, D_0056B720, 529); }
 

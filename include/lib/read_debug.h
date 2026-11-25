@@ -6,6 +6,7 @@
 void FileNameChgInit(void);
 const char* HostFileNameGet(s32);
 s32 HostFileSizeGet(s32);
+void HostPcFileTblSet(const char*, s32);
 void HostIndexLoad(void);
 u8* HostSizeTblLoad(void);
 void* HostModuleSizeTblLoad(void);

@@ -61,12 +61,12 @@ typedef struct {
     /* 0x54 */ void* (*pc_load)(const char*, s32*); // PCload / HostPcLoad
     /* 0x58 */ const char* (*file_name_get)(s32);   // FileNameGet / HostFileNameGet
     /* 0x5C */ s32 host_fd;                         // file descriptor during a host read (HostReadQServe); -1 when idle
-    /* 0x60 */ void (*pc_file_tbl_set)(const char*); // PcFileTblSet / HostPcFileTblSet
-    /* 0x64 */ void (*read_q_init)(void);            // ReadQInit
-    /* 0x68 */ void (*read_q_serve)(void);           // ReadQServe / HostReadQServe
-    /* 0x6C */ u32 (*group_file_lsn_get)(s32, s32);  // CDfileSector2
-    /* 0x70 */ s32 busy;                             // 1 while an entry is being processed, 0 after
-    /* 0x74 */ s32 busy_index;                       // index of that entry in read_q, -1 after
+    /* 0x60 */ void (*pc_file_tbl_set)(const char*, s32); // PcFileTblSet / HostPcFileTblSet
+    /* 0x64 */ void (*read_q_init)(void);                 // ReadQInit
+    /* 0x68 */ void (*read_q_serve)(void);                // ReadQServe / HostReadQServe
+    /* 0x6C */ u32 (*group_file_lsn_get)(s32, s32);       // CDfileSector2
+    /* 0x70 */ s32 busy;                                  // 1 while an entry is being processed, 0 after
+    /* 0x74 */ s32 busy_index;                            // index of that entry in read_q, -1 after
     /* 0x78 */ s32 (*read_q_lsn_add)(s32, void*, u32, void*, ReadQEntry*); // CDfileReadSector_CD / HostReadQLsnAdd
     /* 0x7C */ void (*read_spin_set)(s32);                                 // ReadSpinSet
     /* 0x80 */ s32 (*read_q_file_stat_get)(s32, s32);                      // ReadQFileStatGet

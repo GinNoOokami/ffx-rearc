@@ -408,7 +408,7 @@ void HostReadQServe(void) {
 }
 
 // Debug PcFileTblSet
-void HostPcFileTblSet(const char* path) {
+void HostPcFileTblSet(const char* path, s32 arg1) {
     if (cd_read.name_tbl != NULL) {
         Mem_Free(cd_read.name_tbl, 10);
     }
@@ -490,7 +490,7 @@ s32 HostReadQLsnSeekAdd(s32 unused) { return -1; }
 //   +0x14  HostFileSizeGet        CDfileSize_CD         s32 (*)(s32)
 //   +0x54  HostPcLoad             PCload                void* (*)(const char*, s32*)
 //   +0x58  HostFileNameGet        FileNameGet           const char* (*)(s32)
-//   +0x60  HostPcFileTblSet       PcFileTblSet          void (*)(const char*)
+//   +0x60  HostPcFileTblSet       PcFileTblSet          void (*)(const char*, s32)
 //   +0x68  HostReadQServe         ReadQServe            void (*)(void)
 //   +0x78  HostReadQLsnAdd        CDfileReadSector_CD   s32 (*)(s32, void*, u32, void*, ReadQEntry*)
 //   +0x88  HostReadQFileSeekAdd   ReadQFileSeekAdd      s32 (*)(s32, s32)

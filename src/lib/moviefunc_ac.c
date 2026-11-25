@@ -125,7 +125,7 @@ void sa_cd_callback_init(s32 mode) {
         }
 
         if (FFXIsDebug()) {
-            func_001AD0E8();
+            MsEnvInit();
         }
     } else {
         CdEnvInit(1);
