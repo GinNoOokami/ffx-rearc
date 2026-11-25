@@ -27,10 +27,10 @@ typedef struct {
 
 typedef struct {
     /* 0x0 */ s16 id;
-    /* 0x2 */ s16 unk2;     // encountOffset? (relative to listEncount)
-    /* 0x4 */ s16 unk4;     // number of the field's first battle file?
-    /* 0x6 */ char unk6[8]; // field name?
-} BtlListField;             // size:0xE
+    /* 0x2 */ s16 encountDataOffset; // relative to listEncount
+    /* 0x4 */ s16 unk4;              // number of the field's first battle file?
+    /* 0x6 */ char unk6[8];          // field name?
+} BtlListField;                      // size:0xE
 
 typedef struct {
     /* 0x00 */ u8 unk[2];
@@ -114,6 +114,14 @@ s32 brnd(s32 stream);
 // 1ACEA8.c
 s32 MsSetCountryName(char* name);
 /*?*/ void func_001AD0E8();
+
+// 1B3250.c
+void MsBtlListInit(void);
+BtlListField* MsBtlListField(s32 fieldIndex);
+BtlListEncountData* MsBtlListEncount(s32 fieldIndex);
+BtlListGroup* MsBtlListGroup(s32 fieldIndex, s32 groupIndex);
+s32 MsBtlListCDpos(s32 fieldIndex, s32* groupIndex, s32* entryIndex);
+s32 MsBtlListFieldNum(s32 id);
 
 // battle core, not split yet
 s32 func_001B4058();            // Switch MsGetChrTop?

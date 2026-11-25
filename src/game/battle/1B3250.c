@@ -20,7 +20,7 @@ BtlListField* MsBtlListField(s32 fieldIndex) {
 }
 
 BtlListEncountData* MsBtlListEncount(s32 fieldIndex) {
-    return (BtlListEncountData*)(D_00316F70.listEncount + MsBtlListField(fieldIndex)->unk2);
+    return (BtlListEncountData*)(D_00316F70.listEncount + MsBtlListField(fieldIndex)->encountDataOffset);
 }
 
 BtlListGroup* MsBtlListGroup(s32 fieldIndex, s32 groupIndex) {
