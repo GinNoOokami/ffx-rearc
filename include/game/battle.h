@@ -97,7 +97,7 @@ typedef struct {
     /* 0x1988 */ s8 groupIndex;
     /* 0x1989 */ s8 entryIndex;
     /* 0x198A */ u8 pad198A[0x20FC - 0x198A];
-    /* 0x20FC */ s8 unk20FC; // battle draw flag?
+    /* 0x20FC */ s8 draw;    // battle scene ready: effect type 0 encounter transitions wait for it
     /* 0x20FD */ s8 unk20FD; // cursor type?
     /* 0x20FE */ s8 unk20FE;
     /* 0x20FF */ u8 pad20FF[0x212D - 0x20FF];

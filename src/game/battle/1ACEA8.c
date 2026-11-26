@@ -271,7 +271,7 @@ s32 func_001AE348(s32 arg0, s32 fid) {
 
 s8 MsBattleGetStatus(void) { return D_00316F70.unk10; }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AE3C0);
+s8 MsBattleGetDraw(void) { return D_00316F70.draw; }
 
 // MsGetEncountEffect?
 s32 func_001AE3D0(s32 type, s32* outId) {
@@ -322,7 +322,7 @@ s32 MsBattleGetEncountEffectStatus(void) {
         break;
     case 0:
     default:
-        if (D_00316F70.unk20FC) {
+        if (D_00316F70.draw) {
             return 1;
         }
     }
