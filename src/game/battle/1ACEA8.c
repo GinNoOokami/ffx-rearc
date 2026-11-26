@@ -25,6 +25,7 @@ extern s32 D_00319150[]; // Switch save_ram? (+0x3D14 = battle count, MsGetSaveB
 
 s8 MsBattleGetStatus(void);
 s32 func_001AE348(s32 arg0, s32 fid);
+s32 func_001AF370(s32);
 s32 func_00117E28(s32); // Switch Sg_FadeInW?
 
 const char* MsGetBattleVersion(void) { return "Dec  5 2001  22:40:52"; }
@@ -570,7 +571,18 @@ s32 MsGetFileSize(s32 group, s32 altGroup, s32 fid) {
     return altSize < size ? size : altSize;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF310);
+s32 func_001AF310(void) {
+    s32 step = 0;
+    s32 result = 0;
+
+    while (func_001AF370(step) != 0) {
+        result = -1;
+        GetCD()->read_q_sync(0);
+        step++;
+    }
+
+    return result;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF370);
 
