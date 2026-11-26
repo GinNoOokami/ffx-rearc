@@ -129,6 +129,7 @@ s32 MsBtlListCDpos(s32 fieldIndex, s32* groupIndex, s32* entryIndex);
 s32 MsBtlListFieldNum(s32 id);
 
 // battle core, not split yet
+void func_001AFFD8(void);       // Switch MsBtlReadSetScene?
 s32 func_001B4058();            // Switch MsGetChrTop?
 void func_001CCA48(void*, s32); // Switch MsStructClear?
 /*?*/ void func_001CE498(void); // Switch MsEventEffectInit?
@@ -137,5 +138,7 @@ void func_001CEC20(void);
 void func_001D8038(void);                // Switch MsCalcCursorPos?
 void func_001D83D0(void);                // Switch MsNumberDrawProcess?
 /*?*/ void func_001DBAA8(s8, /*?*/ s32); // Switch MsMenuReadText?
+s32 func_001DD698(void);                 // Switch MsImportantRead?
+void func_001DD910(void);                // Switch MsWeaponNameRead?
 
 #endif

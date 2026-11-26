@@ -19,13 +19,19 @@ extern char btl_config_file[];
 extern s32 btl_screen_set;
 extern s32 D_0065FA40;
 extern s32 D_00319150[]; // Switch save_ram? (+0x3D14 = battle count, MsGetSaveBattleCount)
+extern s32 D_0065FA44;   // isEnglishConfig the battle data was last read for
+extern u32 D_0065FA68;   // MsBattleReadDataNB state
+extern s32 D_0065FA6C;   // MsBattleReadDataNB index within the current state
 
 #define ENCOUNT_ROLL_DIST 10.0   // distance walked per encounter roll
 #define ENCOUNT_CHANCE_SCALE 256 // roll chances are out of 256
 
 s8 MsBattleGetStatus(void);
+void func_001ADE50(s32, s32, s32, s32); // Switch MsBattleExe?
 s32 func_001AE348(s32 arg0, s32 fid);
-s32 func_001AF370(s32);
+s32 MsBattleReadDataNB(s32);
+s32 func_001AF4E8(s32);
+void MsBtlSystemDataSet(void);
 s32 func_00117E28(s32); // Switch Sg_FadeInW?
 
 const char* MsGetBattleVersion(void) { return "Dec  5 2001  22:40:52"; }
@@ -571,20 +577,79 @@ s32 MsGetFileSize(s32 group, s32 altGroup, s32 fid) {
     return altSize < size ? size : altSize;
 }
 
-s32 func_001AF310(void) {
-    s32 step = 0;
+s32 MsBattleReadData(void) {
+    s32 counter = 0;
     s32 result = 0;
 
-    while (func_001AF370(step) != 0) {
+    while (MsBattleReadDataNB(counter) != 0) {
         result = -1;
         GetCD()->read_q_sync(0);
-        step++;
+        counter++;
     }
 
     return result;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF370);
+s32 MsBattleReadDataNB(s32 counter) {
+    s32 isEnglishConfig;
+    s32 result = 0;
+
+    if (func_001BD1A0()) {
+        isEnglishConfig = func_001BD228();
+        if (isEnglishConfig != D_0065FA44) {
+            result = -1;
+            if (counter == 0) {
+                D_0065FA68 = 0;
+                D_0065FA6C = 0;
+            }
+
+            switch (D_0065FA68) {
+            case 0:
+                func_001ADE50(-1, 0, 0, 1);
+                D_0065FA68 = 1;
+                break;
+            case 1:
+                func_001AFFD8();
+                MsBtlSystemDataSet();
+                D_0065FA68 = 2;
+                break;
+            case 2:
+                if (func_001AF4E8(D_0065FA6C)) {
+                    D_0065FA6C++;
+                } else {
+                    D_0065FA6C = 0;
+                    D_0065FA68 = 3;
+                }
+                break;
+            case 3:
+                if (func_001AF7E8(D_0065FA6C)) {
+                    D_0065FA6C++;
+                } else {
+                    D_0065FA6C = 0;
+                    D_0065FA68 = 4;
+                }
+                break;
+            case 4:
+                func_001DD698();
+                D_0065FA68 = 5;
+                break;
+            case 5:
+                func_001DD910();
+                D_0065FA68 = 6;
+                break;
+            case 6:
+                func_002659E8();
+                D_0065FA68 = 7;
+                break;
+            default:
+                D_0065FA44 = isEnglishConfig;
+                result = 0;
+                break;
+            }
+        }
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF4E8);
 

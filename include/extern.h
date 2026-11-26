@@ -43,6 +43,7 @@ void func_00241F70(void); // Switch TkMenuLoadIcon (same call in TkInit)?
 
 void func_00254500(MovieCtx*);
 /*?*/ void func_00254650(void*, s32, /*?*/ s32, MovieCtx*);
+void func_002659E8(void); // Switch eiAbmSetLang?
 void func_00265A90(void); // Switch eiAbmLoad (same call in TkInit)?
 
 // 0x292DD8-0x2D19F8: (op) effect operations and op_md model drawing
