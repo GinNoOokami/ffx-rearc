@@ -6,6 +6,8 @@
 typedef struct {
     /* 0x00 */ u8 unk0[0x33 - 0x00];
     /* 0x33 */ u8 unk33; // linkWork?
+    /* 0x34 */ u8 unk34[0xAA - 0x34];
+    /* 0xAA */ u8 unkAA; // bindId?
 } AtelBasicWork;
 
 // Event script VM (Switch Atel* names) and its native functions; not split yet.

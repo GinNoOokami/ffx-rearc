@@ -31,7 +31,12 @@ u8 AtelGetEventActorLinkWork(s32 actorId) {
     return work->unk33;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148980);
+void AtelSetEventActorLinkWork(s32 actorId, u8 value) {
+    void* prevCtrl = func_0013A590(0);
+
+    func_0013ABF0(actorId)->unk33 = value;
+    func_0013A580(prevCtrl);
+}
 
 s32 AtelGetEventActorTotal(void) {
     void* prevCtrl = func_0013A590(0);
@@ -67,7 +72,13 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148D58);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148DB8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148E20);
+u8 AtelGetEventBindIdFromID(s32 actorId) {
+    void* prevCtrl = func_0013A590(0);
+    u8 bindId = func_0013ABF0(actorId)->unkAA;
+
+    func_0013A580(prevCtrl);
+    return bindId;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148E70);
 
