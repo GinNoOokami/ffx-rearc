@@ -74,7 +74,12 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148B28);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148B98);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148C28);
+void AtelSetEventElemHandleFromID(s32 actorId, s32 elemIndex, void* handle) {
+    void* prevCtrl = func_0013A590(0);
+
+    func_0013B308(func_0013ABF0(actorId), elemIndex, handle);
+    func_0013A580(prevCtrl);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148C90);
 

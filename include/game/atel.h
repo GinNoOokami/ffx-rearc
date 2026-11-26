@@ -20,6 +20,7 @@ u16 func_0013ABB8(void);                                 // Switch AtelGetCurren
 AtelBasicWork* func_0013ABF0(s32 actorId);               // Switch AtelGetBasicWork?
 void* func_0013B2F0(AtelBasicWork* work);                // Switch AtelGetCharHandle?
 void* func_0013B2F8(AtelBasicWork* work, s32 elemIndex); // Switch AtelGetElemHandle?
+void func_0013B308(AtelBasicWork* work, s32 elemIndex, void* handle); // Switch AtelSetElemHandle?
 s32 func_0013AD80(s32, s32);
 s32 func_0013CEB8(s32, s32); // pops an int argument from the argument stack (arg 2); arg 1 only goes to the error call
 u8 func_00142AD8(s32 actorId); // Switch AtelGetActorType? (7 when actorId is out of range)
