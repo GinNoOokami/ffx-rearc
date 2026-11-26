@@ -12,8 +12,11 @@
 #include "mem.h"
 #include "extern.h"
 
-extern s8 D_00316F60[]; // menu text IDs the battle loader reads, -1 ends?
+extern char D_00316F50[]; // "btlenv.txt"
+extern s8 D_00316F60[];   // menu text IDs the battle loader reads, -1 ends?
 extern char btl_file_name_country[];
+extern char btl_config_file[];
+extern s32 btl_screen_set;
 extern s32 D_0065FA40;
 extern s32 D_00319150[]; // Switch save_ram? (+0x3D14 = battle count, MsGetSaveBattleCount)
 
@@ -82,10 +85,24 @@ s32 MsSetCountryName(char* name) {
     return result;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AD020);
+void MsDebugInfoRead(void) {
+    s32 err;
+
+    btl_screen_set = FFXGetVideoMode();
+    if (FFXIsDebug()) {
+        sprintf(btl_config_file, "host0:%s", D_00316F50);
+        D_0065FA40 = func_204CB90(btl_config_file, &err);
+        if (err != 0) {
+            sprintf(btl_config_file, "host0:/home/%s/%s", func_0011A470(), D_00316F50);
+            D_0065FA40 = func_204CB90(btl_config_file, &err);
+        }
+        MsSetCountryName(btl_file_name_country);
+    }
+}
 
 void MsEnvInit(void) {
     char buf[128];
+
     if (FFXIsDebug()) {
         MsSetCountryName(btl_file_name_country);
         if (D_00316F70.unk26 == 1) {

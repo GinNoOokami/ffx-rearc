@@ -14,7 +14,7 @@ s32 func_00116068(void);
 void func_00119028(s32);
 void func_00119038(s32);
 char* func_0011A330(s32);
-char* func_0011A470(void);       // user name?
+char* func_0011A470(void);       // Switch Sg_GetUserName?
 const char* func_0011A480(void); // returns "sugimoto"
 void func_0011A538(s32* out);
 void func_0011A5A0(s32, s32);

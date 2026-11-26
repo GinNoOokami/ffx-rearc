@@ -16,6 +16,7 @@ extern s32 D_02004A28;
 extern s32 D_02004A2C;
 
 /*?*/ void func_202CEF8(const char*, const char*);
+s32 func_204CB90(const char* path, s32* err); // Switch MsDebugEnvLoad?
 void func_2031978(void);
 void func_2038578(void);
 s32 func_2058368(const char* path);
