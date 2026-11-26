@@ -85,6 +85,9 @@ segments:
     - [0x0AF888, asm, 1AF888]
     - [0x0B3250, c, game/battle/1B3250]
     - [0x0B34F8, asm, 1B34F8]
+    - [0x0B8920, c, game/battle/1B8920]
+    - [0x0BC308, c, game/battle/1BC308]
+    - [0x0C05E8, asm, 1C05E8]
     - [0x154830, c, lib/decode]
     - [0x154958, c, lib/read_debug]
     - [0x155928, hasm, lib/255928]
@@ -137,6 +140,9 @@ segments:
     - [0x46DBB0, .rodata, game/battle/1ACEA8]
     - [0x46DDD8, pad, 56DDD8] # the .rodata after it starts 16-aligned; subalign 8 can't express that
     - [0x46DDE0, rodata, 56DDE0]
+    - [0x46E030, .rodata, game/battle/1B8920]
+    - [0x46E100, .rodata, game/battle/1BC308]
+    - [0x46E1B0, rodata, 56E1B0]
     - [0x4733C8, .rodata, lib/decode]
     - [0x4733E0, .rodata, lib/read_debug]
     - [0x473424, pad, 573424] # the .rodata after it starts 16-aligned; subalign 8 can't express that

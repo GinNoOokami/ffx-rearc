@@ -1,0 +1,133 @@
+#include "common.h"
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8920);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B89C0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B89E8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8A00);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8A90);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8AE8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8BA0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8BB8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8C30);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9260);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B92B0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9320);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B93B0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9440);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B94A0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B95B0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9678);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B96B8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9770);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B97A8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9F18);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BA5E8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BA698);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BAC70);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BACA0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BAD50);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB008);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB058);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB0B0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB0B8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB0D8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB0F8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB118);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB138);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB158);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB178);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB198);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB1C0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB1E8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB210);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB238);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB248);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB2B8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB430);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB6C0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB7F8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BBAA0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BBBC0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BBC88);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BBCC0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BBDD0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BBF50);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC020);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC058);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC078);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC098);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC0C0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC110);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC138);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC160);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC188);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC1B0);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC1D8);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC210);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC248);
+
+INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC2A8);
