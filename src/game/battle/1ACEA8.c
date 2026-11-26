@@ -29,6 +29,9 @@ extern s32 D_0065FA6C;   // MsBattleReadDataNB index within the current state
 s8 MsBattleGetStatus(void);
 void func_001ADE50(s32, s32, s32, s32); // Switch MsBattleExe?
 s32 func_001AE348(s32 arg0, s32 fid);
+void func_001ADD68(s32 slot);
+void func_001ADDB0(void);
+void func_001AED38(void); // Switch MsBtlBridgeBtl2Event?
 s32 MsBattleReadDataNB(s32);
 s32 func_001AF4E8(s32);
 void MsBtlSystemDataSet(void);
@@ -231,7 +234,31 @@ void MsBattleChangeField(s32 fieldId) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADB40);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADCA0);
+void MsBattleFree(void) {
+    if (D_00316F70.unk10) {
+        func_001BF180();
+        func_00121C18(0);
+        func_001ADDB0();
+        func_001D7FB8();
+        func_001B8A90();
+        func_001D9F90();
+        func_001DF620();
+        func_001B0A68();
+        func_001CED10();
+        func_001CB760();
+        func_00214AC8();
+        func_001AED38();
+        func_001ADD68(1);
+        func_001B4350();
+        func_001B14F8();
+        func_001CCB08();
+        func_001B4068();
+
+        D_00316F70.unk1752 = 0;
+        D_00316F70.unk10 = 0;
+        D_00316F70.unk2078 = 0;
+    }
+}
 
 // MsBattleFreeData?
 void func_001ADD68(s32 slot) {

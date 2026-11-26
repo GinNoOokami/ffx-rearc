@@ -18,6 +18,7 @@ char* func_0011A470(void);       // Switch Sg_GetUserName?
 const char* func_0011A480(void); // returns "sugimoto"
 void func_0011A538(s32* out);
 void func_0011A5A0(s32, s32);
+void func_00121C18(s32); // Switch Sg_IdSetEffectTableIndex?
 
 /* other game code */
 // Switch yiSetDrawMask?
@@ -39,6 +40,7 @@ void func_0020A798(void);
 /*?*/ void func_0020AD98();
 /*?*/ void func_0020D2A0();
 s32 func_0020D378(void);
+void func_00214AC8(void); // Switch TOClearBtlWindow?
 void func_00241F70(void); // Switch TkMenuLoadIcon (same call in TkInit)?
 
 void func_00254500(MovieCtx*);

@@ -83,6 +83,7 @@ typedef struct {
     u32 unk0_0 : 7;
     u32 unk0_7 : 1;
 } Unk0031CE5C;
+void func_001BF180(void);         // Switch MsSaveEncountCheck?
 Unk0031CE5C* func_001BF2B8(void); // returns &D_0031CE5C
 void func_001BF338(s32, s32);     // Switch MsSaveAddHP?
 void func_001BF388(s32, s32);     // Switch MsSaveAddMP?

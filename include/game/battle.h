@@ -106,11 +106,15 @@ typedef struct {
     /* 0x012C */ u8* unk12C; // encounter number?
     /* 0x0130 */ u8 pad130[0x15C8 - 0x0130];
     /* 0x15C8 */ void* unk15C8; // buffer a battle script command allocates?
-    /* 0x15CC */ u8 pad15CC[0x1986 - 0x15CC];
+    /* 0x15CC */ u8 pad15CC[0x1752 - 0x15CC];
+    /* 0x1752 */ s8 unk1752;
+    /* 0x1753 */ u8 pad1753[0x1986 - 0x1753];
     /* 0x1986 */ s16 fieldIndex; // the battle to run (set by event requests and the encounter roll)
     /* 0x1988 */ s8 groupIndex;
     /* 0x1989 */ s8 entryIndex;
-    /* 0x198A */ u8 pad198A[0x20FC - 0x198A];
+    /* 0x198A */ u8 pad198A[0x2078 - 0x198A];
+    /* 0x2078 */ s16 unk2078;
+    /* 0x207A */ u8 pad207A[0x20FC - 0x207A];
     /* 0x20FC */ s8 draw;       // battle scene ready: effect type 0 encounter transitions wait for it
     /* 0x20FD */ s8 cursorType; // target cursor: 0 = Up/Down moves, Left/Right changes side; 2 = swapped; 1/3 reversed?
     /* 0x20FE */ s8 unk20FE;
@@ -144,16 +148,27 @@ s32 MsBtlListFieldNum(s32 id);
 
 // battle core, not split yet
 void func_001AFFD8(void);       // Switch MsBtlReadSetScene?
+void func_001B0A68(void);       // Switch MsBtlReadSceneFree?
+void func_001B14F8(void);       // Switch MsAtelRegistFree?
 s32 func_001B4058();            // Switch MsGetChrTop?
+void func_001B4068(void);       // Switch MsBtlChrFreeMem?
+void func_001B4350(void);       // Switch MsBtlChrFreeAll?
+void func_001B8A90(void);       // Switch MsBtlFreeItemMem?
+void func_001CB760(void);       // Switch MsDebugCameraSleepInit?
 void func_001CCA48(void*, s32); // Switch MsStructClear?
+void func_001CCB08(void);       // Switch MsEffectEnvFree?
 /*?*/ void func_001CE498(void); // Switch MsEventEffectInit?
 /*?*/ void func_001CEB60();     // Switch MsEtEffectReadInit?
 void func_001CEC20(void);
+void func_001CED10(void);                // Switch MsEtEffectStop?
+void func_001D7FB8(void);                // Switch MsNumberFreeMem?
 void func_001D8038(void);                // Switch MsCalcCursorPos?
 void func_001D83D0(void);                // Switch MsNumberDrawProcess?
+void func_001D9F90(void);                // Switch MsBattleSpecialFree?
 /*?*/ void func_001DBAA8(s8, /*?*/ s32); // Switch MsMenuReadText?
 s32 func_001DD698(void);                 // Switch MsImportantRead?
 void func_001DD910(void);                // Switch MsWeaponNameRead?
+void func_001DF620(void);                // Switch MsSEPbattleClear?
 void func_001E0DB0(void*, s32);          // Switch MsMemCheckRegist?
 
 #endif
