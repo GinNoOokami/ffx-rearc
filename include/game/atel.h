@@ -18,6 +18,7 @@ void* func_0013A590(s32 index);                          // Switch AtelChangeCur
 void func_0013ABB0(/*?*/ s32);                           // Switch AtelCheckMemory (same call in TkCtrl, empty on both)?
 u16 func_0013ABB8(void);                                 // Switch AtelGetCurrentActorTotal?
 AtelBasicWork* func_0013ABF0(s32 actorId);               // Switch AtelGetBasicWork?
+void* func_0013B2F0(AtelBasicWork* work);                // Switch AtelGetCharHandle?
 void* func_0013B2F8(AtelBasicWork* work, s32 elemIndex); // Switch AtelGetElemHandle?
 s32 func_0013AD80(s32, s32);
 s32 func_0013CEB8(s32, s32); // pops an int argument from the argument stack (arg 2); arg 1 only goes to the error call
