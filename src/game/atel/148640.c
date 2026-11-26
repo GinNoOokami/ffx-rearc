@@ -80,7 +80,13 @@ u8 AtelGetEventBindIdFromID(s32 actorId) {
     return bindId;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148E70);
+u16 AtelGetEventCharIDFromID(s32 actorId) {
+    void* prevCtrl = func_0013A590(0);
+    u16 charId = func_0013ABF0(actorId)->unkA8;
+
+    func_0013A580(prevCtrl);
+    return charId;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148EC0);
 
