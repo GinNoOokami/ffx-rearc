@@ -96,7 +96,13 @@ void AtelSetEventElemPosFromID(s32 actorId, s32 elemIndex, s32 pos) {
     func_0013A580(prevCtrl);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148D58);
+u16 AtelGetEventElemCharIDFromID(s32 actorId, s32 elemIndex) {
+    void* prevCtrl = func_0013A590(0);
+    u16 charId = func_0013ABF0(actorId)->unkB04[elemIndex];
+
+    func_0013A580(prevCtrl);
+    return charId;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148DB8);
 
