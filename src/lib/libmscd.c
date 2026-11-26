@@ -719,26 +719,120 @@ void cd_decode_data(ReadQEntry* entry) {
 
 void sa_read_callback(ReadQEntry* arg0) { SPAD_CALL(D_00591AD0, 0x4000, arg0->callback, arg0); }
 
-// Not matching yet. The C below has the target's behaviour without gotos; it compiles to 257 words
-// (target 244).
+// Not matching in its original shape. The first version below matches, but its gotos stand in
+// for code not yet identified; the NON_MATCHING version is the same logic without gotos.
 // For compressed entries (entry->compressed, entry->size < size) the target reads the first
 // sectors, tests the first data byte and, if it is nonzero, carries on in the generic read code:
-// the long read joins at the `rest` test (0x163B68), the one-sector read at the FlushCache/memcpy
-// tail (0x163BE4), so that path runs FlushCache twice (0x163AFC, 0x163BE8). The PC port's version
-// (0x76E1C0) has the same flow.
-// Here those continuations are written out a second time, the stored (first byte 0) paths set
-// `stored` to skip the unpack, and a failed HDD read clears exFile to fall back to the disc. gcc
-// keeps all of that: cross-jumping only merges identical code after register allocation, and the
-// `stored`/exFile re-tests are not folded away. That is the 13 extra words.
-// Gotos at the two joins plus one for the HDD exit give 245 words, but still differ: the target
-// recomputes size / 2048 at the partial read (0x163B70), copies rest at the tail (0x163BEC) and
-// keeps %hi(cur_task) in s8 for the whole function.
-// Helpers are ruled out: this compiler won't inline a static inline function that ends in a call
-// (memcpy), so they'd show up as calls. Compiler options are not the cause: the rest of
-// read_debug.c (same library) matches with -O2 -G0, and -fno-cse-follow-jumps, the only option
-// found that makes the division recompute, breaks two of those matches.
+// the long read joins at the remainder test (0x163B68), the one-sector read at the
+// FlushCache/memcpy tail (0x163BE4). The PC port's version (0x76E1C0) has the same flow.
+// The join is in the source, not made by gcc: the partial read recomputes size / 2048 (0x163B70)
+// instead of reusing the generic test's quotient, and CSE only loses a value at a label with
+// more than one predecessor. Written without gotos (the continuations duplicated, a `stored`
+// flag to skip the unpack) the same logic compiles to 257 words (target 244), and no structured
+// shape tried gives these joins: gcc 2.95 keeps blocks in source order and doesn't fold a flag
+// test per path. The original probably has a structured shape that hasn't been found yet.
 #ifndef NON_MATCHING
-INCLUDE_ASM("asm/jp_intl/nonmatchings/lib/libmscd", ReadQEntryRead);
+void ReadQEntryRead(CdRead* archive, ReadQEntry* entry, s32 index) {
+    ExFile* exFile;
+    s32 start;
+    s32 size;
+    s32 secs;
+    s32 rest;
+
+    if (archive->busy != 0) {
+        return;
+    }
+
+    archive->busy_index = index;
+    archive->busy = 1;
+    archive->host_fd = 0;
+
+    start = cur_task->ticks;
+    size = entry->disc_size;
+
+    exFile = check_ex_file(entry->group, entry->no);
+    if (exFile != NULL) {
+        sprintf(D_00595AF0, D_0056B768, exFile->name);
+        func_00166798(D_00595AF0, entry->buffer, exFile->size, exFile->offset);
+        if (func_00165EB8() == 0) {
+            goto done;
+        }
+        ffx_hddmode = 0;
+        TkRefreshHDDMode();
+    }
+
+    if (entry->compressed != 0 && entry->size < size) {
+        size = entry->size + 5;
+        secs = size / 2048;
+        if (secs != 0 && size > 0) {
+            Sa_CdRead_task(entry->lsn, size, entry->buffer, &read_mode, entry->group);
+            FlushCache(0);
+            if (*(char*)entry->buffer != 0) {
+                goto partial;
+            }
+            rest = secs * 2048;
+            memcpy(entry->buffer, (char*)entry->buffer + 5, rest);
+            size -= rest;
+            Sa_CdRead_task(entry->lsn + secs, 0x800, scratch_buff, &read_mode, entry->group);
+            FlushCache(0);
+            memcpy((char*)entry->buffer + rest, scratch_buff, size - 5);
+        } else {
+            Sa_CdRead_task(entry->lsn, 0x800, scratch_buff, &read_mode, entry->group);
+            FlushCache(0);
+            if (*scratch_buff != 0) {
+                goto copy;
+            }
+            memcpy(entry->buffer, scratch_buff + 5, size - 5);
+        }
+        goto done;
+    }
+    if (size / 2048 != 0) {
+        Sa_CdRead_task(entry->lsn, entry->disc_size, entry->buffer, &read_mode, entry->group);
+    partial:
+        if ((size & 2047) != 0) {
+            Sa_CdRead_task(entry->lsn + size / 2048, 0x800, scratch_buff, &read_mode, entry->group);
+            goto copy;
+        }
+        FlushCache(0);
+        goto decode;
+    }
+    Sa_CdRead_task(entry->lsn, 0x800, scratch_buff, &read_mode, entry->group);
+copy:
+    rest = size & 0x7FF;
+    FlushCache(0);
+    memcpy((char*)entry->buffer + size - rest, scratch_buff, rest);
+decode:
+    if (entry->compressed != 0) {
+        if (TkGetFFXCofingAdrs()->threadMode != 0) {
+            while (D_0030DAB4 != 0) {
+                task_wait(1);
+            }
+            D_0057C700 = entry;
+            D_0030DAB4 = 1;
+            TkSignalSemaBGThread();
+            while (D_0030DAB4 != 0) {
+                task_wait(1);
+            }
+        } else {
+            cd_decode_data(entry);
+        }
+    }
+
+done:
+    start = cur_task->ticks - start;
+    last_read_ticks = start;
+    last_read_size = cd_read_size;
+    if (entry->callback != NULL) {
+        sa_read_callback(entry);
+    }
+
+    archive->busy = 0;
+    archive->busy_index = -1;
+    archive->host_fd = -1;
+
+    entry->active = 0;
+    entry->req_no = 0;
+}
 #else
 void ReadQEntryRead(CdRead* archive, ReadQEntry* entry, s32 index) {
     ExFile* exFile;
