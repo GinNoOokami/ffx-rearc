@@ -46,7 +46,13 @@ s32 AtelGetEventActorTotal(void) {
     return total;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148A18);
+u8 AtelGetEventActorType(s32 actorId) {
+    void* prevCtrl = func_0013A590(0);
+    u8 type = func_00142AD8(actorId);
+
+    func_0013A580(prevCtrl);
+    return type;
+}
 
 void* AtelGetEventCharHandleFromID(s32 actorId) {
     void* prevCtrl = func_0013A590(0);
