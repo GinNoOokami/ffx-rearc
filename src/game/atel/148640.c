@@ -23,7 +23,13 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148870);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148898);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148930);
+u8 AtelGetEventActorLinkWork(s32 actorId) {
+    void* prevCtrl = func_0013A590(0);
+    AtelBasicWork* work = func_0013ABF0(actorId);
+
+    func_0013A580(prevCtrl);
+    return work->unk33;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148980);
 
