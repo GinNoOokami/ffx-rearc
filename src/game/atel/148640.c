@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/atel.h"
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148640);
 
@@ -26,7 +27,13 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148930);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148980);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_001489D0);
+s32 AtelGetEventActorTotal(void) {
+    void* prevCtrl = func_0013A590(0);
+    s32 total = func_0013ABB8();
+
+    func_0013A580(prevCtrl);
+    return total;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148A18);
 
