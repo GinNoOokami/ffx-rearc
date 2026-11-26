@@ -531,7 +531,7 @@ void MsGetMapCenter(sceVu0FVECTOR arg0) {
     }
 }
 
-s8 MsBattleCursorType(void) { return D_00316F70.unk20FD; }
+s8 MsBattleCursorType(void) { return D_00316F70.cursorType; }
 
 void* MsBattleGetFontAddress(void) {
     if (D_00316F70.unk10) {
