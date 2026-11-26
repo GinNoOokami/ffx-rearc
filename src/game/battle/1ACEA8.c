@@ -27,7 +27,7 @@ s8 MsBattleGetStatus(void);
 s32 func_001AE348(s32 arg0, s32 fid);
 s32 func_00117E28(s32); // Switch Sg_FadeInW?
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ACEA8);
+const char* MsGetBattleVersion(void) { return "Dec  5 2001  22:40:52"; }
 
 void MsBattleMemInit(void) {
     D_0065FA40 = 0;
