@@ -651,7 +651,79 @@ s32 MsBattleReadDataNB(s32 counter) {
     return result;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001AF4E8);
+// MsBtlReadTable?
+s32 func_001AF4E8(s32 tableIndex) {
+    s32 size;
+    void* buf;
+    s32 result = -1;
+
+    switch (tableIndex) {
+    case 0:
+        D_00316F70.commandSize = MsGetFileSize(13, 7, 2);
+        if (D_00316F70.commandData == NULL) {
+            Mem_SetAlignment(0x40);
+            buf = Mem_Alloc(D_00316F70.commandSize, 5, "command", -1);
+            D_00316F70.commandData = buf;
+            func_001E0DB0(buf, D_00316F70.commandSize);
+        }
+        GetCD()->read_q_file_add(2, D_00316F70.commandData, NULL, NULL);
+        break;
+    case 1:
+        D_00316F70.plyRomSize = MsGetFileSize(13, 7, 8);
+        if (D_00316F70.plyRomData == NULL) {
+            Mem_SetAlignment(0x40);
+            buf = Mem_Alloc(D_00316F70.plyRomSize, 5, "ply_rom", -1);
+            D_00316F70.plyRomData = buf;
+            func_001E0DB0(buf, D_00316F70.plyRomSize);
+        }
+        GetCD()->read_q_file_add(8, D_00316F70.plyRomData, NULL, NULL);
+        break;
+    case 2:
+        D_00316F70.aAbilitySize = MsGetFileSize(13, 7, 9);
+        if (D_00316F70.aAbilityData == NULL) {
+            Mem_SetAlignment(0x40);
+            buf = Mem_Alloc(D_00316F70.aAbilitySize, 5, "a_ability", -1);
+            D_00316F70.aAbilityData = buf;
+            func_001E0DB0(buf, D_00316F70.aAbilitySize);
+        }
+        GetCD()->read_q_file_add(9, D_00316F70.aAbilityData, NULL, NULL);
+        break;
+    case 3:
+        D_00316F70.itemSize = MsGetFileSize(13, 7, 13);
+        if (D_00316F70.itemData == NULL) {
+            Mem_SetAlignment(0x40);
+            buf = Mem_Alloc(D_00316F70.itemSize, 5, "item", -1);
+            D_00316F70.itemData = buf;
+            func_001E0DB0(buf, D_00316F70.itemSize);
+        }
+        GetCD()->read_q_file_add(13, D_00316F70.itemData, NULL, NULL);
+        break;
+    case 4:
+        size = MsGetFileSize(13, 7, 19);
+        if (D_00316F70.monMagic1Data == NULL) {
+            Mem_SetAlignment(0x40);
+            buf = Mem_Alloc(size, 5, "monmagic1", -1);
+            D_00316F70.monMagic1Data = buf;
+            func_001E0DB0(buf, size);
+        }
+        GetCD()->read_q_file_add(19, D_00316F70.monMagic1Data, NULL, NULL);
+        break;
+    case 5:
+        size = MsGetFileSize(13, 7, 20);
+        if (D_00316F70.monMagic2Data == NULL) {
+            Mem_SetAlignment(0x40);
+            buf = Mem_Alloc(size, 5, "monmagic2", -1);
+            D_00316F70.monMagic2Data = buf;
+            func_001E0DB0(buf, size);
+        }
+        GetCD()->read_q_file_add(20, D_00316F70.monMagic2Data, NULL, NULL);
+        break;
+    default:
+        result = 0;
+        break;
+    }
+    return result;
+}
 
 // MsBtlReadMenuText?
 s32 func_001AF7E8(s32 arg0) {

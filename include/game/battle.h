@@ -70,7 +70,21 @@ typedef struct {
     /* 0x0027 */ s8 unk27;
     /* 0x0028 */ u8 pad28[0x4B - 0x28];
     /* 0x004B */ s8 unk4B; // map circle on?
-    /* 0x004C */ u8 pad4C[0x00B4 - 0x004C];
+    /* 0x004C */ u8 pad4C[0x005C - 0x004C];
+    /* 0x005C */ void* commandData;
+    /* 0x0060 */ void* monMagic1Data;
+    /* 0x0064 */ void* monMagic2Data;
+    /* 0x0068 */ void* plyRomData; // player fixed data?
+    /* 0x006C */ u8 pad6C[0x0070 - 0x006C];
+    /* 0x0070 */ void* itemData;
+    /* 0x0074 */ void* aAbilityData; // auto-abilities?
+    /* 0x0078 */ u8 pad78[0x0098 - 0x0078];
+    /* 0x0098 */ u16 commandSize;
+    /* 0x009A */ u16 plyRomSize;
+    /* 0x009C */ u8 pad9C[0x009E - 0x009C];
+    /* 0x009E */ u16 itemSize;
+    /* 0x00A0 */ u16 aAbilitySize;
+    /* 0x00A2 */ u8 padA2[0x00B4 - 0x00A2];
     /* 0x00B4 */ UnkStub2 unkB4[2];
     /* 0x00F4 */ BtlListData* listData;
     /* 0x00F8 */ BtlListField* listField;
@@ -140,5 +154,6 @@ void func_001D83D0(void);                // Switch MsNumberDrawProcess?
 /*?*/ void func_001DBAA8(s8, /*?*/ s32); // Switch MsMenuReadText?
 s32 func_001DD698(void);                 // Switch MsImportantRead?
 void func_001DD910(void);                // Switch MsWeaponNameRead?
+void func_001E0DB0(void*, s32);          // Switch MsMemCheckRegist?
 
 #endif
