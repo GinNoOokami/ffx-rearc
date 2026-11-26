@@ -127,7 +127,15 @@ u16 AtelGetEventCharIDFromID(s32 actorId) {
     return charId;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148EC0);
+void AtelSetEventCharHandleFromID(s32 actorId, void* handle) {
+    void* prevCtrl = func_0013A590(0);
+    AtelBasicWork* work = func_0013ABF0(actorId);
+
+    if (work->unkAA == 1) {
+        work->unk9C = handle;
+    }
+    func_0013A580(prevCtrl);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148F20);
 
