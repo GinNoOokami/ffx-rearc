@@ -15,6 +15,8 @@ typedef struct {
     /* 0xAF4 */ void* unkAF4[2]; // elemHandles?
     /* 0xAFC */ s32 unkAFC[2];   // elemPos?
     /* 0xB04 */ u16 unkB04[2];   // elemCharIds?
+    /* 0xB08 */ u8 unkB08[0xB14 - 0xB08];
+    /* 0xB14 */ u16 unkB14; // elemStatus?
 } AtelBasicWork;
 
 // Event script VM (Switch Atel* names) and its native functions; not split yet.
