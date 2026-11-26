@@ -83,7 +83,17 @@ s32 AtelGetEventElemStatus(s32 actorId, s32 elemIndex) {
     return result;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/atel/148640", func_00148B98);
+void AtelSetEventElemStatus(s32 actorId, s32 elemIndex, s32 on) {
+    void* prevCtrl = func_0013A590(0);
+    AtelBasicWork* work = func_0013ABF0(actorId);
+
+    if (on) {
+        work->unkB14 |= 1 << elemIndex;
+    } else {
+        work->unkB14 &= ~(1 << elemIndex);
+    }
+    func_0013A580(prevCtrl);
+}
 
 void AtelSetEventElemHandleFromID(s32 actorId, s32 elemIndex, void* handle) {
     void* prevCtrl = func_0013A590(0);
