@@ -11177,6 +11177,7 @@ ms_rand_seed_normal = 0x00316DB0; // size:0x4
 ms_rand_seed_timer = 0x00316DB4; // size:0x4
 sRandMul = 0x00316DB8; // size:0x110
 sRandXor = 0x00316EC8; // size:0x88
+D_00316F70 = 0x00316F70; // size:0x2148
 btl_file_name_country = 0x003190B8; // original name, from the Switch port's exported symbol
 btl_config_file = 0x003190C0; // size:0x20 original name, from the Switch port's exported symbol
 btl_screen_set = 0x003190E0; // size:0x4 original name, from the Switch port's exported symbol

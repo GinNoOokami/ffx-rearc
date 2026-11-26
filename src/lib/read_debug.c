@@ -9,7 +9,7 @@
 #include "mem.h"
 #include "lib/read_debug.h"
 #include "common/tklib.h"
-#include "common/2D8E28.h"
+#include "common/2D8F48.h"
 #include "common/2D93C0.h"
 #include "lib/sasa.h"
 #include "game/battle.h"

@@ -6,7 +6,7 @@
 #include "common.h"
 #include "common/2D19F8.h"
 #include "common/2D3A08.h"
-#include "common/2D8E28.h"
+#include "common/2D8F48.h"
 
 extern char D_00575B88[]; // "pfs:"
 extern char D_00575B90[]; // "hdd:"

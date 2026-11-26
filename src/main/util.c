@@ -10,7 +10,7 @@
 #include "devkit.h"
 #include "game/chr.h"
 #include "mem.h"
-#include "common/2D8E28.h"
+#include "common/2D8F48.h"
 
 typedef enum { PC_READ_ALLOC_DEFAULT, PC_READ_ALLOC_DEBUG, PC_READ_ALLOC_FROM_END } PcReadAllocMode;
 
