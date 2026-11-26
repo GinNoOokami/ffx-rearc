@@ -29,6 +29,7 @@ extern s32 D_0065FA6C;   // MsBattleReadDataNB index within the current state
 s8 MsBattleGetStatus(void);
 void func_001ADE50(s32, s32, s32, s32); // Switch MsBattleExe?
 s32 func_001AE348(s32 arg0, s32 fid);
+void MsBattleFree(void);
 void func_001ADD68(s32 slot);
 void func_001ADDB0(void);
 void func_001AED38(void); // Switch MsBtlBridgeBtl2Event?
@@ -232,7 +233,43 @@ void MsBattleChangeField(s32 fieldId) {
     func_001AD8D0(fieldId, 0);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1ACEA8", func_001ADB40);
+void MsBattleAllFree(void) {
+    MsBattleFree();
+    func_001ADD68(0);
+    func_001DBB80(0);
+    func_001DBB80(1);
+    func_001DBB80(3);
+    func_001DBB80(4);
+    func_001DBB80(5);
+    func_001DBB80(6);
+    func_001DBB80(8);
+    func_001DBB80(0xA);
+    func_001DBB80(0xB);
+    func_001DBB80(0xC);
+    func_001DBB80(7);
+    func_001DBB80(0xE);
+    func_001DBB80(9);
+    func_001DBB80(0xF);
+    func_001DBB80(0x10);
+    func_001DD3E8();
+    func_001DD9A8();
+    func_001E0E80();
+
+    Mem_Free(D_00316F70.listData, 5);
+    Mem_Free(D_00316F70.commandData, 5);
+    Mem_Free(D_00316F70.monMagic1Data, 5);
+    Mem_Free(D_00316F70.monMagic2Data, 5);
+    Mem_Free(D_00316F70.aAbilityData, 5);
+    Mem_Free(D_00316F70.summonStatsData, 5);
+    Mem_Free(D_00316F70.plyRomData, 5);
+    Mem_Free(D_00316F70.unk6C, 5);
+    Mem_Free(D_00316F70.itemData, 5);
+    Mem_Free(D_00316F70.magicListData, 5);
+    Mem_Free(D_00316F70.stNumberData, 5);
+    Mem_Free(D_00316F70.unk84, 5);
+    Mem_Free(D_00316F70.unk94, 5);
+    Mem_Free(D_00316F70.unk90, 5);
+}
 
 void MsBattleFree(void) {
     if (D_00316F70.unk10) {

@@ -75,10 +75,17 @@ typedef struct {
     /* 0x0060 */ void* monMagic1Data;
     /* 0x0064 */ void* monMagic2Data;
     /* 0x0068 */ void* plyRomData; // player fixed data?
-    /* 0x006C */ u8 pad6C[0x0070 - 0x006C];
+    /* 0x006C */ void* unk6C;
     /* 0x0070 */ void* itemData;
-    /* 0x0074 */ void* aAbilityData; // auto-abilities?
-    /* 0x0078 */ u8 pad78[0x0098 - 0x0078];
+    /* 0x0074 */ void* aAbilityData;    // auto-abilities?
+    /* 0x0078 */ void* summonStatsData; // "sum_ass": aeon minimum stats, 10 aeons x 20 tiers of 30 battles
+    /* 0x007C */ u8 pad7C[0x0080 - 0x007C];
+    /* 0x0080 */ void* magicListData; // effect number -> effect module map
+    /* 0x0084 */ void* unk84;
+    /* 0x0088 */ void* stNumberData;
+    /* 0x008C */ u8 pad8C[0x0090 - 0x008C];
+    /* 0x0090 */ void* unk90;
+    /* 0x0094 */ void* unk94;
     /* 0x0098 */ u16 commandSize;
     /* 0x009A */ u16 plyRomSize;
     /* 0x009C */ u8 pad9C[0x009E - 0x009C];
@@ -166,9 +173,13 @@ void func_001D8038(void);                // Switch MsCalcCursorPos?
 void func_001D83D0(void);                // Switch MsNumberDrawProcess?
 void func_001D9F90(void);                // Switch MsBattleSpecialFree?
 /*?*/ void func_001DBAA8(s8, /*?*/ s32); // Switch MsMenuReadText?
+void func_001DBB80(s32);                 // Switch MsMenuFreeText?
 s32 func_001DD698(void);                 // Switch MsImportantRead?
+void func_001DD3E8(void);                // Switch MsFieldItemFree?
 void func_001DD910(void);                // Switch MsWeaponNameRead?
+void func_001DD9A8(void);                // Switch MsWeaponNameFree?
 void func_001DF620(void);                // Switch MsSEPbattleClear?
 void func_001E0DB0(void*, s32);          // Switch MsMemCheckRegist?
+void func_001E0E80(void);                // Switch MsMemCheckFree?
 
 #endif
