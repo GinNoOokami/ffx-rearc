@@ -4,11 +4,13 @@
 #include "common.h"
 
 // Event script VM (Switch Atel* names) and its native functions; not split yet.
-s32 func_00138220(void);         // Switch AtelGetAsia (same call in TkInitSaveWork)?
-void* func_0013A580(void* ctrl); // Switch AtelSetCurrentCtrl?
-void* func_0013A590(s32 index);  // Switch AtelChangeCurrentCtrl?
-void func_0013ABB0(/*?*/ s32);   // Switch AtelCheckMemory (same call in TkCtrl, empty on both)?
-u16 func_0013ABB8(void);         // Switch AtelGetCurrentActorTotal?
+s32 func_00138220(void);                        // Switch AtelGetAsia (same call in TkInitSaveWork)?
+void* func_0013A580(void* ctrl);                // Switch AtelSetCurrentCtrl?
+void* func_0013A590(s32 index);                 // Switch AtelChangeCurrentCtrl?
+void func_0013ABB0(/*?*/ s32);                  // Switch AtelCheckMemory (same call in TkCtrl, empty on both)?
+u16 func_0013ABB8(void);                        // Switch AtelGetCurrentActorTotal?
+void* func_0013ABF0(s32 actorId);               // Switch AtelGetBasicWork?
+void* func_0013B2F8(void* work, s32 elemIndex); // Switch AtelGetElemHandle?
 s32 func_0013AD80(s32, s32);
 s32 func_0013CEB8(s32, s32); // pops an int argument from the argument stack (arg 2); arg 1 only goes to the error call
 /*?*/ void func_00145888();  // Switch AtelRemoveTotal (same call in TkRemove)?
