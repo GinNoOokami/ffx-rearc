@@ -11182,3 +11182,5 @@ btl_file_name_country = 0x003190B8; // original name, from the Switch port's exp
 btl_config_file = 0x003190C0; // size:0x20 original name, from the Switch port's exported symbol
 btl_screen_set = 0x003190E0; // size:0x4 original name, from the Switch port's exported symbol
 sRandSeed = 0x0065F930; // size:0x110
+sMemCheckTotal = 0x00662AE0; // size:0x4
+sMemCheckReserve = 0x00662AE4; // size:0x4

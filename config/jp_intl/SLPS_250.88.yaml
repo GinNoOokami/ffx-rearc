@@ -184,6 +184,8 @@ segments:
     - { type: bss,  vram: 0x0058CA48, name: 58CA48 } # starts with the gap up to 0x58CA80 (64-aligned); subalign 8 can't express that
     - { type: .bss, vram: 0x0065F930, name: game/battle/1ACC98 }
     - { type: bss,  vram: 0x0065FA40, name: 65FA40 }
+    - { type: .bss, vram: 0x00662AE0, name: game/battle/1E0D98 }
+    - { type: bss,  vram: 0x00662AE8, name: 662AE8 }
     - { type: bss,  vram: 0x006A2C90, name: 6A2C90 }
     - { type: bss,  vram: 0x006A3010, name: 6A3010 }
     - { type: .bss, vram: 0x0078B700, name: common/2D8658 }
