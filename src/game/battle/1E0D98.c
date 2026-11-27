@@ -1,6 +1,12 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1E0D98", func_001E0D98);
+extern s32 D_00662AE0;   // gMsMemCheckTotal? (bytes registered, rounded to 0x40 blocks)
+extern void* D_00662AE4; // gMsMemCheckReserve? (Mem_Alloc "reserve" block)
+
+void MsMemCheckInit(void) {
+    D_00662AE0 = 0x40;
+    D_00662AE4 = NULL;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1E0D98", func_001E0DB0);
 

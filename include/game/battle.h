@@ -179,6 +179,7 @@ void func_001DD3E8(void);                // Switch MsFieldItemFree?
 void func_001DD910(void);                // Switch MsWeaponNameRead?
 void func_001DD9A8(void);                // Switch MsWeaponNameFree?
 void func_001DF620(void);                // Switch MsSEPbattleClear?
+void MsMemCheckInit(void);
 void func_001E0DB0(void*, s32);          // Switch MsMemCheckRegist?
 void func_001E0E80(void);                // Switch MsMemCheckFree?
 
