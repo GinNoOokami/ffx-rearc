@@ -1,7 +1,9 @@
 #include "common.h"
+#include "game/battle.h"
+#include "mem.h"
 
-extern s32 D_00662AE0;   // gMsMemCheckTotal? (bytes registered, rounded to 0x40 blocks)
-extern void* D_00662AE4; // gMsMemCheckReserve? (Mem_Alloc "reserve" block)
+extern s32 D_00662AE0; // gMsMemCheckTotal? (bytes registered, rounded to 0x40 blocks)
+extern u8* D_00662AE4; // gMsMemCheckReserve? (Mem_Alloc "reserve" block)
 
 void MsMemCheckInit(void) {
     D_00662AE0 = 0x40;
@@ -13,6 +15,15 @@ void MsMemCheckRegist(void* buffer, s32 size) {
     D_00662AE0 += ROUND_UP(size, 64);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1E0D98", func_001E0DE8);
+void MsMemCheckSum(s32 max) {
+    s32 rest = max - D_00662AE0 - 0x10;
+
+    if (rest > 0) {
+        D_00662AE4 = Mem_Alloc(ROUND_DOWN(rest, 64), 5, "reserve", -1);
+    }
+    if (max < D_00662AE0) {
+        func_001CCAB8("mem_over");
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1E0D98", func_001E0E80);

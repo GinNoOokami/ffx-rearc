@@ -11,6 +11,7 @@
 #define ALIGN_64(x) (ALIGN(x, 64))
 
 #define ROUND_UP(val, x) (((val) + ((x) - 1)) / (x) * (x))
+#define ROUND_DOWN(val, x) ((val) / (x) * (x))
 
 #define CD_SECTOR_SIZE 2048
 

@@ -154,18 +154,19 @@ s32 MsBtlListCDpos(s32 fieldIndex, s32* groupIndex, s32* entryIndex);
 s32 MsBtlListFieldNum(s32 id);
 
 // battle core, not split yet
-void func_001AFFD8(void);       // Switch MsBtlReadSetScene?
-void func_001B0A68(void);       // Switch MsBtlReadSceneFree?
-void func_001B14F8(void);       // Switch MsAtelRegistFree?
-s32 func_001B4058();            // Switch MsGetChrTop?
-void func_001B4068(void);       // Switch MsBtlChrFreeMem?
-void func_001B4350(void);       // Switch MsBtlChrFreeAll?
-void func_001B8A90(void);       // Switch MsBtlFreeItemMem?
-void func_001CB760(void);       // Switch MsDebugCameraSleepInit?
-void func_001CCA48(void*, s32); // Switch MsStructClear?
-void func_001CCB08(void);       // Switch MsEffectEnvFree?
-/*?*/ void func_001CE498(void); // Switch MsEventEffectInit?
-/*?*/ void func_001CEB60();     // Switch MsEtEffectReadInit?
+void func_001AFFD8(void);                // Switch MsBtlReadSetScene?
+void func_001B0A68(void);                // Switch MsBtlReadSceneFree?
+void func_001B14F8(void);                // Switch MsAtelRegistFree?
+s32 func_001B4058();                     // Switch MsGetChrTop?
+void func_001B4068(void);                // Switch MsBtlChrFreeMem?
+void func_001B4350(void);                // Switch MsBtlChrFreeAll?
+void func_001B8A90(void);                // Switch MsBtlFreeItemMem?
+void func_001CB760(void);                // Switch MsDebugCameraSleepInit?
+void func_001CCA48(void*, s32);          // Switch MsStructClear?
+void func_001CCAB8(const char* message); // Switch MsBattleError?
+void func_001CCB08(void);                // Switch MsEffectEnvFree?
+/*?*/ void func_001CE498(void);          // Switch MsEventEffectInit?
+/*?*/ void func_001CEB60();              // Switch MsEtEffectReadInit?
 void func_001CEC20(void);
 void func_001CED10(void);                // Switch MsEtEffectStop?
 void func_001D7FB8(void);                // Switch MsNumberFreeMem?
@@ -181,6 +182,7 @@ void func_001DD9A8(void);                // Switch MsWeaponNameFree?
 void func_001DF620(void);                // Switch MsSEPbattleClear?
 void MsMemCheckInit(void);
 void MsMemCheckRegist(void* buffer, s32 size);
+void MsMemCheckSum(s32 max);
 void func_001E0E80(void); // Switch MsMemCheckFree?
 
 #endif
