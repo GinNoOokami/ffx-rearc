@@ -8,7 +8,10 @@ void MsMemCheckInit(void) {
     D_00662AE4 = NULL;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1E0D98", func_001E0DB0);
+void MsMemCheckRegist(void* buffer, s32 size) {
+    size += 0x10;
+    D_00662AE0 += ROUND_UP(size, 64);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1E0D98", func_001E0DE8);
 

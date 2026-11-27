@@ -728,7 +728,7 @@ s32 func_001AF4E8(s32 tableIndex) {
             Mem_SetAlignment(0x40);
             buf = Mem_Alloc(D_00316F70.commandSize, 5, "command", -1);
             D_00316F70.commandData = buf;
-            func_001E0DB0(buf, D_00316F70.commandSize);
+            MsMemCheckRegist(buf, D_00316F70.commandSize);
         }
         GetCD()->read_q_file_add(2, D_00316F70.commandData, NULL, NULL);
         break;
@@ -738,7 +738,7 @@ s32 func_001AF4E8(s32 tableIndex) {
             Mem_SetAlignment(0x40);
             buf = Mem_Alloc(D_00316F70.plyRomSize, 5, "ply_rom", -1);
             D_00316F70.plyRomData = buf;
-            func_001E0DB0(buf, D_00316F70.plyRomSize);
+            MsMemCheckRegist(buf, D_00316F70.plyRomSize);
         }
         GetCD()->read_q_file_add(8, D_00316F70.plyRomData, NULL, NULL);
         break;
@@ -748,7 +748,7 @@ s32 func_001AF4E8(s32 tableIndex) {
             Mem_SetAlignment(0x40);
             buf = Mem_Alloc(D_00316F70.aAbilitySize, 5, "a_ability", -1);
             D_00316F70.aAbilityData = buf;
-            func_001E0DB0(buf, D_00316F70.aAbilitySize);
+            MsMemCheckRegist(buf, D_00316F70.aAbilitySize);
         }
         GetCD()->read_q_file_add(9, D_00316F70.aAbilityData, NULL, NULL);
         break;
@@ -758,7 +758,7 @@ s32 func_001AF4E8(s32 tableIndex) {
             Mem_SetAlignment(0x40);
             buf = Mem_Alloc(D_00316F70.itemSize, 5, "item", -1);
             D_00316F70.itemData = buf;
-            func_001E0DB0(buf, D_00316F70.itemSize);
+            MsMemCheckRegist(buf, D_00316F70.itemSize);
         }
         GetCD()->read_q_file_add(13, D_00316F70.itemData, NULL, NULL);
         break;
@@ -768,7 +768,7 @@ s32 func_001AF4E8(s32 tableIndex) {
             Mem_SetAlignment(0x40);
             buf = Mem_Alloc(size, 5, "monmagic1", -1);
             D_00316F70.monMagic1Data = buf;
-            func_001E0DB0(buf, size);
+            MsMemCheckRegist(buf, size);
         }
         GetCD()->read_q_file_add(19, D_00316F70.monMagic1Data, NULL, NULL);
         break;
@@ -778,7 +778,7 @@ s32 func_001AF4E8(s32 tableIndex) {
             Mem_SetAlignment(0x40);
             buf = Mem_Alloc(size, 5, "monmagic2", -1);
             D_00316F70.monMagic2Data = buf;
-            func_001E0DB0(buf, size);
+            MsMemCheckRegist(buf, size);
         }
         GetCD()->read_q_file_add(20, D_00316F70.monMagic2Data, NULL, NULL);
         break;
