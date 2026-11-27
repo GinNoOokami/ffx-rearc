@@ -1,6 +1,28 @@
 #include "common.h"
+#include "game/battle.h"
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8920);
+void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText) {
+    u8* base = (u8*)table;
+    BattleDataEntry* entries = table->entries;
+    BattleDataEntry* entry = entries;
+    s32 i;
+
+    for (i = 0; i < table->entryCount; i++, entry++) {
+        s32 first = entry->first;
+        if (index >= first && index <= entry->last) {
+            if (outText) {
+                *outText = base + entry->dataOffset + entry->extra;
+            }
+            return base + entry->dataOffset + (index - first) * entry->stride;
+        }
+    }
+
+    if (outText) {
+        *outText = base + entries->dataOffset + entries->extra;
+    }
+
+    return base + entries->dataOffset;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B89C0);
 

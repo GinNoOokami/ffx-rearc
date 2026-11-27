@@ -70,7 +70,11 @@ DTLS_DIRS       := src/lib src/game/battle
 # The system headers the package lacks (newlib's libc, gcc's own), unpacked by tools/fetch_headers.
 SYS_INC    ?= tools/cc/include
 C_INCLUDES := -I include -isystem $(SYS_INC)/gcc -isystem $(SYS_INC)/newlib
-C_FLAGS    := -O2 -G0 -fno-strict-aliasing $(C_INCLUDES)
+C_FLAGS    := -O2 -G0 $(C_INCLUDES)
+
+# Strict aliasing: the compiler turns it on at -O2, and the game code was built that way. The
+# libraries were built with it off (several of their files change under strict aliasing).
+NO_STRICT_ALIASING_DIRS := src/lib
 
 # ---- Inputs: whatever splat has written to asm/<version>/ ----
 # nonmatchings/ holds the functions a C file pulls in with INCLUDE_ASM; they aren't built alone.
@@ -158,6 +162,9 @@ $(BUILD_DIR)/%.c.o: %.c | $(EE_CC_DIR) $(SYS_INC)
 	$(EE_CC) -c $(C_FLAGS) -o $@ $<
 	$(OBJCOPY) $@
 	@cpp -MM -MP -MT $@ -MF $(@:.o=.d) -undef -nostdinc -D__MIPSEL__ $(C_INCLUDES) $<
+
+NO_STRICT_ALIASING_O_FILES := $(foreach d,$(NO_STRICT_ALIASING_DIRS),$(filter $(BUILD_DIR)/$(d)/%.c.o,$(O_FILES)))
+$(NO_STRICT_ALIASING_O_FILES): C_FLAGS += -fno-strict-aliasing
 
 $(EE_CC_DIR):
 	tools/fetch_toolchain $(EE_CC_NAME)

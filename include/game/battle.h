@@ -58,6 +58,21 @@ typedef struct {
     /* 0x08 */ s32 encountOffset; // from the file start
 } BtlListData;
 
+// One battle data table (command, item, ability... files): id ranges, each with its own records
+typedef struct {
+    /* 0x00 */ u16 first; // ids first..last
+    /* 0x02 */ u16 last;
+    /* 0x04 */ u16 stride; // record size
+    /* 0x06 */ u16 extra;  // text area, relative to dataOffset
+    /* 0x08 */ u32 dataOffset;
+} BattleDataEntry; // size:0xC
+
+typedef struct {
+    /* 0x00 */ s16 entryCount;
+    /* 0x02 */ u8 pad2[6];
+    /* 0x08 */ BattleDataEntry entries[0];
+} BattleDataTable;
+
 // battle state block, read across battle
 typedef struct {
     /* 0x0000 */ f32 unk0[4]; // map center?
@@ -152,6 +167,9 @@ BtlListEncountData* MsBtlListEncount(s32 fieldIndex);
 BtlListGroup* MsBtlListGroup(s32 fieldIndex, s32 groupIndex);
 s32 MsBtlListCDpos(s32 fieldIndex, s32* groupIndex, s32* entryIndex);
 s32 MsBtlListFieldNum(s32 id);
+
+// 1B8920.c
+void* MsGetExcelData(s32 index, BattleDataTable* table, u8** out);
 
 // battle core, not split yet
 void func_001AFFD8(void);                // Switch MsBtlReadSetScene?
