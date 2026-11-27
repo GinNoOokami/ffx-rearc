@@ -226,7 +226,7 @@ void MsBattleInitAtEvent(s32 fieldId) {
     func_001AD8D0(fieldId, 0);
 }
 
-void func_001ADB08(void) {}
+void MsBattleDisposeAtEvent(void) {}
 
 void MsBattleChangeField(s32 fieldId) {
     func_001AD888(0);
