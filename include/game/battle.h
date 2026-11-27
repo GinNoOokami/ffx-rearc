@@ -159,6 +159,7 @@ typedef struct {
 
 extern Unk00316F70 D_00316F70; // Switch btl?
 extern void* btl_ply_win;
+extern UnkMon D_00661420; // MsGetChr's record for ids 0x5D and up
 
 // battle camera (Switch Ms* names), not split yet
 /*?*/ void func_001A55F0(); // Switch MsCameraInit (same call in TkInitScene)?
@@ -182,7 +183,8 @@ s32 MsBtlListCDpos(s32 fieldIndex, s32* groupIndex, s32* entryIndex);
 s32 MsBtlListFieldNum(s32 id);
 
 // 1B3FC8.c
-UnkMon* MsGetMon(u8 index);
+void* MsGetChr(s32 index);
+UnkMon* MsGetMon(s32 index);
 
 // 1B8920.c
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText);
