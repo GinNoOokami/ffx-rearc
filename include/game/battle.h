@@ -183,6 +183,6 @@ void func_001DF620(void);                // Switch MsSEPbattleClear?
 void MsMemCheckInit(void);
 void MsMemCheckRegist(void* buffer, s32 size);
 void MsMemCheckSum(s32 max);
-void func_001E0E80(void); // Switch MsMemCheckFree?
+void MsMemCheckFree(void);
 
 #endif

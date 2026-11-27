@@ -26,4 +26,9 @@ void MsMemCheckSum(s32 max) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1E0D98", func_001E0E80);
+void MsMemCheckFree(void) {
+    if (D_00662AE4 != NULL) {
+        Mem_Free(D_00662AE4, 5);
+        D_00662AE4 = NULL;
+    }
+}

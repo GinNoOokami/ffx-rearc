@@ -253,7 +253,7 @@ void MsBattleAllFree(void) {
     func_001DBB80(0x10);
     func_001DD3E8();
     func_001DD9A8();
-    func_001E0E80();
+    MsMemCheckFree();
 
     Mem_Free(D_00316F70.listData, 5);
     Mem_Free(D_00316F70.commandData, 5);
