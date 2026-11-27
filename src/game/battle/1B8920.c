@@ -1,5 +1,8 @@
 #include "common.h"
 #include "game/battle.h"
+#include "mem.h"
+
+extern void* D_006620E0;
 
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText) {
     u8* base = (u8*)table;
@@ -30,7 +33,17 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B89E8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8A00);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8A90);
+void MsBtlFreeItemMem(void) {
+    if (D_006620E0 != NULL) {
+        Mem_Free(D_006620E0, 5);
+        D_006620E0 = NULL;
+    }
+
+    if (btl_ply_win != NULL) {
+        Mem_Free(btl_ply_win, 5);
+        btl_ply_win = NULL;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8AE8);
 

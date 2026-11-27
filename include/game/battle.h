@@ -146,6 +146,7 @@ typedef struct {
 } Unk00316F70; // size:0x2148
 
 extern Unk00316F70 D_00316F70; // Switch btl?
+extern void* btl_ply_win;
 
 // battle camera (Switch Ms* names), not split yet
 /*?*/ void func_001A55F0(); // Switch MsCameraInit (same call in TkInitScene)?
@@ -169,6 +170,7 @@ s32 MsBtlListCDpos(s32 fieldIndex, s32* groupIndex, s32* entryIndex);
 s32 MsBtlListFieldNum(s32 id);
 
 // 1B8920.c
+void MsBtlFreeItemMem(void);
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** out);
 
 // battle core, not split yet
@@ -178,7 +180,6 @@ void func_001B14F8(void);                // Switch MsAtelRegistFree?
 s32 func_001B4058();                     // Switch MsGetChrTop?
 void func_001B4068(void);                // Switch MsBtlChrFreeMem?
 void func_001B4350(void);                // Switch MsBtlChrFreeAll?
-void func_001B8A90(void);                // Switch MsBtlFreeItemMem?
 void func_001CB760(void);                // Switch MsDebugCameraSleepInit?
 void func_001CCA48(void*, s32);          // Switch MsStructClear?
 void func_001CCAB8(const char* message); // Switch MsBattleError?
