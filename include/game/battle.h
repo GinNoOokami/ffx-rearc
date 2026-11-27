@@ -73,6 +73,18 @@ typedef struct {
     /* 0x08 */ BattleDataEntry entries[0];
 } BattleDataTable;
 
+// one monster slot: func_001B41A8 returns entry (id & 0xFF) of the array at D_00662074
+typedef struct {
+    /* 0x000 */ void* unk0;
+    /* 0x004 */ s32 unk4; // character number shown? (MsGetChrID: 0x29 for Al Bhed Rikku)
+    /* 0x008 */ s32 unk8; // character number? (MsGetChrID)
+    /* 0x00C */ u8 padC[0xE - 0xC];
+    /* 0x00E */ u16 unkE; // type << 12 | index
+    /* 0x010 */ u8 pad10[0x1D - 0x10];
+    /* 0x01D */ u8 unk1D;
+    /* 0x01E */ u8 pad1E[0xC50 - 0x1E];
+} UnkMon; // size:0xC50
+
 // battle state block, read across battle
 typedef struct {
     /* 0x0000 */ f32 unk0[4]; // map center?
@@ -170,8 +182,9 @@ s32 MsBtlListCDpos(s32 fieldIndex, s32* groupIndex, s32* entryIndex);
 s32 MsBtlListFieldNum(s32 id);
 
 // 1B8920.c
+void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText);
 void MsBtlFreeItemMem(void);
-void* MsGetExcelData(s32 index, BattleDataTable* table, u8** out);
+s32 MsGetChrID(UnkMon* mon);
 
 // battle core, not split yet
 void func_001AFFD8(void);                // Switch MsBtlReadSetScene?

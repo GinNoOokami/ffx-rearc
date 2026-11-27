@@ -1,7 +1,9 @@
 #include "common.h"
+#include "game/atel.h"
 #include "game/battle.h"
 #include "mem.h"
 
+extern s32 D_003190F8[]; // character number by party index? (MsGetChrID)
 extern void* D_006620E0;
 
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText) {
@@ -45,7 +47,36 @@ void MsBtlFreeItemMem(void) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8AE8);
+s32 MsGetChrID(UnkMon* mon) {
+    s32 chrId = 0;
+    s32 modelId = 0;
+    s32 result = 0;
+    s32 code = mon->unkE;
+    s32 index = code & 0xFFF;
+    s32 type = code >> 12;
+
+    switch (type) {
+    case 0:
+        chrId = D_003190F8[index];
+        if (index == 6 && func_0014AB90()) {
+            modelId = 0x29;
+            mon->unk1D = 0;
+        } else {
+            modelId = chrId;
+        }
+        result = index;
+        break;
+    case 1:
+        chrId = index + 0x1000;
+        result = index;
+        modelId = chrId;
+        break;
+    }
+
+    mon->unk4 = modelId;
+    mon->unk8 = chrId;
+    return result;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8BA0);
 

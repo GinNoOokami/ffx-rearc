@@ -35,6 +35,7 @@ u8 func_00142AD8(s32 actorId); // Switch AtelGetActorType? (7 when actorId is ou
 /*?*/ void func_00145888();    // Switch AtelRemoveTotal (same call in TkRemove)?
 void func_00145930(void);      // Switch AtelInitTotal (same call in TkInit)?
 void func_00145BF0(void);      // Switch AtelInitSaveWork (same call in TkInitSaveWork)?
+u8 func_0014AB90(void);        // Switch AtelGetAlbhedRikku (same EventSave byte 0xD1)?
 void func_0014AC58(void);      // Switch TkRefreshSoundMode (same call in TkInitSaveWork)?
 s32 func_0014AD68(void);       // Switch AtelGetWaterBattleEffect (same EventSave byte 0xD7)?
 void func_0014D790(
