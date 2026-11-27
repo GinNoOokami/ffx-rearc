@@ -73,7 +73,7 @@ typedef struct {
     /* 0x08 */ BattleDataEntry entries[0];
 } BattleDataTable;
 
-// one monster slot: func_001B41A8 returns entry (id & 0xFF) of the array at D_00662074
+// one monster slot: MsGetMon returns entry id of the array at D_00662074
 typedef struct {
     /* 0x000 */ void* unk0;
     /* 0x004 */ s32 unk4; // character number shown? (MsGetChrID: 0x29 for Al Bhed Rikku)
@@ -180,6 +180,9 @@ BtlListEncountData* MsBtlListEncount(s32 fieldIndex);
 BtlListGroup* MsBtlListGroup(s32 fieldIndex, s32 groupIndex);
 s32 MsBtlListCDpos(s32 fieldIndex, s32* groupIndex, s32* entryIndex);
 s32 MsBtlListFieldNum(s32 id);
+
+// 1B3FC8.c
+UnkMon* MsGetMon(u8 index);
 
 // 1B8920.c
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText);

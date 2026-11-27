@@ -1,4 +1,7 @@
 #include "common.h"
+#include "game/battle.h"
+
+extern UnkMon* D_00662074;
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B3FC8);
 
@@ -14,7 +17,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4140);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4150);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B41A8);
+UnkMon* MsGetMon(u8 index) { return &D_00662074[index]; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B41C8);
 
