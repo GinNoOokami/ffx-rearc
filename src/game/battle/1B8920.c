@@ -168,7 +168,39 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BBCC0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BBDD0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BBF50);
+void MsResetAutoStatus(UnkMon* chr) {
+    s32 i;
+    u16 mask;
+    u16 value;
+    u16 source;
+    u16 copyMask = chr->unk2EC;
+
+    mask = chr->unk2EA;
+    value = chr->unk2C6;
+    source = chr->unk2D8;
+    for (i = 0; i < 12; i++) {
+        if ((mask >> i) & 1) {
+            value = (value & ~(1 << i)) | (source & (1 << i));
+        }
+    }
+    chr->unk2C6 = value;
+
+    for (i = 0; i < 13; i++) {
+        if ((copyMask >> i) & 1) {
+            chr->unk2C8[i] = chr->unk2DA[i];
+        }
+    }
+
+    mask = chr->unk2EE;
+    value = chr->unk2D6;
+    source = chr->unk2E8;
+    for (i = 0; i < 16; i++) {
+        if ((mask >> i) & 1) {
+            value = (value & ~(1 << i)) | (source & (1 << i));
+        }
+    }
+    chr->unk2D6 = value;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC020);
 

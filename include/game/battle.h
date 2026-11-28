@@ -82,7 +82,19 @@ typedef struct {
     /* 0x00E */ u16 unkE; // type << 12 | index
     /* 0x010 */ u8 pad10[0x1D - 0x10];
     /* 0x01D */ u8 unk1D;
-    /* 0x01E */ u8 pad1E[0xC50 - 0x1E];
+    /* 0x01E */ u8 pad1E[0x2C6 - 0x01E];
+    /* 0x2C6 */ u16 unk2C6;
+    /* 0x2C8 */ u8 unk2C8[13];
+    /* 0x2D5 */ u8 pad2D5;
+    /* 0x2D6 */ u16 unk2D6;
+    /* 0x2D8 */ u16 unk2D8;
+    /* 0x2DA */ u8 unk2DA[13];
+    /* 0x2E7 */ u8 pad2E7;
+    /* 0x2E8 */ u16 unk2E8;
+    /* 0x2EA */ u16 unk2EA;
+    /* 0x2EC */ u16 unk2EC;
+    /* 0x2EE */ u16 unk2EE;
+    /* 0x2F0 */ u8 pad2F0[0xC50 - 0x2F0];
 } UnkMon; // size:0xC50
 
 // battle state block, read across battle
@@ -190,6 +202,7 @@ UnkMon* MsGetMon(s32 index);
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText);
 void MsBtlFreeItemMem(void);
 s32 MsGetChrID(UnkMon* mon);
+void MsResetAutoStatus(UnkMon* chr);
 
 // battle core, not split yet
 void func_001AFFD8(void);                // Switch MsBtlReadSetScene?
