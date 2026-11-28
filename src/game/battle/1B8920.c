@@ -197,7 +197,10 @@ s32 MsGetRamChrFemale(s32 index) {
     return (chr->typeFlags >> 1) & 1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB1E8);
+s32 MsGetRamChrSummon(s32 index) {
+    UnkMon* chr = MsGetChr(index);
+    return (chr->typeFlags >> 2) & 1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB210);
 
