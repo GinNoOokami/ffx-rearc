@@ -29,7 +29,12 @@ void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText) {
     return base + entries->dataOffset;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B89C0);
+s32 MsGetExcelDataNum(BattleDataTable* table, s32 index) {
+    BattleDataEntry* entries = table->entries;
+    BattleDataEntry* entry = &entries[index];
+
+    return (entry->last - entry->first) + 1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B89E8);
 

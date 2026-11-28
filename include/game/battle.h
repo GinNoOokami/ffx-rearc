@@ -200,6 +200,7 @@ UnkMon* MsGetMon(s32 index);
 
 // 1B8920.c
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText);
+s32 MsGetExcelDataNum(BattleDataTable* table, s32 index);
 void MsBtlFreeItemMem(void);
 s32 MsGetChrID(UnkMon* mon);
 void MsResetAutoStatus(UnkMon* chr);
