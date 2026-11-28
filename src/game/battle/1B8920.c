@@ -97,7 +97,18 @@ s32 MsCheckRange(s32 value, s32 min, s32 max) {
     return value;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8BB8);
+void MsCheckStatus(void) {
+    UnkMon* chr;
+    s32 i;
+
+    for (i = 0; i < 31; i++) {
+        chr = MsGetChr(i);
+        if (chr->unk10 != 0) {
+            chr->hp = MsCheckRange(chr->hp, 0, chr->maxHp);
+            chr->mp = MsCheckRange(chr->mp, 0, chr->maxMp);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8C30);
 

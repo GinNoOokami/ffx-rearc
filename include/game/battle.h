@@ -73,6 +73,10 @@ typedef struct {
     /* 0x08 */ BattleDataEntry entries[0];
 } BattleDataTable;
 
+typedef struct {
+    /* 0x0 */ u8 unk0[0x50];
+} UnkStub; // size:0x50
+
 // one monster slot: MsGetMon returns entry id of the array at D_00662074
 typedef struct {
     /* 0x000 */ void* unk0;
@@ -80,9 +84,16 @@ typedef struct {
     /* 0x008 */ s32 unk8; // character number? (MsGetChrID)
     /* 0x00C */ u8 padC[0xE - 0xC];
     /* 0x00E */ u16 unkE; // type << 12 | index
-    /* 0x010 */ u8 pad10[0x1D - 0x10];
+    /* 0x010 */ s8 unk10;
+    /* 0x011 */ u8 pad11[0x01D - 0x011];
     /* 0x01D */ u8 unk1D;
-    /* 0x01E */ u8 pad1E[0x2C6 - 0x01E];
+    /* 0x01E */ u8 pad1E[0x254 - 0x01E];
+    /* 0x254 */ s32 maxHp;
+    /* 0x258 */ s32 maxMp;
+    /* 0x25C */ u8 pad25C[0x290 - 0x25C];
+    /* 0x290 */ s32 hp;
+    /* 0x294 */ s32 mp;
+    /* 0x298 */ u8 pad298[0x2C6 - 0x298];
     /* 0x2C6 */ u16 unk2C6;
     /* 0x2C8 */ u8 unk2C8[13];
     /* 0x2D5 */ u8 pad2D5;
@@ -205,6 +216,7 @@ void MsBtlInitItemMem(void);
 void MsBtlFreeItemMem(void);
 s32 MsGetChrID(UnkMon* mon);
 s32 MsCheckRange(s32 value, s32 min, s32 max);
+void MsCheckStatus(void);
 void MsResetAutoStatus(UnkMon* chr);
 
 // battle core, not split yet

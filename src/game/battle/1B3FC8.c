@@ -1,10 +1,6 @@
 #include "common.h"
 #include "game/battle.h"
 
-typedef struct {
-    /* 0x0 */ u8 unk0[0x50];
-} UnkStub; // size:0x50
-
 extern UnkMon* D_00662070;
 extern UnkMon* D_00662074;
 extern UnkStub* D_00662078;
