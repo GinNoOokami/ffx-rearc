@@ -152,7 +152,10 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB058);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB0B0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB0B8);
+s32 MsGetRamChrHP(s32 index) {
+    UnkMon* chr = MsGetChr(index);
+    return chr->hp;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB0D8);
 

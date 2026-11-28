@@ -73,10 +73,12 @@ typedef struct {
     /* 0x08 */ BattleDataEntry entries[0];
 } BattleDataTable;
 
+// BattleWeapon?
 typedef struct {
     /* 0x0 */ u8 unk0[0x50];
 } UnkStub; // size:0x50
 
+// rename to BattleChr?
 // one monster slot: MsGetMon returns entry id of the array at D_00662074
 typedef struct {
     /* 0x000 */ void* unk0;
