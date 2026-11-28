@@ -118,6 +118,14 @@ typedef struct {
     /* 0x31E */ u8 pad31E[0xC50 - 0x31E];
 } UnkMon; // size:0xC50
 
+// UnkMon.typeFlags bits
+typedef enum {
+    BTL_CHR_TYPE_MAN = 0x1,
+    BTL_CHR_TYPE_FEMALE = 0x2,
+    BTL_CHR_TYPE_SUMMON = 0x4,
+    BTL_CHR_TYPE_MEGAS = 0x8,
+} BtlChrType;
+
 // battle state block, read across battle
 typedef struct {
     /* 0x0000 */ f32 unk0[4]; // map center?

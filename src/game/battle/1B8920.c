@@ -189,20 +189,23 @@ u8 MsGetRamChrCTBbasic(s32 index) {
 
 s32 MsGetRamChrMan(s32 index) {
     UnkMon* chr = MsGetChr(index);
-    return chr->typeFlags & 1;
+    return (chr->typeFlags & BTL_CHR_TYPE_MAN) != 0;
 }
 
 s32 MsGetRamChrFemale(s32 index) {
     UnkMon* chr = MsGetChr(index);
-    return (chr->typeFlags >> 1) & 1;
+    return (chr->typeFlags & BTL_CHR_TYPE_FEMALE) != 0;
 }
 
 s32 MsGetRamChrSummon(s32 index) {
     UnkMon* chr = MsGetChr(index);
-    return (chr->typeFlags >> 2) & 1;
+    return (chr->typeFlags & BTL_CHR_TYPE_SUMMON) != 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB210);
+s32 MsGetRamChrMegas(s32 index) {
+    UnkMon* chr = MsGetChr(index);
+    return (chr->typeFlags & BTL_CHR_TYPE_MEGAS) != 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB238);
 
