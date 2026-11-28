@@ -177,7 +177,10 @@ s32 MsGetRamChrHPmax(s32 index) {
     return chr->maxHp;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB158);
+s32 MsGetRamChrMPmax(s32 index) {
+    UnkMon* chr = MsGetChr(index);
+    return chr->maxMp;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB178);
 
