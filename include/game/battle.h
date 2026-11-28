@@ -111,7 +111,9 @@ typedef struct {
     /* 0x2EA */ u16 unk2EA;
     /* 0x2EC */ u16 unk2EC;
     /* 0x2EE */ u16 unk2EE;
-    /* 0x2F0 */ u8 pad2F0[0xC50 - 0x2F0];
+    /* 0x2F0 */ u8 pad2F0[0x31D - 0x2F0];
+    /* 0x31D */ u8 ctbBasic; // base turn delay, calculated as: ctb_base[agility] * 3
+    /* 0x31E */ u8 pad31E[0xC50 - 0x31E];
 } UnkMon; // size:0xC50
 
 // battle state block, read across battle
