@@ -156,9 +156,18 @@ s32 func_001BB008(UnkMon* chr) {
     return 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB058);
+u8* MsGetRamChrName(s32 index) {
+    UnkMon* chr = MsGetChr(index);
 
-s32 MsGetRamChrNameSize(void) { return 0x28; }
+    if (func_001BB008(chr)) {
+        func_0014D6F8(chr->name, chr->nameConverted);
+        return chr->nameConverted;
+    }
+
+    return chr->name;
+}
+
+s32 MsGetRamChrNameSize(void) { return BTL_CHR_NAME_SIZE; }
 
 s32 MsGetRamChrHP(s32 index) {
     UnkMon* chr = MsGetChr(index);

@@ -78,6 +78,8 @@ typedef struct {
     /* 0x0 */ u8 unk0[0x50];
 } UnkStub; // size:0x50
 
+#define BTL_CHR_NAME_SIZE 0x28
+
 // rename to BattleChr?
 // one monster slot: MsGetMon returns entry id of the array at D_00662074
 typedef struct {
@@ -89,7 +91,9 @@ typedef struct {
     /* 0x010 */ s8 unk10;
     /* 0x011 */ u8 pad11[0x01D - 0x011];
     /* 0x01D */ u8 unk1D;
-    /* 0x01E */ u8 pad1E[0x250 - 0x01E];
+    /* 0x01E */ u8 pad1E[0x200 - 0x01E];
+    /* 0x200 */ u8 name[BTL_CHR_NAME_SIZE];
+    /* 0x228 */ u8 nameConverted[BTL_CHR_NAME_SIZE];
     /* 0x250 */ u8 typeFlags;
     /* 0x251 */ u8 pad251[0x254 - 0x251];
     /* 0x254 */ s32 maxHp;

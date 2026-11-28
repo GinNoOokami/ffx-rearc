@@ -38,6 +38,7 @@ void func_00145BF0(void);      // Switch AtelInitSaveWork (same call in TkInitSa
 u8 func_0014AB90(void);        // Switch AtelGetAlbhedRikku (same EventSave byte 0xD1)?
 void func_0014AC58(void);      // Switch TkRefreshSoundMode (same call in TkInitSaveWork)?
 s32 func_0014AD68(void);       // Switch AtelGetWaterBattleEffect (same EventSave byte 0xD7)?
+void func_0014D6F8(u8*, u8*);  // (src, dst): on JP converts English-charset text to Japanese codes, else strcpy
 void func_0014D790(
     const char*);           // Switch AtelPs2DebugString (same calls in TkCdReadWithMallocWithMessage, empty on both)?
 /*?*/ void func_0014E618(); // Switch AtelCtrl (same call in TkCtrl)?
