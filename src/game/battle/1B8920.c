@@ -36,7 +36,10 @@ s32 MsGetExcelDataNum(BattleDataTable* table, s32 index) {
     return (entry->last - entry->first) + 1;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B89E8);
+void MsBtlInitItemMem(void) {
+    D_006620E0 = NULL;
+    btl_ply_win = NULL;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8A00);
 

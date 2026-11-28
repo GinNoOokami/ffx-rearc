@@ -201,6 +201,7 @@ UnkMon* MsGetMon(s32 index);
 // 1B8920.c
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText);
 s32 MsGetExcelDataNum(BattleDataTable* table, s32 index);
+void MsBtlInitItemMem(void);
 void MsBtlFreeItemMem(void);
 s32 MsGetChrID(UnkMon* mon);
 s32 MsCheckRange(s32 value, s32 min, s32 max);
