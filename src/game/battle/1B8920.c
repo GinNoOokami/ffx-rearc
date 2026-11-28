@@ -187,7 +187,10 @@ u8 MsGetRamChrCTBbasic(s32 index) {
     return chr->ctbBasic;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB198);
+s32 MsGetRamChrMan(s32 index) {
+    UnkMon* chr = MsGetChr(index);
+    return chr->typeFlags & 1;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB1C0);
 
