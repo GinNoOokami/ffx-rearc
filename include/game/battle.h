@@ -115,7 +115,9 @@ typedef struct {
     /* 0x2EE */ u16 unk2EE;
     /* 0x2F0 */ u8 pad2F0[0x31D - 0x2F0];
     /* 0x31D */ u8 ctbBasic; // base turn delay, calculated as: ctb_base[agility] * 3
-    /* 0x31E */ u8 pad31E[0xC50 - 0x31E];
+    /* 0x31E */ u8 pad31E[0xA95 - 0x31E];
+    /* 0xA95 */ s8 unkA95; // name in English charset?
+    /* 0xA96 */ u8 padA96[0xC50 - 0xA96];
 } UnkMon; // size:0xC50
 
 // UnkMon.typeFlags bits

@@ -1,6 +1,8 @@
 #include "common.h"
+#include "common/2D9430.h"
 #include "game/atel.h"
 #include "game/battle.h"
+#include "game/game.h"
 #include "mem.h"
 
 extern s32 D_003190F8[]; // character number by party index? (MsGetChrID)
@@ -146,7 +148,13 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BACA0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BAD50);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB008);
+// MsCheckRamChrNameConvert?
+s32 func_001BB008(UnkMon* chr) {
+    if (FFXGetLang() == GAME_REGION_JP && !func_001BD228() && chr->unkA95) {
+        return -1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB058);
 
