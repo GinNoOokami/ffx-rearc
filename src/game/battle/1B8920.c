@@ -83,7 +83,16 @@ s32 MsGetChrID(UnkMon* mon) {
     return result;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8BA0);
+s32 MsCheckRange(s32 value, s32 min, s32 max) {
+    if (value < min) {
+        value = min;
+    }
+    if (value > max) {
+        value = max;
+    }
+
+    return value;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8BB8);
 

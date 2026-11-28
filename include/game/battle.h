@@ -203,6 +203,7 @@ void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText);
 s32 MsGetExcelDataNum(BattleDataTable* table, s32 index);
 void MsBtlFreeItemMem(void);
 s32 MsGetChrID(UnkMon* mon);
+s32 MsCheckRange(s32 value, s32 min, s32 max);
 void MsResetAutoStatus(UnkMon* chr);
 
 // battle core, not split yet
