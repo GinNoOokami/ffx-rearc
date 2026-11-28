@@ -167,7 +167,10 @@ u8 MsGetRamChrStr(s32 index) {
     return chr->strength;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB118);
+u8 MsGetRamChrMag(s32 index) {
+    UnkMon* chr = MsGetChr(index);
+    return chr->magic;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB138);
 
