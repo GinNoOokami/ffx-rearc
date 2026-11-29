@@ -89,9 +89,16 @@ typedef struct {
     /* 0x00C */ u8 padC[0xE - 0xC];
     /* 0x00E */ u16 unkE; // type << 12 | index
     /* 0x010 */ s8 unk10;
-    /* 0x011 */ u8 pad11[0x01D - 0x011];
+    /* 0x011 */ u8 pad11[0x012 - 0x011];
+    /* 0x012 */ s8 unk12;
+    /* 0x013 */ u8 pad13[0x01D - 0x013];
     /* 0x01D */ u8 unk1D;
-    /* 0x01E */ u8 pad1E[0x200 - 0x01E];
+    /* 0x01E */ u8 pad1E[0x021 - 0x01E];
+    /* 0x021 */ s8 unk21;
+    /* 0x022 */ s8 unk22;
+    /* 0x023 */ u8 pad23[0x03E - 0x023];
+    /* 0x03E */ s8 unk3E;
+    /* 0x03F */ u8 pad3F[0x200 - 0x03F];
     /* 0x200 */ u8 name[BTL_CHR_NAME_SIZE];
     /* 0x228 */ u8 nameConverted[BTL_CHR_NAME_SIZE];
     /* 0x250 */ u8 typeFlags;
@@ -237,6 +244,7 @@ s32 MsBtlChrNumCheck(u32 index);
 void* MsGetChr(s32 index);
 UnkMon* MsGetMon(s32 index);
 UnkStub* MsGetWeapon(s32 index, s32 slot);
+void MsBtlChrFreeAll(void);
 
 // 1B8920.c
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText);
@@ -252,7 +260,6 @@ void MsResetAutoStatus(UnkMon* chr);
 void func_001AFFD8(void);                // Switch MsBtlReadSetScene?
 void func_001B0A68(void);                // Switch MsBtlReadSceneFree?
 void func_001B14F8(void);                // Switch MsAtelRegistFree?
-void func_001B4350(void);                // Switch MsBtlChrFreeAll?
 void func_001CB760(void);                // Switch MsDebugCameraSleepInit?
 void func_001CCA48(void*, s32);          // Switch MsStructClear?
 void func_001CCAB8(const char* message); // Switch MsBattleError?

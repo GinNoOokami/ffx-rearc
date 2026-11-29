@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game/battle.h"
+#include "game/chr.h"
 #include "mem.h"
 
 extern UnkMon* D_00662070; // chr_mem?
@@ -7,6 +8,7 @@ extern UnkMon* D_00662074;
 extern UnkStub* D_00662078; // wep_mem?
 
 void MsBtlChrInit(void);
+s32 func_001B4218(s32 index, void* chr, s32 flags);
 
 void MsBtlChrInitMem(void) {
     D_00662070 = NULL;
@@ -85,7 +87,31 @@ UnkStub* MsGetWeapon(s32 index, s32 slot) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4218);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4350);
+void MsBtlChrFreeAll(void) {
+    s32 flags;
+    UnkMon* chr;
+    s32 i;
+
+    for (i = 0; i < 0x5D; i++) {
+        chr = MsGetChr(i);
+        if (chr->unk0 && !chr->unk12) {
+            func_00103208(chr->unk0);
+        }
+    }
+
+    for (i = 0; i < 0x5D; i++) {
+        chr = MsGetChr(i);
+        chr->unk3E = 0;
+        flags = 0;
+        if (chr->unk22) {
+            flags |= 2;
+        }
+        if (chr->unk21) {
+            flags |= 4;
+        }
+        func_001B4218(i, chr, flags);
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4400);
 

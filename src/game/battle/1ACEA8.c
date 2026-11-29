@@ -286,7 +286,7 @@ void MsBattleFree(void) {
         func_00214AC8();
         func_001AED38();
         func_001ADD68(1);
-        func_001B4350();
+        MsBtlChrFreeAll();
         func_001B14F8();
         func_001CCB08();
         MsBtlChrFreeMem();

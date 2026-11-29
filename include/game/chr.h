@@ -4,6 +4,7 @@
 #include "common.h"
 
 // Character code (models, animation; src/chr/), 0x1000C0-0x115E70; not split yet.
+void func_00103208(void* chr);           // Switch Ch_Dispose?
 /*?*/ void func_00103828();              // Switch Ch_GetRot (Switch order)?
 void* func_001038F8();                   // Switch Ch_ClothGetParaEdit (Switch order)?
 void func_0010E338(void);                // Switch Ch_ClutSetGray (Switch order)?
