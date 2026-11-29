@@ -338,4 +338,11 @@ void MsGetRomSummonGrow(s32* outCount) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC2A8);
+void MsGetRomKaizou(s32* outCount) {
+    s32 count = MsGetExcelDataNum(D_00316F70.kaizouData, 0);
+
+    MsGetExcelData(0, D_00316F70.kaizouData, NULL);
+    if (outCount != NULL) {
+        *outCount = count;
+    }
+}

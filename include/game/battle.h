@@ -194,7 +194,7 @@ typedef struct {
     /* 0x0088 */ void* stNumberData;
     /* 0x008C */ u8 pad8C[0x0090 - 0x008C];
     /* 0x0090 */ void* summonGrowData; // "sum_grow"
-    /* 0x0094 */ void* unk94;
+    /* 0x0094 */ void* kaizouData;     // "kaizou" (改造, modification): Customize recipes, ability + item cost
     /* 0x0098 */ u16 commandSize;
     /* 0x009A */ u16 plyRomSize;
     /* 0x009C */ u8 pad9C[0x009E - 0x009C];
