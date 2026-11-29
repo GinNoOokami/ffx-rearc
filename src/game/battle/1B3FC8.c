@@ -8,7 +8,7 @@ extern UnkMon* D_00662074;
 extern UnkStub* D_00662078; // wep_mem?
 
 void MsBtlChrInit(void);
-s32 func_001B4218(s32 index, void* chr, s32 flags);
+s32 func_001B4218(s32 index, UnkMon* chr, s32 flags);
 
 void MsBtlChrInitMem(void) {
     D_00662070 = NULL;
@@ -85,7 +85,55 @@ UnkStub* MsGetWeapon(s32 index, s32 slot) {
     return NULL;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4218);
+// MsChrDispose?
+s32 func_001B4218(s32 index, UnkMon* chr, s32 flags) {
+    s32 data;
+    s32 mgrp;
+    s8 mgrpArg;
+    s32 result = 0;
+    void* model = chr->model;
+
+    if (model != NULL) {
+        if (flags & BTL_CHR_FREE_PACKET) {
+            func_00100420(model, 1);
+            chr->unk3A = 1;
+        }
+        if (flags & BTL_CHR_FREE_MODEL) {
+            func_00103208(model);
+            chr->model = NULL;
+        }
+    }
+
+    if (chr->unk11 != 0) {
+        if (chr->unk12 == 0) {
+            func_001CCB88(index);
+            result = 1;
+
+            mgrp = chr->unk8;
+            data = chr->unk4;
+            mgrpArg = chr->unk20;
+
+            if (mgrp != 0 && (flags & BTL_CHR_FREE_MGRP) && chr->unk3E == 0) {
+                func_00104EF0(mgrp, mgrpArg);
+                chr->unk38 = 0;
+            }
+
+            if (data != 0 && (flags & BTL_CHR_FREE_DATA) && chr->unk3E == 0) {
+                func_00101D08(data, 0);
+            }
+
+            if (chr->unk48 != NULL) {
+                Mem_Free(chr->unk48, 5);
+                chr->unk48 = NULL;
+            }
+
+            if (index < 0x1F) {
+                func_001DF688(chr, 0);
+            }
+        }
+    }
+    return result;
+}
 
 void MsBtlChrFreeAll(void) {
     s32 flags;
@@ -104,10 +152,10 @@ void MsBtlChrFreeAll(void) {
         chr->unk3E = 0;
         flags = 0;
         if (chr->unk22) {
-            flags |= 2;
+            flags |= BTL_CHR_FREE_DATA;
         }
         if (chr->unk21) {
-            flags |= 4;
+            flags |= BTL_CHR_FREE_MGRP;
         }
         func_001B4218(i, chr, flags);
     }

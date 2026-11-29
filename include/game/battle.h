@@ -89,18 +89,23 @@ typedef struct {
     /* 0x00C */ u8 padC[0xE - 0xC];
     /* 0x00E */ u16 unkE; // type << 12 | index
     /* 0x010 */ s8 unk10;
-    /* 0x011 */ u8 pad11[0x012 - 0x011];
+    /* 0x011 */ s8 unk11;
     /* 0x012 */ s8 unk12;
     /* 0x013 */ u8 pad13[0x01D - 0x013];
     /* 0x01D */ u8 unk1D;
-    /* 0x01E */ u8 pad1E[0x021 - 0x01E];
+    /* 0x01E */ u8 pad1E[0x020 - 0x01E];
+    /* 0x020 */ s8 unk20;
     /* 0x021 */ s8 unk21;
     /* 0x022 */ s8 unk22;
-    /* 0x023 */ u8 pad23[0x03A - 0x023];
+    /* 0x023 */ u8 pad23[0x038 - 0x023];
+    /* 0x038 */ s8 unk38;
+    /* 0x039 */ u8 pad39[0x03A - 0x039];
     /* 0x03A */ s8 unk3A; // packet purged? (func_001B4218 sets it after func_00100420)
     /* 0x03B */ u8 pad3B[0x03E - 0x03B];
-    /* 0x03E */ s8 unk3E;
-    /* 0x03F */ u8 pad3F[0x200 - 0x03F];
+    /* 0x03E */ u8 unk3E;
+    /* 0x03F */ u8 pad3F[0x048 - 0x03F];
+    /* 0x048 */ void* unk48;
+    /* 0x04C */ u8 pad4C[0x200 - 0x04C];
     /* 0x200 */ u8 name[BTL_CHR_NAME_SIZE];
     /* 0x228 */ u8 nameConverted[BTL_CHR_NAME_SIZE];
     /* 0x250 */ u8 typeFlags;
@@ -140,6 +145,14 @@ typedef enum {
     BTL_CHR_TYPE_SUMMON = 0x4,
     BTL_CHR_TYPE_MEGAS = 0x8,
 } BtlChrType;
+
+// func_001B4218 flags: which parts of a chr/weapon record to free (names from Switch's callees there)
+typedef enum {
+    BTL_CHR_FREE_MODEL = 0x1,  // Ch_Dispose the model
+    BTL_CHR_FREE_DATA = 0x2,   // ChN_DataDispose unk4
+    BTL_CHR_FREE_MGRP = 0x4,   // ChN_DisposeSystemMGRP unk8
+    BTL_CHR_FREE_PACKET = 0x8, // purge the model's packet
+} BtlChrFree;
 
 // battle state block, read across battle
 typedef struct {
@@ -271,6 +284,7 @@ void func_001CB760(void);                // Switch MsDebugCameraSleepInit?
 void func_001CCA48(void*, s32);          // Switch MsStructClear?
 void func_001CCAB8(const char* message); // Switch MsBattleError?
 void func_001CCB08(void);                // Switch MsEffectEnvFree?
+void func_001CCB88(s32 index);           // Switch MsEffectWeaponFree? (call order in func_001B4218)
 /*?*/ void func_001CE338(s32 index);     // Switch MsResetBindEffect? (MsBtlChrFree call order)
 /*?*/ void func_001CE498(void);          // Switch MsEventEffectInit?
 /*?*/ void func_001CEB60();              // Switch MsEtEffectReadInit?
@@ -288,6 +302,7 @@ void func_001DD3E8(void);                // Switch MsFieldItemFree?
 void func_001DD910(void);                // Switch MsWeaponNameRead?
 void func_001DD9A8(void);                // Switch MsWeaponNameFree?
 void func_001DF620(void);                // Switch MsSEPbattleClear?
+void func_001DF688(void* chr, s32);      // Switch MsSEPchrClear? (call order in func_001B4218)
 /*?*/ void func_001E07B8(s32 index, s32 slot, s32 flags, UnkStub* weapon); // Switch MsWeaponDispose?
 void MsMemCheckInit(void);
 void MsMemCheckRegist(void* buffer, s32 size);
