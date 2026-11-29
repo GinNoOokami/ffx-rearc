@@ -94,8 +94,8 @@ void MsBtlChrFreeAll(void) {
 
     for (i = 0; i < 0x5D; i++) {
         chr = MsGetChr(i);
-        if (chr->unk0 && !chr->unk12) {
-            func_00103208(chr->unk0);
+        if (chr->model && !chr->unk12) {
+            func_00103208(chr->model);
         }
     }
 
@@ -113,6 +113,16 @@ void MsBtlChrFreeAll(void) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4400);
+s32 MsChrCreatePacket(UnkMon* chr) {
+    void* model = chr->model;
+    s32 created = 0;
+
+    if (chr->unk3A != 0 && model != NULL) {
+        created = 1;
+        func_00100530(model);
+    }
+    chr->unk3A = 0;
+    return created;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4450);

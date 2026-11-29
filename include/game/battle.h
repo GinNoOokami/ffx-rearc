@@ -83,7 +83,7 @@ typedef struct {
 // rename to BattleChr?
 // one monster slot: MsGetMon returns entry id of the array at D_00662074
 typedef struct {
-    /* 0x000 */ void* unk0;
+    /* 0x000 */ void* model;
     /* 0x004 */ s32 unk4; // character number shown? (MsGetChrID: 0x29 for Al Bhed Rikku)
     /* 0x008 */ s32 unk8; // character number? (MsGetChrID)
     /* 0x00C */ u8 padC[0xE - 0xC];
@@ -96,7 +96,9 @@ typedef struct {
     /* 0x01E */ u8 pad1E[0x021 - 0x01E];
     /* 0x021 */ s8 unk21;
     /* 0x022 */ s8 unk22;
-    /* 0x023 */ u8 pad23[0x03E - 0x023];
+    /* 0x023 */ u8 pad23[0x03A - 0x023];
+    /* 0x03A */ s8 unk3A; // packet purged? (func_001B4218 sets it after func_00100420)
+    /* 0x03B */ u8 pad3B[0x03E - 0x03B];
     /* 0x03E */ s8 unk3E;
     /* 0x03F */ u8 pad3F[0x200 - 0x03F];
     /* 0x200 */ u8 name[BTL_CHR_NAME_SIZE];
@@ -245,6 +247,7 @@ void* MsGetChr(s32 index);
 UnkMon* MsGetMon(s32 index);
 UnkStub* MsGetWeapon(s32 index, s32 slot);
 void MsBtlChrFreeAll(void);
+s32 MsChrCreatePacket(UnkMon* chr);
 
 // 1B8920.c
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText);
