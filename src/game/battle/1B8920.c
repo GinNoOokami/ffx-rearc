@@ -329,6 +329,13 @@ void* MsGetRomCTBbase(s32 agility) {
     return MsGetExcelData(MsCheckRange(agility, 1, 255) - 1, D_00316F70.ctbBaseData, NULL);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC248);
+void MsGetRomSummonGrow(s32* outCount) {
+    s32 count = MsGetExcelDataNum(D_00316F70.summonGrowData, 0);
+
+    MsGetExcelData(0, D_00316F70.summonGrowData, NULL);
+    if (outCount != NULL) {
+        *outCount = count;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC2A8);

@@ -193,7 +193,7 @@ typedef struct {
     /* 0x0084 */ void* unk84;
     /* 0x0088 */ void* stNumberData;
     /* 0x008C */ u8 pad8C[0x0090 - 0x008C];
-    /* 0x0090 */ void* unk90;
+    /* 0x0090 */ void* summonGrowData; // "sum_grow"
     /* 0x0094 */ void* unk94;
     /* 0x0098 */ u16 commandSize;
     /* 0x009A */ u16 plyRomSize;

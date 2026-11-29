@@ -268,7 +268,7 @@ void MsBattleAllFree(void) {
     Mem_Free(D_00316F70.stNumberData, 5);
     Mem_Free(D_00316F70.unk84, 5);
     Mem_Free(D_00316F70.unk94, 5);
-    Mem_Free(D_00316F70.unk90, 5);
+    Mem_Free(D_00316F70.summonGrowData, 5);
 }
 
 void MsBattleFree(void) {
