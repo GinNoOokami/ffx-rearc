@@ -231,6 +231,7 @@ s32 MsBtlListFieldNum(s32 id);
 
 // 1B3FC8.c
 UnkMon* MsGetChrTop(void);
+void MsBtlChrFreeMem(void);
 s32 MsBtlChrNumCheck(u32 index);
 void* MsGetChr(s32 index);
 UnkMon* MsGetMon(s32 index);
@@ -249,7 +250,6 @@ void MsResetAutoStatus(UnkMon* chr);
 void func_001AFFD8(void);                // Switch MsBtlReadSetScene?
 void func_001B0A68(void);                // Switch MsBtlReadSceneFree?
 void func_001B14F8(void);                // Switch MsAtelRegistFree?
-void func_001B4068(void);                // Switch MsBtlChrFreeMem?
 void func_001B4350(void);                // Switch MsBtlChrFreeAll?
 void func_001CB760(void);                // Switch MsDebugCameraSleepInit?
 void func_001CCA48(void*, s32);          // Switch MsStructClear?
