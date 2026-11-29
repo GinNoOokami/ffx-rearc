@@ -16,7 +16,10 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4068);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B40A8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4140);
+s32 MsBtlChrNumCheck(u32 index) {
+    index &= 0xFF;
+    return index < 0x1F;
+}
 
 void* MsGetChr(s32 index) {
     index &= 0xFF;

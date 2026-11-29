@@ -231,6 +231,7 @@ s32 MsBtlListFieldNum(s32 id);
 
 // 1B3FC8.c
 UnkMon* MsGetChrTop(void);
+s32 MsBtlChrNumCheck(u32 index);
 void* MsGetChr(s32 index);
 UnkMon* MsGetMon(s32 index);
 
