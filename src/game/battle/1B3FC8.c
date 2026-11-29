@@ -3,9 +3,13 @@
 
 extern UnkMon* D_00662070; // chr_mem?
 extern UnkMon* D_00662074;
-extern UnkStub* D_00662078;
+extern UnkStub* D_00662078; // wep_mem?
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B3FC8);
+void MsBtlChrInitMem(void) {
+    D_00662070 = NULL;
+    D_00662074 = NULL;
+    D_00662078 = NULL;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B3FE8);
 
