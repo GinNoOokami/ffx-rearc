@@ -295,7 +295,10 @@ u8 MsGetRamChrIconNumber(s32 index) {
     return chr->iconNumber;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC098);
+s32 MsGetRamChrDisableZan(u8 index) {
+    UnkMon* chr = MsGetChr(index);
+    return (chr->flags & BTL_CHR_FLAG_DISABLE_ZAN) != 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC0C0);
 

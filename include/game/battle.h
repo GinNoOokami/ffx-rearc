@@ -119,7 +119,9 @@ typedef struct {
     /* 0x268 */ u8 strength;
     /* 0x269 */ u8 pad269[0x26A - 0x269];
     /* 0x26A */ u8 magic;
-    /* 0x26B */ u8 pad26B[0x282 - 0x26B];
+    /* 0x26B */ u8 pad26B[0x278 - 0x26B];
+    /* 0x278 */ u16 flags;
+    /* 0x27A */ u8 pad27A[0x282 - 0x27A];
     /* 0x282 */ u8 iconType;
     /* 0x283 */ u8 iconNumber;
     /* 0x284 */ u8 pad284[0x290 - 0x284];
@@ -151,6 +153,11 @@ typedef enum {
     BTL_CHR_TYPE_SUMMON = 0x4,
     BTL_CHR_TYPE_MEGAS = 0x8,
 } BtlChrType;
+
+// UnkMon.flags bits
+typedef enum {
+    BTL_CHR_FLAG_DISABLE_ZAN = 0x200,
+} BtlChrFlag;
 
 // func_001B4218 flags: which parts of a chr/weapon record to free (names from Switch's callees there)
 typedef enum {
