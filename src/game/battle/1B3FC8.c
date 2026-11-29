@@ -27,7 +27,19 @@ void MsBtlChrFreeMem(void) {
     MsBtlChrInitMem();
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B40A8);
+void MsBtlChrInit(void) {
+    s32 i;
+
+    for (i = 0; i < 0x1F; i++) {
+        func_001CCA48(&D_00662070[i], sizeof(UnkMon));
+    }
+
+    func_001CCA48(&D_00661420, sizeof(UnkMon));
+
+    for (i = 0; i < 0x3E; i++) {
+        func_001CCA48(&D_00662078[i], sizeof(UnkStub));
+    }
+}
 
 s32 MsBtlChrNumCheck(u32 index) {
     index &= 0xFF;
