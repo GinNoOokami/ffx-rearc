@@ -83,6 +83,14 @@ typedef struct {
 #define BTL_CHR_MON_FIRST 20 // first monster id
 #define BTL_CHR_MON_NUM 8
 
+// UnkMon.status and its auto-status copy
+typedef struct {
+    /* 0x00 */ u16 flags;
+    /* 0x02 */ u8 unk2[13];
+    /* 0x0F */ u8 padF;
+    /* 0x10 */ u16 unk10;
+} BtlChrStatus; // size:0x12
+
 // rename to BattleChr?
 // one monster slot: MsGetMon returns entry id of the array at D_00662074
 typedef struct {
@@ -130,14 +138,8 @@ typedef struct {
     /* 0x290 */ s32 hp;
     /* 0x294 */ s32 mp;
     /* 0x298 */ u8 pad298[0x2C6 - 0x298];
-    /* 0x2C6 */ u16 statusFlags;
-    /* 0x2C8 */ u8 unk2C8[13];
-    /* 0x2D5 */ u8 pad2D5;
-    /* 0x2D6 */ u16 unk2D6;
-    /* 0x2D8 */ u16 unk2D8;
-    /* 0x2DA */ u8 unk2DA[13];
-    /* 0x2E7 */ u8 pad2E7;
-    /* 0x2E8 */ u16 unk2E8;
+    /* 0x2C6 */ BtlChrStatus status;
+    /* 0x2D8 */ BtlChrStatus autoStatus; // copied into status by MsResetAutoStatus
     /* 0x2EA */ u16 unk2EA;
     /* 0x2EC */ u16 unk2EC;
     /* 0x2EE */ u16 unk2EE;

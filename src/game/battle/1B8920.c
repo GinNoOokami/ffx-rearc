@@ -257,33 +257,43 @@ void MsResetAutoStatus(UnkMon* chr) {
     u16 copyMask = chr->unk2EC;
 
     mask = chr->unk2EA;
-    value = chr->statusFlags;
-    source = chr->unk2D8;
+    value = chr->status.flags;
+    source = chr->autoStatus.flags;
     for (i = 0; i < 12; i++) {
         if ((mask >> i) & 1) {
             value = (value & ~(1 << i)) | (source & (1 << i));
         }
     }
-    chr->statusFlags = value;
+    chr->status.flags = value;
 
     for (i = 0; i < 13; i++) {
         if ((copyMask >> i) & 1) {
-            chr->unk2C8[i] = chr->unk2DA[i];
+            chr->status.unk2[i] = chr->autoStatus.unk2[i];
         }
     }
 
     mask = chr->unk2EE;
-    value = chr->unk2D6;
-    source = chr->unk2E8;
+    value = chr->status.unk10;
+    source = chr->autoStatus.unk10;
     for (i = 0; i < 16; i++) {
         if ((mask >> i) & 1) {
             value = (value & ~(1 << i)) | (source & (1 << i));
         }
     }
-    chr->unk2D6 = value;
+    chr->status.unk10 = value;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC020);
+void MsClearAutoStatus(UnkMon* chr) {
+    s32 i;
+
+    chr->autoStatus.flags = 0;
+
+    for (i = 0; i < 13; i++) {
+        chr->autoStatus.unk2[i] = 0;
+    }
+
+    chr->autoStatus.unk10 = 0;
+}
 
 u8 MsGetRamChrIconType(s32 index) {
     UnkMon* chr = MsGetChr(index);
@@ -304,7 +314,7 @@ s32 MsGetStatusThreat(s32 index) {
     s32 result = 0;
     UnkMon* chr = MsGetChr(index);
 
-    if ((chr->statusFlags >> 0xB) & 1) {
+    if ((chr->status.flags >> 0xB) & 1) {
         result = chr->threatSource == 0xFF;
     }
     return result;
