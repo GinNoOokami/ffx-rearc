@@ -314,9 +314,11 @@ void* MsGetRomMonCommand2(s32 index, u8** outText) {
     return MsGetExcelData(index & 0xFFF, D_00316F70.monMagic2Data, outText);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC188);
+void* MsGetRomItem(s32 index, u8** outText) { return MsGetExcelData(index & 0xFFF, D_00316F70.itemData, outText); }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC1B0);
+void* MsGetRomAbility(s32 index, u8** outText) {
+    return MsGetExcelData(index & 0xFFF, D_00316F70.aAbilityData, outText);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC1D8);
 
