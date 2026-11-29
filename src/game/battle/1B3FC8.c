@@ -72,7 +72,16 @@ UnkMon* MsGetMon(s32 index) {
     return &D_00662074[index];
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B41C8);
+UnkStub* MsGetWeapon(s32 index, s32 slot) {
+    index &= 0xFF;
+    if (index < 0x1F) {
+        if (slot == 0) {
+            return &D_00662078[index];
+        }
+        return &D_00662078[index + 31];
+    }
+    return NULL;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4218);
 

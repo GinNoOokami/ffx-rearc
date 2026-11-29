@@ -236,6 +236,7 @@ void MsBtlChrFreeMem(void);
 s32 MsBtlChrNumCheck(u32 index);
 void* MsGetChr(s32 index);
 UnkMon* MsGetMon(s32 index);
+UnkStub* MsGetWeapon(s32 index, s32 slot);
 
 // 1B8920.c
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText);
