@@ -1,7 +1,7 @@
 #include "common.h"
 #include "game/battle.h"
 
-extern UnkMon* D_00662070;
+extern UnkMon* D_00662070; // chr_mem?
 extern UnkMon* D_00662074;
 extern UnkStub* D_00662078;
 
@@ -9,7 +9,8 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B3FC8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B3FE8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4058);
+// start of the chr_mem records; callers only test it for NULL (records exist = in battle)
+UnkMon* MsGetChrTop(void) { return D_00662070; }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4068);
 

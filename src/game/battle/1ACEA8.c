@@ -577,7 +577,7 @@ s32 MsBattleCheck(void) {
     return 0;
 }
 
-s32 MsBattleChrStart(void) { return func_001B4058() != 0; }
+s32 MsBattleChrStart(void) { return MsGetChrTop() != NULL; }
 
 s32 MsBattleGetNum(void) {
     if (MsBattleGetStatus()) {
