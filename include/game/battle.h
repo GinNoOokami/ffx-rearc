@@ -121,7 +121,8 @@ typedef struct {
     /* 0x26A */ u8 magic;
     /* 0x26B */ u8 pad26B[0x282 - 0x26B];
     /* 0x282 */ u8 iconType;
-    /* 0x283 */ u8 pad283[0x290 - 0x283];
+    /* 0x283 */ u8 iconNumber;
+    /* 0x284 */ u8 pad284[0x290 - 0x284];
     /* 0x290 */ s32 hp;
     /* 0x294 */ s32 mp;
     /* 0x298 */ u8 pad298[0x2C6 - 0x298];

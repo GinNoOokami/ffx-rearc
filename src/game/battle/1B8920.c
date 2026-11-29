@@ -290,7 +290,10 @@ u8 MsGetRamChrIconType(s32 index) {
     return chr->iconType;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC078);
+u8 MsGetRamChrIconNumber(s32 index) {
+    UnkMon* chr = MsGetChr(index);
+    return chr->iconNumber;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC098);
 
