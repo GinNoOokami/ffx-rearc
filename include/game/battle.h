@@ -80,6 +80,9 @@ typedef struct {
 
 #define BTL_CHR_NAME_SIZE 0x28
 
+#define BTL_CHR_MON_FIRST 20 // first monster id
+#define BTL_CHR_MON_NUM 8
+
 // rename to BattleChr?
 // one monster slot: MsGetMon returns entry id of the array at D_00662074
 typedef struct {

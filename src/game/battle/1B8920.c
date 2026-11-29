@@ -224,7 +224,10 @@ s32 MsGetRamChrMegas(s32 index) {
     return (chr->typeFlags & BTL_CHR_TYPE_MEGAS) != 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB238);
+s32 MsGetRamChrMonster(s32 index) {
+    index &= 0xFF;
+    return index >= BTL_CHR_MON_FIRST && index < BTL_CHR_MON_FIRST + BTL_CHR_MON_NUM;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB248);
 

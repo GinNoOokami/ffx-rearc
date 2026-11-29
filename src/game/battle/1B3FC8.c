@@ -18,7 +18,7 @@ void MsBtlChrInitMem(void) {
 
 void MsBtlChrGetMem(void) {
     D_00662070 = Mem_Alloc(0x1F * sizeof(UnkMon), 5, "chr_mem", -1);
-    D_00662074 = D_00662070 + 20; // mon array starts at index 20
+    D_00662074 = D_00662070 + BTL_CHR_MON_FIRST;
 
     D_00662078 = Mem_Alloc(0x3E * sizeof(UnkStub), 5, "wep_mem", -1);
     MsBtlChrInit();
