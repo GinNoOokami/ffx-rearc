@@ -124,11 +124,13 @@ typedef struct {
     /* 0x27A */ u8 pad27A[0x282 - 0x27A];
     /* 0x282 */ u8 iconType;
     /* 0x283 */ u8 iconNumber;
-    /* 0x284 */ u8 pad284[0x290 - 0x284];
+    /* 0x284 */ u8 pad284[0x286 - 0x284];
+    /* 0x286 */ u8 threatSource; // chr id that threatened this one? 0xFF on the threatener
+    /* 0x287 */ u8 pad287[0x290 - 0x287];
     /* 0x290 */ s32 hp;
     /* 0x294 */ s32 mp;
     /* 0x298 */ u8 pad298[0x2C6 - 0x298];
-    /* 0x2C6 */ u16 unk2C6;
+    /* 0x2C6 */ u16 statusFlags;
     /* 0x2C8 */ u8 unk2C8[13];
     /* 0x2D5 */ u8 pad2D5;
     /* 0x2D6 */ u16 unk2D6;

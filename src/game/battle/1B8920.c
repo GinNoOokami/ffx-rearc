@@ -257,14 +257,14 @@ void MsResetAutoStatus(UnkMon* chr) {
     u16 copyMask = chr->unk2EC;
 
     mask = chr->unk2EA;
-    value = chr->unk2C6;
+    value = chr->statusFlags;
     source = chr->unk2D8;
     for (i = 0; i < 12; i++) {
         if ((mask >> i) & 1) {
             value = (value & ~(1 << i)) | (source & (1 << i));
         }
     }
-    chr->unk2C6 = value;
+    chr->statusFlags = value;
 
     for (i = 0; i < 13; i++) {
         if ((copyMask >> i) & 1) {
@@ -300,7 +300,15 @@ s32 MsGetRamChrDisableZan(u8 index) {
     return (chr->flags & BTL_CHR_FLAG_DISABLE_ZAN) != 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC0C0);
+s32 MsGetStatusThreat(s32 index) {
+    s32 result = 0;
+    UnkMon* chr = MsGetChr(index);
+
+    if ((chr->statusFlags >> 0xB) & 1) {
+        result = chr->threatSource == 0xFF;
+    }
+    return result;
+}
 
 void* MsGetRomPlyCommand(s32 index, u8** outText) {
     return MsGetExcelData(index & 0xFFF, D_00316F70.commandData, outText);
