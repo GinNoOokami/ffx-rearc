@@ -171,6 +171,15 @@ typedef enum {
     BTL_CHR_FREE_PACKET = 0x8, // purge the model's packet
 } BtlChrFree;
 
+#define BTL_CTB_LIST_NUM 32
+
+// one turn-order slot (Switch MsGetCTBlist)
+typedef struct {
+    /* 0x0 */ u8 chrId;
+    /* 0x1 */ u8 pad1;
+    /* 0x2 */ u16 ctb; // the chr's CTB counter when listed
+} BtlCtbEntry;         // size:0x4
+
 // battle state block, read across battle
 typedef struct {
     /* 0x0000 */ f32 unk0[4]; // map center?
@@ -224,7 +233,8 @@ typedef struct {
     /* 0x0120 */ BtlListField* unk120; // current field entry?
     /* 0x0124 */ u8 pad124[0x012C - 0x0124];
     /* 0x012C */ u8* unk12C; // encounter number?
-    /* 0x0130 */ u8 pad130[0x15C8 - 0x0130];
+    /* 0x0130 */ BtlCtbEntry ctbList[BTL_CTB_LIST_NUM];
+    /* 0x01B0 */ u8 pad1B0[0x15C8 - 0x01B0];
     /* 0x15C8 */ void* unk15C8; // buffer a battle script command allocates?
     /* 0x15CC */ u8 pad15CC[0x1752 - 0x15CC];
     /* 0x1752 */ s8 unk1752;

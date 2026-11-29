@@ -142,7 +142,11 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BA5E8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BA698);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BAC70);
+// MsSetCTBlist? (inlined in Switch MsGetCTBlist)
+void func_001BAC70(s32 slot, s32 chrId, s32* ctbByChr) {
+    D_00316F70.ctbList[slot].chrId = chrId;
+    D_00316F70.ctbList[slot].ctb = ctbByChr[chrId];
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BACA0);
 
