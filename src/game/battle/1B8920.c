@@ -148,7 +148,17 @@ void func_001BAC70(s32 slot, s32 chrId, s32* ctbByChr) {
     D_00316F70.ctbList[slot].ctb = ctbByChr[chrId];
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BACA0);
+// MsAddNextCTB? (inlined twice in Switch MsGetCTBlist)
+void func_001BACA0(s32 index, s32 cost, s32* ctbByChr, u8* hasteTurns, u8* slowTurns) {
+    ctbByChr[index] += func_001C0908(MsGetChr(index), cost, hasteTurns[index], slowTurns[index]);
+
+    if (hasteTurns[index] != 0 && hasteTurns[index] < 0xFE) {
+        hasteTurns[index]--;
+    }
+    if (slowTurns[index] != 0 && slowTurns[index] < 0xFE) {
+        slowTurns[index]--;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BAD50);
 

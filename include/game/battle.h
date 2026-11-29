@@ -307,6 +307,7 @@ void func_001B14F8(void);                // Switch MsAtelRegistFree?
 /*?*/ void func_001B3080(s32, s32, s32); // Switch MsAtelRequestCancel? (MsBtlChrFree call order)
 void func_001B4510(void* chr);           // clears chr fields; Switch inlines it into MsBtlChrFree
 /*?*/ void func_001B56B8(s32 index, s32);
+s32 func_001C0908(UnkMon*, s32, u8, u8); // Switch MsGetNextCTB?
 void func_001CB760(void);                // Switch MsDebugCameraSleepInit?
 void func_001CCA48(void*, s32);          // Switch MsStructClear?
 void func_001CCAB8(const char* message); // Switch MsBattleError?
