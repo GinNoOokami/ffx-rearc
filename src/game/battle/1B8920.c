@@ -306,7 +306,9 @@ void* MsGetRomPlyCommand(s32 index, u8** outText) {
     return MsGetExcelData(index & 0xFFF, D_00316F70.commandData, outText);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC138);
+void* MsGetRomMonCommand1(s32 index, u8** outText) {
+    return MsGetExcelData(index & 0xFFF, D_00316F70.monMagic1Data, outText);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC160);
 
