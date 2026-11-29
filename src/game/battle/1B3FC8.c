@@ -6,13 +6,21 @@ extern UnkMon* D_00662070; // chr_mem?
 extern UnkMon* D_00662074;
 extern UnkStub* D_00662078; // wep_mem?
 
+void MsBtlChrInit(void);
+
 void MsBtlChrInitMem(void) {
     D_00662070 = NULL;
     D_00662074 = NULL;
     D_00662078 = NULL;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B3FE8);
+void MsBtlChrGetMem(void) {
+    D_00662070 = Mem_Alloc(0x1F * sizeof(UnkMon), 5, "chr_mem", -1);
+    D_00662074 = D_00662070 + 20; // mon array starts at index 20
+
+    D_00662078 = Mem_Alloc(0x3E * sizeof(UnkStub), 5, "wep_mem", -1);
+    MsBtlChrInit();
+}
 
 // start of the chr_mem records; callers only test it for NULL (records exist = in battle)
 UnkMon* MsGetChrTop(void) { return D_00662070; }

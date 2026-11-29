@@ -230,6 +230,7 @@ s32 MsBtlListCDpos(s32 fieldIndex, s32* groupIndex, s32* entryIndex);
 s32 MsBtlListFieldNum(s32 id);
 
 // 1B3FC8.c
+void MsBtlChrGetMem(void);
 UnkMon* MsGetChrTop(void);
 void MsBtlChrFreeMem(void);
 s32 MsBtlChrNumCheck(u32 index);
