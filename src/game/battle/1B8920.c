@@ -61,9 +61,9 @@ s32 MsGetChrID(UnkMon* mon) {
     s32 chrId = 0;
     s32 modelId = 0;
     s32 result = 0;
-    s32 code = mon->unkE;
-    s32 index = code & 0xFFF;
-    s32 type = code >> 12;
+    s32 id = mon->unkE;
+    s32 index = id & 0xFFF;
+    s32 type = id >> 12;
 
     switch (type) {
     case 0:
@@ -302,7 +302,9 @@ s32 MsGetRamChrDisableZan(u8 index) {
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC0C0);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC110);
+void* MsGetRomPlyCommand(s32 index, u8** outText) {
+    return MsGetExcelData(index & 0xFFF, D_00316F70.commandData, outText);
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC138);
 
