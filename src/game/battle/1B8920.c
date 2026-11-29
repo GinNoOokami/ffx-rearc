@@ -320,7 +320,10 @@ void* MsGetRomAbility(s32 index, u8** outText) {
     return MsGetExcelData(index & 0xFFF, D_00316F70.aAbilityData, outText);
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC1D8);
+u8 MsGetRomCTBcount(s32 agility) {
+    u8* data = MsGetExcelData(MsCheckRange(agility, 1, 255) - 1, D_00316F70.ctbBaseData, NULL);
+    return *data;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BC210);
 

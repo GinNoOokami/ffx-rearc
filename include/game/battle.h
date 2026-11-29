@@ -188,8 +188,8 @@ typedef struct {
     /* 0x0070 */ void* itemData;
     /* 0x0074 */ void* aAbilityData;    // auto-abilities?
     /* 0x0078 */ void* summonStatsData; // "sum_ass": aeon minimum stats, 10 aeons x 20 tiers of 30 battles
-    /* 0x007C */ u8 pad7C[0x0080 - 0x007C];
-    /* 0x0080 */ void* magicListData; // effect number -> effect module map
+    /* 0x007C */ void* ctbBaseData;     // "ctb_base"
+    /* 0x0080 */ void* magicListData;   // effect number -> effect module map
     /* 0x0084 */ void* unk84;
     /* 0x0088 */ void* stNumberData;
     /* 0x008C */ u8 pad8C[0x0090 - 0x008C];
