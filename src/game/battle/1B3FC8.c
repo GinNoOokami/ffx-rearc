@@ -125,4 +125,19 @@ s32 MsChrCreatePacket(UnkMon* chr) {
     return created;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B3FC8", func_001B4450);
+void MsBtlChrFree(s32 index, s32 flags) {
+    UnkMon* chr = MsGetChr(index);
+    s32 slot;
+
+    func_001B56B8(index, 0);
+    func_001CE338(index);
+    func_001CF2B8(index);
+    func_001B3080(2, 0, index + 5);
+    func_001B4218(index, chr, flags);
+
+    for (slot = 0; slot < 2; slot++) {
+        func_001E07B8(index, slot, flags, MsGetWeapon(index, slot));
+    }
+
+    func_001B4510(chr);
+}

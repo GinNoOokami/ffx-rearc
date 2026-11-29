@@ -248,6 +248,7 @@ UnkMon* MsGetMon(s32 index);
 UnkStub* MsGetWeapon(s32 index, s32 slot);
 void MsBtlChrFreeAll(void);
 s32 MsChrCreatePacket(UnkMon* chr);
+void MsBtlChrFree(s32 index, s32 flags);
 
 // 1B8920.c
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText);
@@ -263,14 +264,19 @@ void MsResetAutoStatus(UnkMon* chr);
 void func_001AFFD8(void);                // Switch MsBtlReadSetScene?
 void func_001B0A68(void);                // Switch MsBtlReadSceneFree?
 void func_001B14F8(void);                // Switch MsAtelRegistFree?
+/*?*/ void func_001B3080(s32, s32, s32); // Switch MsAtelRequestCancel? (MsBtlChrFree call order)
+void func_001B4510(void* chr);           // clears chr fields; Switch inlines it into MsBtlChrFree
+/*?*/ void func_001B56B8(s32 index, s32);
 void func_001CB760(void);                // Switch MsDebugCameraSleepInit?
 void func_001CCA48(void*, s32);          // Switch MsStructClear?
 void func_001CCAB8(const char* message); // Switch MsBattleError?
 void func_001CCB08(void);                // Switch MsEffectEnvFree?
+/*?*/ void func_001CE338(s32 index);     // Switch MsResetBindEffect? (MsBtlChrFree call order)
 /*?*/ void func_001CE498(void);          // Switch MsEventEffectInit?
 /*?*/ void func_001CEB60();              // Switch MsEtEffectReadInit?
 void func_001CEC20(void);
 void func_001CED10(void);                // Switch MsEtEffectStop?
+/*?*/ void func_001CF2B8(s32 index);     // Switch MsStatusEffectClear? (MsBtlChrFree call order)
 void func_001D7FB8(void);                // Switch MsNumberFreeMem?
 void func_001D8038(void);                // Switch MsCalcCursorPos?
 void func_001D83D0(void);                // Switch MsNumberDrawProcess?
@@ -282,6 +288,7 @@ void func_001DD3E8(void);                // Switch MsFieldItemFree?
 void func_001DD910(void);                // Switch MsWeaponNameRead?
 void func_001DD9A8(void);                // Switch MsWeaponNameFree?
 void func_001DF620(void);                // Switch MsSEPbattleClear?
+/*?*/ void func_001E07B8(s32 index, s32 slot, s32 flags, UnkStub* weapon); // Switch MsWeaponDispose?
 void MsMemCheckInit(void);
 void MsMemCheckRegist(void* buffer, s32 size);
 void MsMemCheckSum(s32 max);
