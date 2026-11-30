@@ -120,19 +120,36 @@ s32 MsGetRamChrCommand(s32 chrIndex, s32 command) {
     UnkMon* chr = MsGetChr(chrIndex);
     s32 flags = 0;
     s32 bit;
+    s32 i;
 
     command &= 0xFFF;
     bit = 1 << (command & 0xF);
-    if (chr->unk324[command / 16] & bit) {
+    i = command / 16;
+
+    if (chr->unk324[i] & bit) {
         flags = 1;
     }
-    if (chr->unk350[command / 16] & bit) {
+    if (chr->unk350[i] & bit) {
         flags |= 2;
     }
     return flags;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9320);
+void MsSetRamChrCommand(s32 chrIndex, s32 command, s32 enable) {
+    UnkMon* chr = MsGetChr(chrIndex);
+    s32 bit;
+    s32 i;
+
+    command &= 0xFFF;
+    bit = 1 << (command & 0xF);
+    i = command / 16;
+
+    if (enable) {
+        chr->unk324[i] |= bit;
+    } else {
+        chr->unk324[i] &= ~bit;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B93B0);
 
