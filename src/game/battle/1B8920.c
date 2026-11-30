@@ -151,7 +151,21 @@ void MsSetRamChrCommand(s32 chrIndex, s32 command, s32 enable) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B93B0);
+void MsSetRamChrCommandUse(s32 chrIndex, s32 command, s32 enable) {
+    UnkMon* chr = MsGetChr(chrIndex);
+    s32 bit;
+    s32 i;
+
+    command &= 0xFFF;
+    bit = 1 << (command & 0xF);
+    i = command / 16;
+
+    if (enable) {
+        chr->unk350[i] |= bit;
+    } else {
+        chr->unk350[i] &= ~bit;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9440);
 
