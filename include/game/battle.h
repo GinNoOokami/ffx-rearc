@@ -154,7 +154,10 @@ typedef struct {
     /* 0x2EE */ u16 unk2EE;
     /* 0x2F0 */ u8 pad2F0[0x31D - 0x2F0];
     /* 0x31D */ u8 ctbBasic; // base turn delay, calculated as: ctb_base[agility] * 3
-    /* 0x31E */ u8 pad31E[0x434 - 0x31E];
+    /* 0x31E */ u8 pad31E[0x324 - 0x31E];
+    /* 0x324 */ u16 unk324[22]; // commands the chr has learned?
+    /* 0x350 */ u16 unk350[22]; // commands disabled this battle?
+    /* 0x37C */ u8 pad37C[0x434 - 0x37C];
     /* 0x434 */ BtlDamageBuffer damageBuffer[BTL_DAMAGE_BUFFER_NUM];
     /* 0x9E4 */ u8 pad9E4[0xA95 - 0x9E4];
     /* 0xA95 */ s8 unkA95; // name in English charset?

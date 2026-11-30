@@ -116,7 +116,21 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8C30);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9260);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B92B0);
+s32 MsGetRamChrCommand(s32 chrIndex, s32 command) {
+    UnkMon* chr = MsGetChr(chrIndex);
+    s32 flags = 0;
+    s32 bit;
+
+    command &= 0xFFF;
+    bit = 1 << (command & 0xF);
+    if (chr->unk324[command / 16] & bit) {
+        flags = 1;
+    }
+    if (chr->unk350[command / 16] & bit) {
+        flags |= 2;
+    }
+    return flags;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9320);
 
