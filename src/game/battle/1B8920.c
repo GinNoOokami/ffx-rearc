@@ -132,7 +132,13 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9678);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B96B8);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9770);
+void MsClearDamageBuffer(UnkMon* chr) {
+    s32 i;
+
+    for (i = 0; i < BTL_DAMAGE_BUFFER_NUM; i++) {
+        chr->damageBuffer[i].unk2 = 0xFF;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B97A8);
 

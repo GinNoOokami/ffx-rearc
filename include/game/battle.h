@@ -83,6 +83,15 @@ typedef struct {
 #define BTL_CHR_MON_FIRST 20 // first monster id
 #define BTL_CHR_MON_NUM 8
 
+#define BTL_DAMAGE_BUFFER_NUM 2
+
+// UnkMon.damageBuffer entry (Switch MsClearDamageBuffer, MsCalcCommand)
+typedef struct {
+    /* 0x000 */ u8 pad0[2];
+    /* 0x002 */ u8 unk2; // 0xFF = free
+    /* 0x003 */ u8 pad3[0x2D8 - 0x3];
+} BtlDamageBuffer; // size:0x2D8
+
 // UnkMon.status and its auto-status copy
 typedef struct {
     /* 0x00 */ u16 flags;
@@ -145,7 +154,9 @@ typedef struct {
     /* 0x2EE */ u16 unk2EE;
     /* 0x2F0 */ u8 pad2F0[0x31D - 0x2F0];
     /* 0x31D */ u8 ctbBasic; // base turn delay, calculated as: ctb_base[agility] * 3
-    /* 0x31E */ u8 pad31E[0xA95 - 0x31E];
+    /* 0x31E */ u8 pad31E[0x434 - 0x31E];
+    /* 0x434 */ BtlDamageBuffer damageBuffer[BTL_DAMAGE_BUFFER_NUM];
+    /* 0x9E4 */ u8 pad9E4[0xA95 - 0x9E4];
     /* 0xA95 */ s8 unkA95; // name in English charset?
     /* 0xA96 */ u8 padA96[0xC50 - 0xA96];
 } UnkMon; // size:0xC50
