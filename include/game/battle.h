@@ -80,8 +80,10 @@ typedef struct {
 
 #define BTL_CHR_NAME_SIZE 0x28
 
-#define BTL_CHR_MON_FIRST 20 // first monster id
+#define BTL_CHR_MON_START 20
 #define BTL_CHR_MON_NUM 8
+#define BTL_CHR_MAGUS_START 15 // Magus Sisters?
+#define BTL_CHR_MAGUS_NUM 3
 
 #define BTL_DAMAGE_BUFFER_NUM 2
 
@@ -262,7 +264,7 @@ typedef struct {
     /* 0x1988 */ s8 groupIndex;
     /* 0x1989 */ s8 entryIndex;
     /* 0x198A */ u8 pad198A[0x2078 - 0x198A];
-    /* 0x2078 */ s16 unk2078;
+    /* 0x2078 */ u16 unk2078;
     /* 0x207A */ u8 pad207A[0x20FC - 0x207A];
     /* 0x20FC */ s8 draw;       // battle scene ready: effect type 0 encounter transitions wait for it
     /* 0x20FD */ s8 cursorType; // target cursor: 0 = Up/Down moves, Left/Right changes side; 2 = swapped; 1/3 reversed?
@@ -318,6 +320,9 @@ s32 MsGetChrID(UnkMon* mon);
 s32 MsCheckRange(s32 value, s32 min, s32 max);
 void MsCheckStatus(void);
 void MsResetAutoStatus(UnkMon* chr);
+
+// 1BC308.c
+s32 func_001BFCF8(s32 id); // Switch MsGetSaveItemNum?
 
 // battle core, not split yet
 void func_001AFFD8(void);                // Switch MsBtlReadSetScene?

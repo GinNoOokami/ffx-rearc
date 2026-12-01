@@ -178,7 +178,49 @@ s32 func_001B9440(s32 chrIndex) {
     return result;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B94A0);
+s32 MsGetCommandUse(s32 chrIndex, s32 command) {
+    UnkMon* chr;
+    s32 result = 0;
+    s32 index;
+    s32 type;
+    s32 bit;
+    s32 i;
+    s32 j;
+
+    type = command >> 0xC;
+    index = command & 0xFFF;
+
+    switch (type) {
+    case 3:
+        chr = MsGetChr(chrIndex);
+        bit = 1 << (index & 0xF);
+        i = index / 16;
+        if (chr->unk350[i] & bit) {
+            result = 1;
+        }
+
+        if (command == 0x30FF) {
+            for (j = BTL_CHR_MAGUS_START; j < BTL_CHR_MAGUS_START + BTL_CHR_MAGUS_NUM; j++) {
+                if (func_001B9440(j)) {
+                    result = 1;
+                    break;
+                }
+            }
+        }
+        break;
+
+    case 0:
+        result = func_001B9440(index) != 0;
+        break;
+
+    case 2:
+        if (command == D_00316F70.unk2078) {
+            result = func_001BFCF8(command) < 1;
+        }
+        break;
+    }
+    return result;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B95B0);
 
@@ -300,7 +342,7 @@ s32 MsGetRamChrMegas(s32 index) {
 
 s32 MsGetRamChrMonster(s32 index) {
     index &= 0xFF;
-    return index >= BTL_CHR_MON_FIRST && index < BTL_CHR_MON_FIRST + BTL_CHR_MON_NUM;
+    return index >= BTL_CHR_MON_START && index < BTL_CHR_MON_START + BTL_CHR_MON_NUM;
 }
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BB248);
