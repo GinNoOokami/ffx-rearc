@@ -73,6 +73,7 @@ typedef struct {
     /* 0x08 */ BattleDataEntry entries[0];
 } BattleDataTable;
 
+// One battle equipment record (MsGetWeapon); the original calls all equipment "weapon": slot 0 = weapon, 1 = armor
 typedef struct {
     /* 0x0 */ u8 unk0[0x50];
 } BtlWeapon; // size:0x50
@@ -87,7 +88,7 @@ typedef struct {
 #define BTL_DAMAGE_BUFFER_NUM 2
 
 #define SAVE_WEAPON_NUM 200   // entries in the save weapon table (D_0031D5EC)
-#define WEAPON_SLOT_NUM 2     // slot 0 / 1: weapon / armor?
+#define WEAPON_SLOT_NUM 2     // slot 0 = weapon, 1 = armor (all equipment is "weapon" in the original)
 #define WEAPON_ID_BASE 0x5000 // save weapon index + this = id in the ply_win weapon lists
 
 // BtlChr.damageBuffer entry (Switch MsClearDamageBuffer, MsCalcCommand)
@@ -284,14 +285,14 @@ typedef struct {
     /* 0x212E */ u8 pad212E[0x2148 - 0x212E];
 } Unk00316F70; // size:0x2148
 
-// One save weapon (Switch MsGetSaveWeapon etc.)
+// One save weapon (Switch MsGetSaveWeapon etc.): weapons and armor alike, unk5 = slot
 typedef struct {
     /* 0x00 */ u16 unk0;
     /* 0x02 */ u8 unk2; // in use? (tested for nonzero; MsAddSaveWeapon sets 1)
     /* 0x03 */ u8 unk3; // flags? bit 1 set = left out of the battle lists
     /* 0x04 */ u8 unk4; // owner? (compared with a chr index)
     /* 0x05 */ u8 unk5; // slot? (WEAPON_SLOT_NUM)
-    /* 0x06 */ u8 unk6; // equipped by? chr index, 0xFF = none (set on add; func_001C0080 rebuilds it)
+    /* 0x06 */ u8 unk6; // equipped by? chr index, 0xFF = none (set on add; MsInitSaveWeaponEquipFlag rebuilds it)
     /* 0x07 */ u8 pad7[0x14 - 0x07];
     /* 0x14 */ s16 unk14;
 } SaveWeapon; // size:0x16

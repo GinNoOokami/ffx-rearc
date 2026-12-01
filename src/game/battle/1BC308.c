@@ -1,5 +1,6 @@
 #include "common.h"
 #include "game/battle.h"
+#include "game/game.h"
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001BC308);
 
@@ -220,6 +221,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001BFFE8);
 typedef struct {
     /* 0x0000 */ u8 pad0[0x449C];
     /* 0x449C */ SaveWeapon weapon[SAVE_WEAPON_NUM];
+    /* 0x55CC */ SavePlayer player[SAVE_PLAYER_COUNT]; // D_0031E71C
 } TmpSave;
 extern TmpSave D_00319150;
 
@@ -247,7 +249,26 @@ s32 MsGetSaveWeaponAmount(s32* outFreeCount) {
     return listedCount;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001C0080);
+void MsInitSaveWeaponEquipFlag(void) {
+    u8 weaponIndex;
+    u8 armorIndex;
+    s32 i;
+
+    for (i = 0; i < SAVE_WEAPON_NUM; i++) {
+        D_00319150.weapon[i].unk6 = 0xFF;
+    }
+
+    for (i = 0; i < SAVE_PLAYER_COUNT; i++) {
+        weaponIndex = D_00319150.player[i].unk2D;
+        if (weaponIndex != 0xFF) {
+            D_00319150.weapon[weaponIndex].unk6 = i;
+        }
+        armorIndex = D_00319150.player[i].unk2E;
+        if (armorIndex != 0xFF) {
+            D_00319150.weapon[armorIndex].unk6 = i;
+        }
+    }
+}
 
 s16* MsGetSaveWeaponList(s32 chrIndex, s32 slot, s32 filterUnk6, s32* outCount) {
     s32 count = 0;

@@ -71,7 +71,10 @@ s32 func_001BE3B8(void);        // returns D_0031CE64
 #define SAVE_PLAYER_COUNT 18
 // Entries of D_0031E71C (SAVE_PLAYER_COUNT), returned by func_001BE710.
 typedef struct {
-    /* 0x00 */ u8 unk0[0x4C];
+    /* 0x00 */ u8 unk0[0x2D];
+    /* 0x2D */ u8 unk2D; // weapon? equipped save weapon index, 0xFF = none (Switch MsGetSaveChrWeaponModel)
+    /* 0x2E */ u8 unk2E; // armor? equipped save weapon index, 0xFF = none (Switch MsGetSaveChrArmorModel)
+    /* 0x2F */ u8 pad2F[0x4C - 0x2F];
     /* 0x4C */ u16 unk4C; // bit 15: HP Stroll?
     /* 0x4E */ u16 unk4E; // bit 0: MP Stroll?
     /* 0x50 */ u8 pad50[0x94 - 0x50];
