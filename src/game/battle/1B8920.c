@@ -57,7 +57,7 @@ void MsBtlFreeItemMem(void) {
     }
 }
 
-s32 MsGetChrID(UnkMon* mon) {
+s32 MsGetChrID(BtlChr* mon) {
     s32 chrId = 0;
     s32 modelId = 0;
     s32 result = 0;
@@ -100,14 +100,14 @@ s32 MsCheckRange(s32 value, s32 min, s32 max) {
 }
 
 void MsCheckStatus(void) {
-    UnkMon* chr;
+    BtlChr* chr;
     s32 i;
 
     for (i = 0; i < 31; i++) {
         chr = MsGetChr(i);
         if (chr->unk10 != 0) {
-            chr->hp = MsCheckRange(chr->hp, 0, chr->maxHp);
-            chr->mp = MsCheckRange(chr->mp, 0, chr->maxMp);
+            chr->params.hp = MsCheckRange(chr->params.hp, 0, chr->params.maxHp);
+            chr->params.mp = MsCheckRange(chr->params.mp, 0, chr->params.maxMp);
         }
     }
 }
@@ -117,7 +117,7 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8C30);
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9260);
 
 s32 MsGetRamChrCommand(s32 chrIndex, s32 command) {
-    UnkMon* chr = MsGetChr(chrIndex);
+    BtlChr* chr = MsGetChr(chrIndex);
     s32 flags = 0;
     s32 bit;
     s32 i;
@@ -126,17 +126,17 @@ s32 MsGetRamChrCommand(s32 chrIndex, s32 command) {
     bit = 1 << (command & 0xF);
     i = command / 16;
 
-    if (chr->unk324[i] & bit) {
+    if (chr->params.unk124[i] & bit) {
         flags = 1;
     }
-    if (chr->unk350[i] & bit) {
+    if (chr->params.unk150[i] & bit) {
         flags |= 2;
     }
     return flags;
 }
 
 void MsSetRamChrCommand(s32 chrIndex, s32 command, s32 enable) {
-    UnkMon* chr = MsGetChr(chrIndex);
+    BtlChr* chr = MsGetChr(chrIndex);
     s32 bit;
     s32 i;
 
@@ -145,14 +145,14 @@ void MsSetRamChrCommand(s32 chrIndex, s32 command, s32 enable) {
     i = command / 16;
 
     if (enable) {
-        chr->unk324[i] |= bit;
+        chr->params.unk124[i] |= bit;
     } else {
-        chr->unk324[i] &= ~bit;
+        chr->params.unk124[i] &= ~bit;
     }
 }
 
 void MsSetRamChrCommandUse(s32 chrIndex, s32 command, s32 enable) {
-    UnkMon* chr = MsGetChr(chrIndex);
+    BtlChr* chr = MsGetChr(chrIndex);
     s32 bit;
     s32 i;
 
@@ -161,25 +161,25 @@ void MsSetRamChrCommandUse(s32 chrIndex, s32 command, s32 enable) {
     i = command / 16;
 
     if (enable) {
-        chr->unk350[i] |= bit;
+        chr->params.unk150[i] |= bit;
     } else {
-        chr->unk350[i] &= ~bit;
+        chr->params.unk150[i] &= ~bit;
     }
 }
 
 // MsGetChrCommandDisable?
 s32 func_001B9440(s32 chrIndex) {
     s32 result = 0;
-    UnkMon* chr = MsGetChr(chrIndex);
+    BtlChr* chr = MsGetChr(chrIndex);
 
-    if (chr->hp <= 0 || chr->unkA94 == 0 || chr->unkA8D != 0 || chr->unk398 != 0) {
+    if (chr->params.hp <= 0 || chr->unkA94 == 0 || chr->unkA8D != 0 || chr->params.unk198 != 0) {
         result = 1;
     }
     return result;
 }
 
 s32 MsGetCommandUse(s32 chrIndex, s32 command) {
-    UnkMon* chr;
+    BtlChr* chr;
     s32 result = 0;
     s32 index;
     s32 type;
@@ -195,7 +195,7 @@ s32 MsGetCommandUse(s32 chrIndex, s32 command) {
         chr = MsGetChr(chrIndex);
         bit = 1 << (index & 0xF);
         i = index / 16;
-        if (chr->unk350[i] & bit) {
+        if (chr->params.unk150[i] & bit) {
             result = 1;
         }
 
@@ -223,7 +223,7 @@ s32 MsGetCommandUse(s32 chrIndex, s32 command) {
 }
 
 void MsSetCommandUse(s32 chrIndex, s32 command, s32 enable) {
-    UnkMon* chr;
+    BtlChr* chr;
     s32 index;
     s32 type;
     s32 i;
@@ -243,9 +243,9 @@ void MsSetCommandUse(s32 chrIndex, s32 command, s32 enable) {
         bit = 1 << (command & 0xF);
         i = index / 16;
         if (enable) {
-            chr->unk350[i] |= bit;
+            chr->params.unk150[i] |= bit;
         } else {
-            chr->unk350[i] &= ~bit;
+            chr->params.unk150[i] &= ~bit;
         }
         break;
     }
@@ -262,9 +262,31 @@ s32 MsGetRamChrAbility(s16* abilityBits, s32 command) {
     return (abilityBits[i] & bit) ? -1 : 0;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B96B8);
+void MsClearStatus(s32 chrIndex, s32 flags) {
+    BtlChr* chr;
+    BtlChrParams* params;
+    s32 i;
 
-void MsClearDamageBuffer(UnkMon* chr) {
+    chr = MsGetChr(chrIndex);
+    params = &chr->params;
+    params->status.flags = 0;
+
+    for (i = 0; i < 13; i++) {
+        params->status.unk2[i] = 0;
+    }
+    params->status.unk10 = 0;
+
+    for (i = 0; i < 6; i++) {
+        params->unk11E[i] = 0;
+    }
+
+    func_001C7400(chrIndex, chr, 0);
+
+    // Bit 0 of status.flags ends up as flags & 1 rather than cleared
+    chr->params.status.flags = (chr->params.status.flags & ~1) | (flags & 1);
+}
+
+void MsClearDamageBuffer(BtlChr* chr) {
     s32 i;
 
     for (i = 0; i < BTL_DAMAGE_BUFFER_NUM; i++) {
@@ -301,7 +323,7 @@ void func_001BACA0(s32 index, s32 cost, s32* ctbByChr, u8* hasteTurns, u8* slowT
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BAD50);
 
 // MsCheckRamChrNameConvert?
-s32 func_001BB008(UnkMon* chr) {
+s32 func_001BB008(BtlChr* chr) {
     if (FFXGetLang() == GAME_REGION_JP && !func_001BD228() && chr->unkA95) {
         return -1;
     }
@@ -309,71 +331,71 @@ s32 func_001BB008(UnkMon* chr) {
 }
 
 u8* MsGetRamChrName(s32 index) {
-    UnkMon* chr = MsGetChr(index);
+    BtlChr* chr = MsGetChr(index);
 
     if (func_001BB008(chr)) {
-        func_0014D6F8(chr->name, chr->nameConverted);
-        return chr->nameConverted;
+        func_0014D6F8(chr->params.name, chr->params.nameConverted);
+        return chr->params.nameConverted;
     }
 
-    return chr->name;
+    return chr->params.name;
 }
 
 s32 MsGetRamChrNameSize(void) { return BTL_CHR_NAME_SIZE; }
 
 s32 MsGetRamChrHP(s32 index) {
-    UnkMon* chr = MsGetChr(index);
-    return chr->hp;
+    BtlChr* chr = MsGetChr(index);
+    return chr->params.hp;
 }
 
 s32 MsGetRamChrMP(s32 index) {
-    UnkMon* chr = MsGetChr(index);
-    return chr->mp;
+    BtlChr* chr = MsGetChr(index);
+    return chr->params.mp;
 }
 
 u8 MsGetRamChrStr(s32 index) {
-    UnkMon* chr = MsGetChr(index);
-    return chr->strength;
+    BtlChr* chr = MsGetChr(index);
+    return chr->params.strength;
 }
 
 u8 MsGetRamChrMag(s32 index) {
-    UnkMon* chr = MsGetChr(index);
-    return chr->magic;
+    BtlChr* chr = MsGetChr(index);
+    return chr->params.magic;
 }
 
 s32 MsGetRamChrHPmax(s32 index) {
-    UnkMon* chr = MsGetChr(index);
-    return chr->maxHp;
+    BtlChr* chr = MsGetChr(index);
+    return chr->params.maxHp;
 }
 
 s32 MsGetRamChrMPmax(s32 index) {
-    UnkMon* chr = MsGetChr(index);
-    return chr->maxMp;
+    BtlChr* chr = MsGetChr(index);
+    return chr->params.maxMp;
 }
 
 u8 MsGetRamChrCTBbasic(s32 index) {
-    UnkMon* chr = MsGetChr(index);
-    return chr->ctbBasic;
+    BtlChr* chr = MsGetChr(index);
+    return chr->params.ctbBasic;
 }
 
 s32 MsGetRamChrMan(s32 index) {
-    UnkMon* chr = MsGetChr(index);
-    return (chr->typeFlags & BTL_CHR_TYPE_MAN) != 0;
+    BtlChr* chr = MsGetChr(index);
+    return (chr->params.typeFlags & BTL_CHR_TYPE_MAN) != 0;
 }
 
 s32 MsGetRamChrFemale(s32 index) {
-    UnkMon* chr = MsGetChr(index);
-    return (chr->typeFlags & BTL_CHR_TYPE_FEMALE) != 0;
+    BtlChr* chr = MsGetChr(index);
+    return (chr->params.typeFlags & BTL_CHR_TYPE_FEMALE) != 0;
 }
 
 s32 MsGetRamChrSummon(s32 index) {
-    UnkMon* chr = MsGetChr(index);
-    return (chr->typeFlags & BTL_CHR_TYPE_SUMMON) != 0;
+    BtlChr* chr = MsGetChr(index);
+    return (chr->params.typeFlags & BTL_CHR_TYPE_SUMMON) != 0;
 }
 
 s32 MsGetRamChrMegas(s32 index) {
-    UnkMon* chr = MsGetChr(index);
-    return (chr->typeFlags & BTL_CHR_TYPE_MEGAS) != 0;
+    BtlChr* chr = MsGetChr(index);
+    return (chr->params.typeFlags & BTL_CHR_TYPE_MEGAS) != 0;
 }
 
 s32 MsGetRamChrMonster(s32 index) {
@@ -401,73 +423,73 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BBCC0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BBDD0);
 
-void MsResetAutoStatus(UnkMon* chr) {
+void MsResetAutoStatus(BtlChr* chr) {
     s32 i;
     u16 mask;
     u16 value;
     u16 source;
-    u16 copyMask = chr->unk2EC;
+    u16 copyMask = chr->params.unkEC;
 
-    mask = chr->unk2EA;
-    value = chr->status.flags;
-    source = chr->autoStatus.flags;
+    mask = chr->params.unkEA;
+    value = chr->params.status.flags;
+    source = chr->params.autoStatus.flags;
     for (i = 0; i < 12; i++) {
         if ((mask >> i) & 1) {
             value = (value & ~(1 << i)) | (source & (1 << i));
         }
     }
-    chr->status.flags = value;
+    chr->params.status.flags = value;
 
     for (i = 0; i < 13; i++) {
         if ((copyMask >> i) & 1) {
-            chr->status.unk2[i] = chr->autoStatus.unk2[i];
+            chr->params.status.unk2[i] = chr->params.autoStatus.unk2[i];
         }
     }
 
-    mask = chr->unk2EE;
-    value = chr->status.unk10;
-    source = chr->autoStatus.unk10;
+    mask = chr->params.unkEE;
+    value = chr->params.status.unk10;
+    source = chr->params.autoStatus.unk10;
     for (i = 0; i < 16; i++) {
         if ((mask >> i) & 1) {
             value = (value & ~(1 << i)) | (source & (1 << i));
         }
     }
-    chr->status.unk10 = value;
+    chr->params.status.unk10 = value;
 }
 
-void MsClearAutoStatus(UnkMon* chr) {
+void MsClearAutoStatus(BtlChr* chr) {
     s32 i;
 
-    chr->autoStatus.flags = 0;
+    chr->params.autoStatus.flags = 0;
 
     for (i = 0; i < 13; i++) {
-        chr->autoStatus.unk2[i] = 0;
+        chr->params.autoStatus.unk2[i] = 0;
     }
 
-    chr->autoStatus.unk10 = 0;
+    chr->params.autoStatus.unk10 = 0;
 }
 
 u8 MsGetRamChrIconType(s32 index) {
-    UnkMon* chr = MsGetChr(index);
-    return chr->iconType;
+    BtlChr* chr = MsGetChr(index);
+    return chr->params.iconType;
 }
 
 u8 MsGetRamChrIconNumber(s32 index) {
-    UnkMon* chr = MsGetChr(index);
-    return chr->iconNumber;
+    BtlChr* chr = MsGetChr(index);
+    return chr->params.iconNumber;
 }
 
 s32 MsGetRamChrDisableZan(u8 index) {
-    UnkMon* chr = MsGetChr(index);
-    return (chr->flags & BTL_CHR_FLAG_DISABLE_ZAN) != 0;
+    BtlChr* chr = MsGetChr(index);
+    return (chr->params.flags & BTL_CHR_FLAG_DISABLE_ZAN) != 0;
 }
 
 s32 MsGetStatusThreat(s32 index) {
     s32 result = 0;
-    UnkMon* chr = MsGetChr(index);
+    BtlChr* chr = MsGetChr(index);
 
-    if ((chr->status.flags >> 0xB) & 1) {
-        result = chr->threatSource == 0xFF;
+    if ((chr->params.status.flags >> 0xB) & 1) {
+        result = chr->params.threatSource == 0xFF;
     }
     return result;
 }

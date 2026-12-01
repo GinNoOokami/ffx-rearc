@@ -3,12 +3,12 @@
 #include "game/chr.h"
 #include "mem.h"
 
-extern UnkMon* D_00662070; // chr_mem?
-extern UnkMon* D_00662074;
-extern UnkStub* D_00662078; // wep_mem?
+extern BtlChr* D_00662070; // chr_mem?
+extern BtlChr* D_00662074;
+extern BtlWeapon* D_00662078; // wep_mem?
 
 void MsBtlChrInit(void);
-s32 func_001B4218(s32 index, UnkMon* chr, s32 flags);
+s32 func_001B4218(s32 index, BtlChr* chr, s32 flags);
 
 void MsBtlChrInitMem(void) {
     D_00662070 = NULL;
@@ -17,15 +17,15 @@ void MsBtlChrInitMem(void) {
 }
 
 void MsBtlChrGetMem(void) {
-    D_00662070 = Mem_Alloc(0x1F * sizeof(UnkMon), 5, "chr_mem", -1);
+    D_00662070 = Mem_Alloc(0x1F * sizeof(BtlChr), 5, "chr_mem", -1);
     D_00662074 = D_00662070 + BTL_CHR_MON_START;
 
-    D_00662078 = Mem_Alloc(0x3E * sizeof(UnkStub), 5, "wep_mem", -1);
+    D_00662078 = Mem_Alloc(0x3E * sizeof(BtlWeapon), 5, "wep_mem", -1);
     MsBtlChrInit();
 }
 
 // start of the chr_mem records; callers only test it for NULL (records exist = in battle)
-UnkMon* MsGetChrTop(void) { return D_00662070; }
+BtlChr* MsGetChrTop(void) { return D_00662070; }
 
 void MsBtlChrFreeMem(void) {
     if (D_00662070 != NULL) {
@@ -41,13 +41,13 @@ void MsBtlChrInit(void) {
     s32 i;
 
     for (i = 0; i < 0x1F; i++) {
-        func_001CCA48(&D_00662070[i], sizeof(UnkMon));
+        func_001CCA48(&D_00662070[i], sizeof(BtlChr));
     }
 
-    func_001CCA48(&D_00661420, sizeof(UnkMon));
+    func_001CCA48(&D_00661420, sizeof(BtlChr));
 
     for (i = 0; i < 0x3E; i++) {
-        func_001CCA48(&D_00662078[i], sizeof(UnkStub));
+        func_001CCA48(&D_00662078[i], sizeof(BtlWeapon));
     }
 }
 
@@ -69,12 +69,12 @@ void* MsGetChr(s32 index) {
     return &D_00661420;
 }
 
-UnkMon* MsGetMon(s32 index) {
+BtlChr* MsGetMon(s32 index) {
     index &= 0xFF;
     return &D_00662074[index];
 }
 
-UnkStub* MsGetWeapon(s32 index, s32 slot) {
+BtlWeapon* MsGetWeapon(s32 index, s32 slot) {
     index &= 0xFF;
     if (index < 0x1F) {
         if (slot == 0) {
@@ -86,7 +86,7 @@ UnkStub* MsGetWeapon(s32 index, s32 slot) {
 }
 
 // MsChrDispose?
-s32 func_001B4218(s32 index, UnkMon* chr, s32 flags) {
+s32 func_001B4218(s32 index, BtlChr* chr, s32 flags) {
     s32 data;
     s32 mgrp;
     s8 mgrpArg;
@@ -137,7 +137,7 @@ s32 func_001B4218(s32 index, UnkMon* chr, s32 flags) {
 
 void MsBtlChrFreeAll(void) {
     s32 flags;
-    UnkMon* chr;
+    BtlChr* chr;
     s32 i;
 
     for (i = 0; i < 0x5D; i++) {
@@ -161,7 +161,7 @@ void MsBtlChrFreeAll(void) {
     }
 }
 
-s32 MsChrCreatePacket(UnkMon* chr) {
+s32 MsChrCreatePacket(BtlChr* chr) {
     void* model = chr->model;
     s32 created = 0;
 
@@ -174,7 +174,7 @@ s32 MsChrCreatePacket(UnkMon* chr) {
 }
 
 void MsBtlChrFree(s32 index, s32 flags) {
-    UnkMon* chr = MsGetChr(index);
+    BtlChr* chr = MsGetChr(index);
     s32 slot;
 
     func_001B56B8(index, 0);

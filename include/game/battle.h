@@ -73,10 +73,9 @@ typedef struct {
     /* 0x08 */ BattleDataEntry entries[0];
 } BattleDataTable;
 
-// BattleWeapon?
 typedef struct {
     /* 0x0 */ u8 unk0[0x50];
-} UnkStub; // size:0x50
+} BtlWeapon; // size:0x50
 
 #define BTL_CHR_NAME_SIZE 0x28
 
@@ -87,14 +86,14 @@ typedef struct {
 
 #define BTL_DAMAGE_BUFFER_NUM 2
 
-// UnkMon.damageBuffer entry (Switch MsClearDamageBuffer, MsCalcCommand)
+// BtlChr.damageBuffer entry (Switch MsClearDamageBuffer, MsCalcCommand)
 typedef struct {
     /* 0x000 */ u8 pad0[2];
     /* 0x002 */ u8 unk2; // 0xFF = free
     /* 0x003 */ u8 pad3[0x2D8 - 0x3];
 } BtlDamageBuffer; // size:0x2D8
 
-// UnkMon.status and its auto-status copy
+// BtlChr.status and its auto-status copy
 typedef struct {
     /* 0x00 */ u16 flags;
     /* 0x02 */ u8 unk2[13];
@@ -102,8 +101,45 @@ typedef struct {
     /* 0x10 */ u16 unk10;
 } BtlChrStatus; // size:0x12
 
-// rename to BattleChr?
-// one monster slot: MsGetMon returns entry id of the array at D_00662074
+// chr battle parameters: MsSetRamChr clears it as one block
+typedef struct {
+    /* 0x000 */ u8 name[BTL_CHR_NAME_SIZE];
+    /* 0x028 */ u8 nameConverted[BTL_CHR_NAME_SIZE];
+    /* 0x050 */ u8 typeFlags;
+    /* 0x051 */ u8 pad051[0x054 - 0x051];
+    /* 0x054 */ s32 maxHp;
+    /* 0x058 */ s32 maxMp;
+    /* 0x05C */ u8 pad05C[0x068 - 0x05C];
+    /* 0x068 */ u8 strength;
+    /* 0x069 */ u8 pad069[0x06A - 0x069];
+    /* 0x06A */ u8 magic;
+    /* 0x06B */ u8 pad06B[0x078 - 0x06B];
+    /* 0x078 */ u16 flags;
+    /* 0x07A */ u8 pad07A[0x082 - 0x07A];
+    /* 0x082 */ u8 iconType;
+    /* 0x083 */ u8 iconNumber;
+    /* 0x084 */ u8 pad084[0x086 - 0x084];
+    /* 0x086 */ u8 threatSource; // chr id that threatened this one? 0xFF on the threatener
+    /* 0x087 */ u8 pad087[0x090 - 0x087];
+    /* 0x090 */ s32 hp;
+    /* 0x094 */ s32 mp;
+    /* 0x098 */ u8 pad098[0x0C6 - 0x098];
+    /* 0x0C6 */ BtlChrStatus status;
+    /* 0x0D8 */ BtlChrStatus autoStatus; // copied into status by MsResetAutoStatus
+    /* 0x0EA */ u16 unkEA;
+    /* 0x0EC */ u16 unkEC;
+    /* 0x0EE */ u16 unkEE;
+    /* 0x0F0 */ u8 pad0F0[0x11D - 0x0F0];
+    /* 0x11D */ u8 ctbBasic; // base turn delay, calculated as: ctb_base[agility] * 3
+    /* 0x11E */ u8 unk11E[6];
+    /* 0x124 */ u16 unk124[22]; // commands the chr has learned?
+    /* 0x150 */ u16 unk150[22]; // commands disabled this battle?
+    /* 0x17C */ u8 pad17C[0x198 - 0x17C];
+    /* 0x198 */ u8 unk198; // relife time?
+    /* 0x199 */ u8 pad199[0x1EC - 0x199];
+} BtlChrParams; // size:0x1EC
+
+// one battle chr record (MsGetChr; MsGetMon returns monster entries at D_00662074)
 typedef struct {
     /* 0x000 */ void* model;
     /* 0x004 */ s32 unk4; // character number shown? (MsGetChrID: 0x29 for Al Bhed Rikku)
@@ -128,40 +164,8 @@ typedef struct {
     /* 0x03F */ u8 pad3F[0x048 - 0x03F];
     /* 0x048 */ void* unk48;
     /* 0x04C */ u8 pad4C[0x200 - 0x04C];
-    /* 0x200 */ u8 name[BTL_CHR_NAME_SIZE];
-    /* 0x228 */ u8 nameConverted[BTL_CHR_NAME_SIZE];
-    /* 0x250 */ u8 typeFlags;
-    /* 0x251 */ u8 pad251[0x254 - 0x251];
-    /* 0x254 */ s32 maxHp;
-    /* 0x258 */ s32 maxMp;
-    /* 0x25C */ u8 pad25C[0x268 - 0x25C];
-    /* 0x268 */ u8 strength;
-    /* 0x269 */ u8 pad269[0x26A - 0x269];
-    /* 0x26A */ u8 magic;
-    /* 0x26B */ u8 pad26B[0x278 - 0x26B];
-    /* 0x278 */ u16 flags;
-    /* 0x27A */ u8 pad27A[0x282 - 0x27A];
-    /* 0x282 */ u8 iconType;
-    /* 0x283 */ u8 iconNumber;
-    /* 0x284 */ u8 pad284[0x286 - 0x284];
-    /* 0x286 */ u8 threatSource; // chr id that threatened this one? 0xFF on the threatener
-    /* 0x287 */ u8 pad287[0x290 - 0x287];
-    /* 0x290 */ s32 hp;
-    /* 0x294 */ s32 mp;
-    /* 0x298 */ u8 pad298[0x2C6 - 0x298];
-    /* 0x2C6 */ BtlChrStatus status;
-    /* 0x2D8 */ BtlChrStatus autoStatus; // copied into status by MsResetAutoStatus
-    /* 0x2EA */ u16 unk2EA;
-    /* 0x2EC */ u16 unk2EC;
-    /* 0x2EE */ u16 unk2EE;
-    /* 0x2F0 */ u8 pad2F0[0x31D - 0x2F0];
-    /* 0x31D */ u8 ctbBasic; // base turn delay, calculated as: ctb_base[agility] * 3
-    /* 0x31E */ u8 pad31E[0x324 - 0x31E];
-    /* 0x324 */ u16 unk324[22]; // commands the chr has learned?
-    /* 0x350 */ u16 unk350[22]; // commands disabled this battle?
-    /* 0x37C */ u8 pad37C[0x398 - 0x37C];
-    /* 0x398 */ u8 unk398; // relife time?
-    /* 0x399 */ u8 pad399[0x434 - 0x399];
+    /* 0x200 */ BtlChrParams params;
+    /* 0x3EC */ u8 pad3EC[0x434 - 0x3EC];
     /* 0x434 */ BtlDamageBuffer damageBuffer[BTL_DAMAGE_BUFFER_NUM];
     /* 0x9E4 */ u8 pad9E4[0xA8D - 0x9E4];
     /* 0xA8D */ s8 unkA8D; // escaped?
@@ -169,9 +173,9 @@ typedef struct {
     /* 0xA94 */ s8 unkA94; // switch-in command enabled?
     /* 0xA95 */ s8 unkA95; // name in English charset?
     /* 0xA96 */ u8 padA96[0xC50 - 0xA96];
-} UnkMon; // size:0xC50
+} BtlChr; // size:0xC50
 
-// UnkMon.typeFlags bits
+// BtlChr.typeFlags bits
 typedef enum {
     BTL_CHR_TYPE_MAN = 0x1,
     BTL_CHR_TYPE_FEMALE = 0x2,
@@ -179,7 +183,7 @@ typedef enum {
     BTL_CHR_TYPE_MEGAS = 0x8,
 } BtlChrType;
 
-// UnkMon.flags bits
+// BtlChr.flags bits
 typedef enum {
     BTL_CHR_FLAG_DISABLE_ZAN = 0x200,
 } BtlChrFlag;
@@ -276,7 +280,7 @@ typedef struct {
 
 extern Unk00316F70 D_00316F70; // Switch btl?
 extern void* btl_ply_win;
-extern UnkMon D_00661420; // MsGetChr's record for ids 0x5D and up
+extern BtlChr D_00661420; // MsGetChr's record for ids 0x5D and up
 
 // battle camera (Switch Ms* names), not split yet
 /*?*/ void func_001A55F0(); // Switch MsCameraInit (same call in TkInitScene)?
@@ -301,14 +305,14 @@ s32 MsBtlListFieldNum(s32 id);
 
 // 1B3FC8.c
 void MsBtlChrGetMem(void);
-UnkMon* MsGetChrTop(void);
+BtlChr* MsGetChrTop(void);
 void MsBtlChrFreeMem(void);
 s32 MsBtlChrNumCheck(u32 index);
 void* MsGetChr(s32 index);
-UnkMon* MsGetMon(s32 index);
-UnkStub* MsGetWeapon(s32 index, s32 slot);
+BtlChr* MsGetMon(s32 index);
+BtlWeapon* MsGetWeapon(s32 index, s32 slot);
 void MsBtlChrFreeAll(void);
-s32 MsChrCreatePacket(UnkMon* chr);
+s32 MsChrCreatePacket(BtlChr* chr);
 void MsBtlChrFree(s32 index, s32 flags);
 
 // 1B8920.c
@@ -316,10 +320,10 @@ void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText);
 s32 MsGetExcelDataNum(BattleDataTable* table, s32 index);
 void MsBtlInitItemMem(void);
 void MsBtlFreeItemMem(void);
-s32 MsGetChrID(UnkMon* mon);
+s32 MsGetChrID(BtlChr* mon);
 s32 MsCheckRange(s32 value, s32 min, s32 max);
 void MsCheckStatus(void);
-void MsResetAutoStatus(UnkMon* chr);
+void MsResetAutoStatus(BtlChr* chr);
 
 // 1BC308.c
 s32 func_001BFCF8(s32 id); // Switch MsGetSaveItemNum?
@@ -331,15 +335,16 @@ void func_001B14F8(void);                // Switch MsAtelRegistFree?
 /*?*/ void func_001B3080(s32, s32, s32); // Switch MsAtelRequestCancel? (MsBtlChrFree call order)
 void func_001B4510(void* chr);           // clears chr fields; Switch inlines it into MsBtlChrFree
 /*?*/ void func_001B56B8(s32 index, s32);
-s32 func_001C0908(UnkMon*, s32, u8, u8); // Switch MsGetNextCTB?
-void func_001CB760(void);                // Switch MsDebugCameraSleepInit?
-void func_001CCA48(void*, s32);          // Switch MsStructClear?
-void func_001CCAB8(const char* message); // Switch MsBattleError?
-void func_001CCB08(void);                // Switch MsEffectEnvFree?
-void func_001CCB88(s32 index);           // Switch MsEffectWeaponFree? (call order in func_001B4218)
-/*?*/ void func_001CE338(s32 index);     // Switch MsResetBindEffect? (MsBtlChrFree call order)
-/*?*/ void func_001CE498(void);          // Switch MsEventEffectInit?
-/*?*/ void func_001CEB60();              // Switch MsEtEffectReadInit?
+s32 func_001C0908(BtlChr*, s32, u8, u8);           // Switch MsGetNextCTB?
+s32 func_001C7400(s32 chrIndex, BtlChr* chr, s32); // Switch MsLimitStatusProcess?
+void func_001CB760(void);                          // Switch MsDebugCameraSleepInit?
+void func_001CCA48(void*, s32);                    // Switch MsStructClear?
+void func_001CCAB8(const char* message);           // Switch MsBattleError?
+void func_001CCB08(void);                          // Switch MsEffectEnvFree?
+void func_001CCB88(s32 index);                     // Switch MsEffectWeaponFree? (call order in func_001B4218)
+/*?*/ void func_001CE338(s32 index);               // Switch MsResetBindEffect? (MsBtlChrFree call order)
+/*?*/ void func_001CE498(void);                    // Switch MsEventEffectInit?
+/*?*/ void func_001CEB60();                        // Switch MsEtEffectReadInit?
 void func_001CEC20(void);
 void func_001CED10(void);                // Switch MsEtEffectStop?
 /*?*/ void func_001CF2B8(s32 index);     // Switch MsStatusEffectClear? (MsBtlChrFree call order)
@@ -355,7 +360,7 @@ void func_001DD910(void);                // Switch MsWeaponNameRead?
 void func_001DD9A8(void);                // Switch MsWeaponNameFree?
 void func_001DF620(void);                // Switch MsSEPbattleClear?
 void func_001DF688(void* chr, s32);      // Switch MsSEPchrClear? (call order in func_001B4218)
-/*?*/ void func_001E07B8(s32 index, s32 slot, s32 flags, UnkStub* weapon); // Switch MsWeaponDispose?
+/*?*/ void func_001E07B8(s32 index, s32 slot, s32 flags, BtlWeapon* weapon); // Switch MsWeaponDispose?
 void MsMemCheckInit(void);
 void MsMemCheckRegist(void* buffer, s32 size);
 void MsMemCheckSum(s32 max);
