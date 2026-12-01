@@ -251,7 +251,16 @@ void MsSetCommandUse(s32 chrIndex, s32 command, s32 enable) {
     }
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9678);
+s32 MsGetRamChrAbility(s16* abilityBits, s32 command) {
+    s32 bit;
+    s32 i;
+
+    command &= 0xFFF;
+    bit = 1 << (command & 0xF);
+    i = command / 16;
+
+    return (abilityBits[i] & bit) ? -1 : 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B96B8);
 
