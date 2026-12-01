@@ -166,7 +166,7 @@ typedef struct {
     /* 0x9E4 */ u8 pad9E4[0xA8D - 0x9E4];
     /* 0xA8D */ s8 unkA8D; // escaped?
     /* 0xA8E */ u8 padA8E[0xA94 - 0xA8E];
-    /* 0xA94 */ s8 unkA94;
+    /* 0xA94 */ s8 unkA94; // switch-in command enabled?
     /* 0xA95 */ s8 unkA95; // name in English charset?
     /* 0xA96 */ u8 padA96[0xC50 - 0xA96];
 } UnkMon; // size:0xC50

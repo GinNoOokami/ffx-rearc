@@ -222,7 +222,34 @@ s32 MsGetCommandUse(s32 chrIndex, s32 command) {
     return result;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B95B0);
+void MsSetCommandUse(s32 chrIndex, s32 command, s32 enable) {
+    UnkMon* chr;
+    s32 index;
+    s32 type;
+    s32 i;
+    s32 bit;
+
+    type = command >> 12;
+    index = command & 0xFFF;
+
+    switch (type) {
+    case 0:
+        chr = MsGetChr(index);
+        chr->unkA94 = enable;
+        break;
+
+    case 3:
+        chr = MsGetChr(chrIndex);
+        bit = 1 << (command & 0xF);
+        i = index / 16;
+        if (enable) {
+            chr->unk350[i] |= bit;
+        } else {
+            chr->unk350[i] &= ~bit;
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9678);
 
