@@ -221,7 +221,47 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001C0020);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001C0080);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001C0110);
+s16* MsGetSaveWeaponList(s32 chrIndex, s32 slot, s32 filterUnk6, s32* outCount) {
+    s32 count = 0;
+    s32 i;
+
+    for (i = 0; i < SAVE_WEAPON_NUM; i++) {
+        SaveWeapon* weapon = &D_0031D5EC[i];
+        s32 listed = 1;
+
+        if (weapon->unk2) {
+            if (((weapon->unk3 >> 1) & 1) && chrIndex < 8) {
+                continue;
+            }
+
+            if (weapon->unk4 != chrIndex && chrIndex >= 0) {
+                listed = 0;
+            }
+
+            if (filterUnk6 && weapon->unk6 != 0xFF) {
+                listed = 0;
+            }
+
+            if (!slot && weapon->unk5) {
+                listed = 0;
+            }
+
+            if (slot == 1 && weapon->unk5 != 1) {
+                listed = 0;
+            }
+        }
+
+        if (listed) {
+            D_00316F70.unk1C56[count++] = WEAPON_ID_BASE + i;
+        }
+    }
+
+    if (outCount != NULL) {
+        *outCount = count;
+    }
+
+    return D_00316F70.unk1C56;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001C01E0);
 

@@ -86,6 +86,10 @@ typedef struct {
 
 #define BTL_DAMAGE_BUFFER_NUM 2
 
+#define SAVE_WEAPON_NUM 200   // entries in the save weapon table (D_0031D5EC)
+#define WEAPON_SLOT_NUM 2     // slot 0 / 1: weapon / armor?
+#define WEAPON_ID_BASE 0x5000 // save weapon index + this = id in the ply_win weapon lists
+
 // BtlChr.damageBuffer entry (Switch MsClearDamageBuffer, MsCalcCommand)
 typedef struct {
     /* 0x000 */ u8 pad0[2];
@@ -267,7 +271,9 @@ typedef struct {
     /* 0x1986 */ s16 fieldIndex; // the battle to run (set by event requests and the encounter roll)
     /* 0x1988 */ s8 groupIndex;
     /* 0x1989 */ s8 entryIndex;
-    /* 0x198A */ u8 pad198A[0x2078 - 0x198A];
+    /* 0x198A */ u8 pad198A[0x1C56 - 0x198A];
+    /* 0x1C56 */ s16 unk1C56[SAVE_WEAPON_NUM]; // save weapon ids (MsGetSaveWeaponList)
+    /* 0x1DE6 */ u8 pad1DE6[0x2078 - 0x1DE6];
     /* 0x2078 */ u16 unk2078;
     /* 0x207A */ u8 pad207A[0x20FC - 0x207A];
     /* 0x20FC */ s8 draw;       // battle scene ready: effect type 0 encounter transitions wait for it
@@ -277,10 +283,6 @@ typedef struct {
     /* 0x212D */ s8 unk212D; // map center set?
     /* 0x212E */ u8 pad212E[0x2148 - 0x212E];
 } Unk00316F70; // size:0x2148
-
-#define SAVE_WEAPON_NUM 200   // entries in the save weapon table (D_0031D5EC)
-#define WEAPON_SLOT_NUM 2     // slot 0 / 1: weapon / armor?
-#define WEAPON_ID_BASE 0x5000 // save weapon index + this = id in the ply_win weapon lists
 
 // One save weapon (Switch MsGetSaveWeapon etc.)
 typedef struct {
