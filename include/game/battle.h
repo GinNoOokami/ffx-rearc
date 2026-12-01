@@ -286,12 +286,12 @@ typedef struct {
 
 // One save weapon (Switch MsGetSaveWeapon etc.)
 typedef struct {
-    /* 0x00 */ u16 pad0;
+    /* 0x00 */ u16 unk0;
     /* 0x02 */ u8 unk2; // in use? (tested for nonzero; MsAddSaveWeapon sets 1)
     /* 0x03 */ u8 unk3; // flags? bit 1 set = left out of the battle lists
     /* 0x04 */ u8 unk4; // owner? (compared with a chr index)
     /* 0x05 */ u8 unk5; // slot? (WEAPON_SLOT_NUM)
-    /* 0x06 */ u8 unk6; // 0xFF on add
+    /* 0x06 */ u8 unk6; // equipped by? chr index, 0xFF = none (set on add; func_001C0080 rebuilds it)
     /* 0x07 */ u8 pad7[0x14 - 0x07];
     /* 0x14 */ s16 unk14;
 } SaveWeapon; // size:0x16
