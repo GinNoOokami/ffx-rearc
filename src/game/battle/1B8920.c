@@ -6,7 +6,7 @@
 #include "mem.h"
 
 extern s32 D_003190F8[]; // character number by party index? (MsGetChrID)
-extern void* D_006620E0;
+extern u8* D_006620E0;   // item_get_mem buffer (MsBtlGetItemMem)
 
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText) {
     u8* base = (u8*)table;
@@ -43,7 +43,17 @@ void MsBtlInitItemMem(void) {
     btl_ply_win = NULL;
 }
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B8A00);
+void MsBtlGetItemMem(void) {
+    D_006620E0 = Mem_Alloc(0x21E8, 5, "item_get_mem", -1);
+    if (D_006620E0 != NULL) {
+        func_001CCA48(D_006620E0, 0x21E8);
+    }
+
+    btl_ply_win = Mem_Alloc(0x8A88, 5, "ply_win_mem", -1);
+    if (btl_ply_win != NULL) {
+        func_001CCA78(btl_ply_win, 0x8A88, 0xFF);
+    }
+}
 
 void MsBtlFreeItemMem(void) {
     if (D_006620E0 != NULL) {

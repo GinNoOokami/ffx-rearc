@@ -279,7 +279,7 @@ typedef struct {
 } Unk00316F70; // size:0x2148
 
 extern Unk00316F70 D_00316F70; // Switch btl?
-extern void* btl_ply_win;
+extern u8* btl_ply_win;
 extern BtlChr D_00661420; // MsGetChr's record for ids 0x5D and up
 
 // battle camera (Switch Ms* names), not split yet
@@ -339,6 +339,7 @@ s32 func_001C0908(BtlChr*, s32, u8, u8);           // Switch MsGetNextCTB?
 s32 func_001C7400(s32 chrIndex, BtlChr* chr, s32); // Switch MsLimitStatusProcess?
 void func_001CB760(void);                          // Switch MsDebugCameraSleepInit?
 void func_001CCA48(void*, s32);                    // Switch MsStructClear?
+void func_001CCA78(void*, s32 size, u16 value);    // Switch MsStructFill? (fills halfwords)
 void func_001CCAB8(const char* message);           // Switch MsBattleError?
 void func_001CCB08(void);                          // Switch MsEffectEnvFree?
 void func_001CCB88(s32 index);                     // Switch MsEffectWeaponFree? (call order in func_001B4218)
