@@ -5,9 +5,8 @@
 #include "game/game.h"
 #include "mem.h"
 
-extern s32 D_003190F8[];                       // character number by party index? (MsGetChrID)
-extern u8* D_006620E0;                         // item_get_mem buffer (MsBtlGetItemMem)
-extern SaveWeapon D_0031D5EC[SAVE_WEAPON_NUM]; // Switch save_ram + 0x449C (save weapons)
+extern s32 D_003190F8[]; // character number by party index? (MsGetChrID)
+extern u8* D_006620E0;   // item_get_mem buffer (MsBtlGetItemMem)
 
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText) {
     u8* base = (u8*)table;

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "game/battle.h"
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001BC308);
 
@@ -226,7 +227,22 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001C01E0);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001C0278);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001C0460);
+s32 MsAddSaveWeapon(SaveWeapon* newWeapon) {
+    SaveWeapon* weapon;
+    s32 i;
+
+    for (i = 0; i < SAVE_WEAPON_NUM; i++) {
+        weapon = &D_0031D5EC[i];
+        if (!weapon->unk2) {
+            *weapon = *newWeapon;
+            weapon->unk2 = 1;
+            weapon->unk6 = 0xFF;
+            return i + WEAPON_ID_BASE;
+        }
+    }
+
+    return 0;
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001C04E0);
 

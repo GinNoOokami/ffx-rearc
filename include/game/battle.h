@@ -284,12 +284,14 @@ typedef struct {
 
 // One save weapon (Switch MsGetSaveWeapon etc.)
 typedef struct {
-    /* 0x00 */ u8 pad0[0x02 - 0x00];
-    /* 0x02 */ u8 unk2; // exists? (only tested for nonzero)
+    /* 0x00 */ u16 pad0;
+    /* 0x02 */ u8 unk2; // in use? (tested for nonzero; MsAddSaveWeapon sets 1)
     /* 0x03 */ u8 unk3; // flags? bit 1 set = left out of the battle lists
     /* 0x04 */ u8 unk4; // owner? (compared with a chr index)
     /* 0x05 */ u8 unk5; // slot? (WEAPON_SLOT_NUM)
-    /* 0x06 */ u8 pad6[0x16 - 0x06];
+    /* 0x06 */ u8 unk6; // 0xFF on add
+    /* 0x07 */ u8 pad7[0x14 - 0x07];
+    /* 0x14 */ s16 unk14;
 } SaveWeapon; // size:0x16
 
 typedef struct {
@@ -300,7 +302,8 @@ typedef struct {
 
 extern Unk00316F70 D_00316F70; // Switch btl?
 extern UnkPlyWin* btl_ply_win;
-extern BtlChr D_00661420; // MsGetChr's record for ids 0x5D and up
+extern BtlChr D_00661420;                      // MsGetChr's record for ids 0x5D and up
+extern SaveWeapon D_0031D5EC[SAVE_WEAPON_NUM]; // Switch save_ram + 0x449C (save weapons)
 
 // battle camera (Switch Ms* names), not split yet
 /*?*/ void func_001A55F0(); // Switch MsCameraInit (same call in TkInitScene)?
