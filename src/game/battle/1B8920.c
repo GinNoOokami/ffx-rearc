@@ -5,8 +5,9 @@
 #include "game/game.h"
 #include "mem.h"
 
-extern s32 D_003190F8[]; // character number by party index? (MsGetChrID)
-extern u8* D_006620E0;   // item_get_mem buffer (MsBtlGetItemMem)
+extern s32 D_003190F8[];                       // character number by party index? (MsGetChrID)
+extern u8* D_006620E0;                         // item_get_mem buffer (MsBtlGetItemMem)
+extern SaveWeapon D_0031D5EC[SAVE_WEAPON_NUM]; // Switch save_ram + 0x449C (save weapons)
 
 void* MsGetExcelData(s32 index, BattleDataTable* table, u8** outText) {
     u8* base = (u8*)table;
@@ -49,9 +50,9 @@ void MsBtlGetItemMem(void) {
         func_001CCA48(D_006620E0, 0x21E8);
     }
 
-    btl_ply_win = Mem_Alloc(0x8A88, 5, "ply_win_mem", -1);
+    btl_ply_win = Mem_Alloc(31 * sizeof(UnkPlyWin), 5, "ply_win_mem", -1);
     if (btl_ply_win != NULL) {
-        func_001CCA78(btl_ply_win, 0x8A88, 0xFF);
+        func_001CCA78(btl_ply_win, 31 * sizeof(UnkPlyWin), 0xFF);
     }
 }
 
@@ -308,7 +309,26 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B97A8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001B9F18);
 
-INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BA5E8);
+static inline s16* GetWeaponList(UnkPlyWin* win, s32 chrIndex, s32 slot) {
+    return slot == 0 ? win[chrIndex].unk158 : win[chrIndex].unk2E8;
+}
+
+void MsSetRamChrWeaponList(s32 chrIndex) {
+    UnkPlyWin* win = btl_ply_win; // quirk: unusual local copy, unexplained but needed for match
+    s32 slot;
+    s32 index;
+
+    for (slot = 0; slot < WEAPON_SLOT_NUM; slot++) {
+        s16* list = GetWeaponList(win, chrIndex, slot);
+
+        for (index = 0; index < SAVE_WEAPON_NUM; index++) {
+            SaveWeapon* weapon = &D_0031D5EC[index];
+            if (weapon->unk2 && weapon->unk5 == slot && weapon->unk4 == chrIndex && !((weapon->unk3 >> 1) & 1)) {
+                *list++ = index + WEAPON_ID_BASE;
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1B8920", func_001BA698);
 

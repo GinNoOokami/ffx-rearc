@@ -278,8 +278,28 @@ typedef struct {
     /* 0x212E */ u8 pad212E[0x2148 - 0x212E];
 } Unk00316F70; // size:0x2148
 
+#define SAVE_WEAPON_NUM 200   // entries in the save weapon table (D_0031D5EC)
+#define WEAPON_SLOT_NUM 2     // slot 0 / 1: weapon / armor?
+#define WEAPON_ID_BASE 0x5000 // save weapon index + this = id in the ply_win weapon lists
+
+// One save weapon (Switch MsGetSaveWeapon etc.)
+typedef struct {
+    /* 0x00 */ u8 pad0[0x02 - 0x00];
+    /* 0x02 */ u8 unk2; // exists? (only tested for nonzero)
+    /* 0x03 */ u8 unk3; // flags? bit 1 set = left out of the battle lists
+    /* 0x04 */ u8 unk4; // owner? (compared with a chr index)
+    /* 0x05 */ u8 unk5; // slot? (WEAPON_SLOT_NUM)
+    /* 0x06 */ u8 pad6[0x16 - 0x06];
+} SaveWeapon; // size:0x16
+
+typedef struct {
+    /* 0x000 */ u8 pad0[0x158];
+    /* 0x158 */ s16 unk158[SAVE_WEAPON_NUM]; // slot0List? ids of the chr's slot 0 weapons (MsSetRamChrWeaponList)
+    /* 0x2E8 */ s16 unk2E8[SAVE_WEAPON_NUM]; // slot1List? ids of the chr's slot 1 weapons
+} UnkPlyWin;                                 // size:0x478
+
 extern Unk00316F70 D_00316F70; // Switch btl?
-extern u8* btl_ply_win;
+extern UnkPlyWin* btl_ply_win;
 extern BtlChr D_00661420; // MsGetChr's record for ids 0x5D and up
 
 // battle camera (Switch Ms* names), not split yet
