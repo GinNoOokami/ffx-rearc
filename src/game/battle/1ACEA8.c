@@ -18,10 +18,9 @@ extern char btl_file_name_country[];
 extern char btl_config_file[];
 extern s32 btl_screen_set;
 extern s32 D_0065FA40;
-extern s32 D_00319150[]; // Switch save_ram? (+0x3D14 = battle count, MsGetSaveBattleCount)
-extern s32 D_0065FA44;   // isEnglishConfig the battle data was last read for
-extern u32 D_0065FA68;   // MsBattleReadDataNB state
-extern s32 D_0065FA6C;   // MsBattleReadDataNB index within the current state
+extern s32 D_0065FA44; // isEnglishConfig the battle data was last read for
+extern u32 D_0065FA68; // MsBattleReadDataNB state
+extern s32 D_0065FA6C; // MsBattleReadDataNB index within the current state
 
 #define ENCOUNT_ROLL_DIST 10.0   // distance walked per encounter roll
 #define ENCOUNT_CHANCE_SCALE 256 // roll chances are out of 256
@@ -464,7 +463,7 @@ s32 MsBattleEncountExe(f32 dist, s32 fieldId, s32 groupIndex) {
                     if (roll < sum) {
                         if (D_00316F70.unk27) {
                             func_00117E28(3);
-                            D_00319150[0x3D14 / 4]++;
+                            D_00319150.unk3D14++;
                         } else {
                             D_00316F70.unk12 = 1;
                         }

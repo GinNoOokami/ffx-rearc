@@ -10,6 +10,39 @@ s32 func_001BD1A0(void); // Switch MsGetCheckEnglish?
 s32 func_001BD228(void); // Switch MsGetSaveConfigEnglish?
 void func_001BD278(s32); // Switch MsSetSaveConfigEnglish (same call in TkInitSaveWork)?
 s32 func_001BDC98(s32);  // Switch MsGetSavePlyJoin?
+
+#define SAVE_PLAYER_COUNT 18
+// Entries of D_0031E71C (SAVE_PLAYER_COUNT), returned by func_001BE710.
+typedef struct {
+    /* 0x00 */ u8 unk0[0x2D];
+    /* 0x2D */ u8 unk2D; // weapon? equipped save weapon index, 0xFF = none (Switch MsGetSaveChrWeaponModel)
+    /* 0x2E */ u8 unk2E; // armor? equipped save weapon index, 0xFF = none (Switch MsGetSaveChrArmorModel)
+    /* 0x2F */ u8 pad2F[0x4C - 0x2F];
+    /* 0x4C */ u16 unk4C; // bit 15: HP Stroll?
+    /* 0x4E */ u16 unk4E; // bit 0: MP Stroll?
+    /* 0x50 */ u8 pad50[0x94 - 0x50];
+} SavePlayer; // size:0x94
+
+SavePlayer* func_001BE710(s32); // Switch MsGetSavePlayerPtr?
+
+#define SAVE_WEAPON_NUM 200   // entries in the save weapon table (SaveData.weapon)
+#define WEAPON_SLOT_NUM 2     // slot 0 = weapon, 1 = armor (all equipment is "weapon" in the original)
+#define WEAPON_ID_BASE 0x5000 // save weapon index + this = id in the ply_win weapon lists
+
+// One save weapon (Switch MsGetSaveWeapon etc.): weapons and armor alike, unk5 = slot
+typedef struct {
+    /* 0x00 */ u16 unk0;
+    /* 0x02 */ u8 unk2; // in use? (tested for nonzero; MsAddSaveWeapon sets 1)
+    /* 0x03 */ u8 unk3; // flags? bit 1 set = left out of the battle lists
+    /* 0x04 */ u8 unk4; // owner? (compared with a chr index)
+    /* 0x05 */ u8 unk5; // slot? (WEAPON_SLOT_NUM)
+    /* 0x06 */ u8 unk6; // equipped by? chr index, 0xFF = none (set on add; MsInitSaveWeaponEquipFlag rebuilds it)
+    /* 0x07 */ u8 pad7[0x14 - 0x07];
+    /* 0x14 */ s16 unk14;
+} SaveWeapon; // size:0x16
+
+// The save data (Switch save_ram), copied whole by func_00137E70. Starts with the event fields
+// (Switch MsGetSaveEventAddress / AtelGetEventSaveRamAdrs return its address).
 typedef struct {
     /* 0x000 */ u16 nowJumpId;
     /* 0x002 */ u16 lastJumpId;
@@ -64,22 +97,17 @@ typedef struct {
     /* 0x0EC */ s8 unkEC;
     /* 0x0ED */ u8 unkED[0x10C - 0x0ED];
     /* 0x10C */ s32 unk10C[56];
-} EventSave;
-EventSave* func_001BE200(void); // returns &D_00319150
-s32 func_001BE3B8(void);        // returns D_0031CE64
+    /* 0x1EC */ u8 pad1EC[0x3D14 - 0x1EC];
+    /* 0x3D14 */ s32 unk3D14; // battle count (func_001BE3B8, Switch MsGetSaveBattleCount)
+    /* 0x3D18 */ u8 pad3D18[0x449C - 0x3D18];
+    /* 0x449C */ SaveWeapon weapon[SAVE_WEAPON_NUM];
+    /* 0x55CC */ SavePlayer player[SAVE_PLAYER_COUNT]; // D_0031E71C
+    /* 0x6034 */ u8 pad6034[0x64B8 - 0x6034];
+} SaveData; // size:0x64B8
 
-#define SAVE_PLAYER_COUNT 18
-// Entries of D_0031E71C (SAVE_PLAYER_COUNT), returned by func_001BE710.
-typedef struct {
-    /* 0x00 */ u8 unk0[0x2D];
-    /* 0x2D */ u8 unk2D; // weapon? equipped save weapon index, 0xFF = none (Switch MsGetSaveChrWeaponModel)
-    /* 0x2E */ u8 unk2E; // armor? equipped save weapon index, 0xFF = none (Switch MsGetSaveChrArmorModel)
-    /* 0x2F */ u8 pad2F[0x4C - 0x2F];
-    /* 0x4C */ u16 unk4C; // bit 15: HP Stroll?
-    /* 0x4E */ u16 unk4E; // bit 0: MP Stroll?
-    /* 0x50 */ u8 pad50[0x94 - 0x50];
-} SavePlayer;                   // size:0x94
-SavePlayer* func_001BE710(s32); // Switch MsGetSavePlayerPtr?
+extern SaveData D_00319150;    // Switch save_ram
+SaveData* func_001BE200(void); // returns &D_00319150
+s32 func_001BE3B8(void);       // returns D_0031CE64 (SaveData.unk3D14)
 
 // Flags word D_0031CE5C, read and written one bit at a time (bit 16 by func_001BD228).
 typedef struct {

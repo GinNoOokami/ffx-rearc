@@ -4,6 +4,7 @@
 #include <sdk/libvu0.h>
 
 #include "common.h"
+#include "game/game.h"
 
 // Battle's inline copy of one quadword; Sony's sceVu0CopyVector does the same through $6
 static inline void MsVu0CopyVector(sceVu0FVECTOR dst, sceVu0FVECTOR src) {
@@ -86,10 +87,6 @@ typedef struct {
 #define BTL_CHR_MAGUS_NUM 3
 
 #define BTL_DAMAGE_BUFFER_NUM 2
-
-#define SAVE_WEAPON_NUM 200   // entries in the save weapon table (D_0031D5EC)
-#define WEAPON_SLOT_NUM 2     // slot 0 = weapon, 1 = armor (all equipment is "weapon" in the original)
-#define WEAPON_ID_BASE 0x5000 // save weapon index + this = id in the ply_win weapon lists
 
 // BtlChr.damageBuffer entry (Switch MsClearDamageBuffer, MsCalcCommand)
 typedef struct {
@@ -285,18 +282,6 @@ typedef struct {
     /* 0x212E */ u8 pad212E[0x2148 - 0x212E];
 } Unk00316F70; // size:0x2148
 
-// One save weapon (Switch MsGetSaveWeapon etc.): weapons and armor alike, unk5 = slot
-typedef struct {
-    /* 0x00 */ u16 unk0;
-    /* 0x02 */ u8 unk2; // in use? (tested for nonzero; MsAddSaveWeapon sets 1)
-    /* 0x03 */ u8 unk3; // flags? bit 1 set = left out of the battle lists
-    /* 0x04 */ u8 unk4; // owner? (compared with a chr index)
-    /* 0x05 */ u8 unk5; // slot? (WEAPON_SLOT_NUM)
-    /* 0x06 */ u8 unk6; // equipped by? chr index, 0xFF = none (set on add; MsInitSaveWeaponEquipFlag rebuilds it)
-    /* 0x07 */ u8 pad7[0x14 - 0x07];
-    /* 0x14 */ s16 unk14;
-} SaveWeapon; // size:0x16
-
 typedef struct {
     /* 0x000 */ u8 pad0[0x158];
     /* 0x158 */ s16 unk158[SAVE_WEAPON_NUM]; // slot0List? ids of the chr's slot 0 weapons (MsSetRamChrWeaponList)
@@ -305,8 +290,7 @@ typedef struct {
 
 extern Unk00316F70 D_00316F70; // Switch btl?
 extern UnkPlyWin* btl_ply_win;
-extern BtlChr D_00661420;                      // MsGetChr's record for ids 0x5D and up
-extern SaveWeapon D_0031D5EC[SAVE_WEAPON_NUM]; // Switch save_ram + 0x449C (save weapons)
+extern BtlChr D_00661420; // MsGetChr's record for ids 0x5D and up
 
 // battle camera (Switch Ms* names), not split yet
 /*?*/ void func_001A55F0(); // Switch MsCameraInit (same call in TkInitScene)?

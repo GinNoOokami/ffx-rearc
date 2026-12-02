@@ -321,7 +321,7 @@ void MsSetRamChrWeaponList(s32 chrIndex) {
         s16* list = GetWeaponList(win, chrIndex, slot);
 
         for (index = 0; index < SAVE_WEAPON_NUM; index++) {
-            SaveWeapon* weapon = &D_0031D5EC[index];
+            SaveWeapon* weapon = &D_00319150.weapon[index];
             if (weapon->unk2 && weapon->unk5 == slot && weapon->unk4 == chrIndex && !((weapon->unk3 >> 1) & 1)) {
                 *list++ = index + WEAPON_ID_BASE;
             }

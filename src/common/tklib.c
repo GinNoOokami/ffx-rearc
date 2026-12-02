@@ -106,7 +106,7 @@ u8 TkIsBoot(void) {
 
 u8 TkIsBoot2(void) { return TkBootFlag; }
 
-void TkPushEvStatus(EventSave* eventSave) {
+void TkPushEvStatus(SaveData* eventSave) {
     eventSave->unkC0 = eventSave->nowJumpId;
     eventSave->unkC2 = eventSave->lastJumpId;
     eventSave->unkC4 = eventSave->nowJumpMapNo;
@@ -117,14 +117,14 @@ void TkPushEvStatus(EventSave* eventSave) {
     eventSave->unkCE = eventSave->lastJumpIndex;
 }
 
-void TkSetEvSaveStatus(EventSave* eventSave) { eventSave->saveStatus = 1; }
+void TkSetEvSaveStatus(SaveData* eventSave) { eventSave->saveStatus = 1; }
 
-void TkPopEvStatus(EventSave* eventSave) {
+void TkPopEvStatus(SaveData* eventSave) {
     eventSave->lastJumpId = eventSave->unkC2;
     eventSave->lastJumpIndex = eventSave->unkCE;
 }
 
-void TkPopEvMapStatus(EventSave* eventSave) {
+void TkPopEvMapStatus(SaveData* eventSave) {
     eventSave->lastJumpMapNo = eventSave->unkC6;
     eventSave->lastJumpMapIdNo = eventSave->unkCA;
 }
@@ -186,7 +186,7 @@ void TkSetMapGroupDrawStatus(s32 group, s32 draw) {
 }
 
 // TkMsGetSaveEventAddress?
-EventSave* func_00124828(void) { return func_001BE200(); }
+SaveData* func_00124828(void) { return func_001BE200(); }
 
 void TkSetFadeOut(s32 frames) { TkFadeOutFrames = frames; }
 
@@ -305,7 +305,7 @@ static void func_00124A98(void) {
 s32 TkIsUpdateFrame(void) { return TkUpdateFrame; }
 
 void TkSetEventJumpMapNo(s32 mapNo, s32 mapIdNo) {
-    EventSave* eventSave = func_00124828();
+    SaveData* eventSave = func_00124828();
 
     eventSave->lastJumpMapNo = eventSave->nowJumpMapNo;
     eventSave->lastJumpMapIdNo = eventSave->nowJumpMapIdNo;
@@ -336,7 +336,7 @@ u16 TkGetNowEventJumpMapIdNo(void) { return func_00124828()->nowJumpMapIdNo; }
 u8 TkGetNowEventJumpIndex(void) { return func_00124828()->nowJumpIndex; }
 
 void TkSetEventJump(s32 id, s32 index) {
-    EventSave* eventSave = func_00124828();
+    SaveData* eventSave = func_00124828();
     s32 prevId = id;
 
     if (id < 0) {
@@ -613,7 +613,7 @@ static void func_00125560(void) {
 
 // TkInitWork?
 static void func_001255A8(void) {
-    EventSave* eventSave;
+    SaveData* eventSave;
 
     TkFlushyiAssertPos();
     TkyiAssertCount = 0;
@@ -833,7 +833,7 @@ static void func_00125BA8(void) { func_001258D0(0); }
 static void func_00125BB0(void) { func_00125BA8(); }
 
 void TkInitSaveWork(void) {
-    EventSave* eventSave;
+    SaveData* eventSave;
     s32 i;
 
     eventSave = func_00124828();

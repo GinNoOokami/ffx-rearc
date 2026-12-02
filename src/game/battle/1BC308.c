@@ -218,15 +218,8 @@ INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001BFFA8);
 
 INCLUDE_ASM("asm/jp_intl/nonmatchings/game/battle/1BC308", func_001BFFE8);
 
-typedef struct {
-    /* 0x0000 */ u8 pad0[0x449C];
-    /* 0x449C */ SaveWeapon weapon[SAVE_WEAPON_NUM];
-    /* 0x55CC */ SavePlayer player[SAVE_PLAYER_COUNT]; // D_0031E71C
-} TmpSave;
-extern TmpSave D_00319150;
-
 s32 MsGetSaveWeaponAmount(s32* outFreeCount) {
-    TmpSave* save = &D_00319150; // quirk: local copy of the global's address, unexplained but needed for match
+    SaveData* save = &D_00319150; // quirk: local copy of the global's address, unexplained but needed for match
     s32 inUseCount = 0;
     s32 listedCount = 0;
     s32 i;
@@ -275,7 +268,7 @@ s16* MsGetSaveWeaponList(s32 chrIndex, s32 slot, s32 filterUnk6, s32* outCount) 
     s32 i;
 
     for (i = 0; i < SAVE_WEAPON_NUM; i++) {
-        SaveWeapon* weapon = &D_0031D5EC[i];
+        SaveWeapon* weapon = &D_00319150.weapon[i];
         s32 listed = 1;
 
         if (weapon->unk2) {
@@ -321,7 +314,7 @@ s32 MsAddSaveWeapon(SaveWeapon* newWeapon) {
     s32 i;
 
     for (i = 0; i < SAVE_WEAPON_NUM; i++) {
-        weapon = &D_0031D5EC[i];
+        weapon = &D_00319150.weapon[i];
         if (!weapon->unk2) {
             *weapon = *newWeapon;
             weapon->unk2 = 1;
