@@ -77,8 +77,10 @@ TYPEDEF_START = re.compile(r"typedef\s+(struct|union)\b[^;]*\{")
 MEMBER = re.compile(
     rf"{QUALIFIERS}(?P<type>{TYPE})\s*(?P<pointer>\**)\s*(?P<name>\w+)\s*(?P<dims>{DIMENSIONS});"
 )
-# The closing line, which names the type:  } Unk00316F70;
-TYPEDEF_END = re.compile(r"\}\s*(?P<name>\w+)\s*;")
+# The closing line names the type:  } Unk00316F70;   } sceDmaTag __attribute__((aligned(16)));
+# The body ends at the `}` that returns to depth 0, whatever follows it; the name is the first word.
+TYPEDEF_END = re.compile(r"\}\s*(?P<name>\w+)")
+ATTRIBUTE = re.compile(r"__attribute__\s*\(\(.*?\)\)")
 
 
 @dataclass
@@ -179,9 +181,12 @@ def find_structs(lines):
             continue
         if depth != 1:
             continue
-        end = TYPEDEF_END.match(text)
-        if end:
-            structs[end["name"]] = members
+        if text.startswith(
+            "}"
+        ):  # the body's closing line (nested bodies close at depth 2)
+            end = TYPEDEF_END.match(ATTRIBUTE.sub("", text))
+            if end:
+                structs[end["name"]] = members
             members = None
             continue
         m = MEMBER.match(text)
